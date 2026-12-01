@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writeups — James Magpantay</title>
+<meta name="description" content="CTF walkthroughs, lab notes, and security project writeups by James Randall A. Magpantay.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#171512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/01-tokens.css">
+<link rel="stylesheet" href="blog.css">
+<script defer src="posts.js"></script>
+<script defer src="blog.js"></script>
+</head>
+<body>
+<a class="skiplink" href="#main">Skip to writeups</a>
+
+<header class="bt">
+  <a class="bt-brand" href="../index.html" aria-label="James Magpantay, back to the portfolio">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M20 0H80A20 20 0 0 1 100 20V80A20 20 0 0 1 80 100H0V20A20 20 0 0 1 20 0ZM41 26V74H12V61H28V26ZM49 74V26H62L68.5 44L75 26H88V74H75V50L68.5 62L62 50V74Z"/></svg>
+    <span>James Magpantay</span>
+  </a>
+  <nav class="bt-nav" aria-label="Site">
+    <a class="bt-home" href="../index.html">Portfolio</a>
+    <a href="index.html" aria-current="page">Writeups</a>
+    <a class="bt-cta" href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="bx-head" aria-labelledby="bx-title">
+    <div>
+      <h1 id="bx-title">Write<span class="out">ups</span></h1>
+      <p class="bx-lede">CTF walkthroughs, lab notes, and what I learn from breaking things and
+        then fixing them. Written down so the next person (and future me) can skip the dead ends.</p>
+    </div>
+    <div class="bx-stats" aria-label="Blog totals">
+      <div class="bx-stat"><b id="bx-n-posts">0</b><span>Writeups</span></div>
+      <div class="bx-stat"><b id="bx-n-tags">0</b><span>Topics</span></div>
+    </div>
+  </section>
+
+  <div class="bx-tools">
+    <div class="bx-filters" id="bx-filters" role="group" aria-label="Filter by topic"></div>
+    <span class="bx-count" id="bx-count" aria-live="polite"></span>
+  </div>
+
+  <ol class="bx-list" id="bx-list" reversed></ol>
+  <div class="bx-empty" id="bx-empty" hidden>
+    <b>Nothing here yet</b>
+    No writeups on that topic so far.
+  </div>
+  <noscript>
+    <div class="bx-empty"><b>Writeups need JavaScript</b>
+      The list is built from one data file. Try the demo post directly:
+      <a href="demo-recon-to-root.html">Recon to root on a fictional box</a>.</div>
+  </noscript>
+</main>
+
+<footer class="bf">
+  <span>© 2026 James Randall A. Magpantay</span>
+  <a href="../index.html">← Back to the portfolio</a>
+</footer>
+</body>
+</html>

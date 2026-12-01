@@ -37,9 +37,9 @@
       view:'pro', target:'#work', jump:'Show me',
       reply:"Oh, this is the fun part. James builds things that actually catch bad guys: a SIEM with SHA-256 hash-chained audit logs, a Python + Nmap vulnerability scanner, an AWS RAG chatbot, and an international CTF where he prompt-injected his way past an LLM's safety filters. :D" },
 
-    { id:'experience', chip:'Experience', keywords:['experience','intern','internship','job','dost','netconnect','cisco','gdg','google developer','aws cloud club','work history','career'],
+    { id:'experience', chip:'Experience', keywords:['experience','intern','internship','job','maribank','marikina','mvmc','hospital','data privacy','dost','netconnect','cisco','gdg','google developer','aws cloud club','work history','career'],
       view:'pro', target:'#experience', jump:'Show me',
-      reply:"He's a Software Developer Intern at the DOST (fixed a forged-token auth flaw there, no big deal), Vice CTO of Cisco NetConnect PUP, a Cybersecurity Compliance Analyst with Google Developer Groups, and he still finds time for the AWS Cloud Club too. Busy guy. ;)" },
+      reply:"Right now he's an Information Security & Data Governance Intern at MariBank, automating Privacy Impact Assessments. Before that: data privacy at Marikina Valley Medical Center, and a DOST internship where he fixed a forged-token auth flaw (no big deal). On the org side he's Vice CTO of Cisco NetConnect PUP and a Cybersecurity Compliance Analyst with Google Developer Groups. Busy guy. ;)" },
 
     { id:'education', chip:'Education', keywords:['education','school','university','degree','pup','college','gpa','scholar','scholarship','student'],
       view:'pro', target:'#education', jump:'Show me',
@@ -341,7 +341,7 @@
     return true;
   }
   function showBubble(moodName){
-    if(!showText(pick(GREETINGS[moodName]), 14000, true)) return;
+    if(!showText(pick(GREETINGS[moodName]), 8000, true)) return;
     setMood(moodName, moodName === 'excited' ? 2200 : null);
   }
   /* the welcome greeting now fires on every fresh page load/reload, not
@@ -352,7 +352,7 @@
   function showWelcome(){
     var seenBefore = false;
     try{ seenBefore = !!localStorage.getItem('asst-greeted'); }catch(err){}
-    if(!showText(pick(seenBefore ? WELCOME_BACK : GREETINGS.excited), 14000, true)) return;
+    if(!showText(pick(seenBefore ? WELCOME_BACK : GREETINGS.excited), 8000, true)) return;
     setMood('excited', 2200);
     try{ localStorage.setItem('asst-greeted', '1'); }catch(err){}
   }

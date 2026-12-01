@@ -4,13 +4,19 @@
     --pink:#F2699E;
     --yellow:#F2CC3F;
     --green:#A9D958;
-    /* the page gutter. Past 1900px it grows instead of the measure growing,
+    /* the page gutter. Past --measure (below) it grows instead of the measure growing,
        which centres the content at a readable width while the backgrounds
        stay full-bleed - no letterbox bars on an ultrawide. */
     --gut:clamp(20px,4vw,64px);
     --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
     --body:'Instrument Sans',Helvetica,Arial,sans-serif;
     --disp:'Anton',Haettenschweiler,'Arial Narrow',sans-serif;
+    /* type roles: one tracking for caps tags, one for mono data, one body
+       leading, one prose measure - instead of ~25 ad-hoc spacing values */
+    --track-label:.08em;   /* short mono caps tags: pills, statuses, nav labels */
+    --track-mono:.02em;    /* mono in sentence case: dates, durations, notes */
+    --lh-body:1.6;
+    --prose:60ch;          /* ~70 real characters in Instrument Sans */
   }
   /* ===== the 2x2 =====
      The VIEW decides warmth, shape and pace: security is cool, tight and
@@ -18,9 +24,10 @@
      The THEME decides polarity only. Tokens live on <html> so the scrollbar
      can see them; the JS mirrors the .offline class up from <body>. */
   html[data-theme="dark"]{                 /* SECURITY - DARK */
+    color-scheme:dark;
     --card:#171512; --cream:#EFE9DC; --cream-dim:#B8B2A5;
     --panel:#EDE6D7; --light:#EFEDE8; --line:#D8D4CA; --ink:#171512;
-    --orange:#F07F28;
+    --orange:#F07F28; --on-orange:#171512;
     --bar-bg:rgba(19,17,15,.9); --bar-line:#2E2A24;
     --pill-line:#4A463F; --pill-quiet:#3B372F; --pill-fg:#8A857A;
     --thumb:#5C554A; --thumb-hi:#7E7566; --rail:#C4793F; --lens-hi:#241F19; --cue:var(--orange);
@@ -36,9 +43,10 @@
     --rad:16px; --mo:.25s; --mo-ease:cubic-bezier(.32,.72,0,1);
   }
   html[data-theme="light"]{                /* SECURITY - LIGHT: cool, technical */
+    color-scheme:light;
     --card:#E7E7E3; --cream:#15171A; --cream-dim:#5C6068;
     --panel:#DEDED8; --light:#F4F4F1; --line:#CBCBC4; --ink:#15171A;
-    --orange:#DC5F14;
+    --orange:#DC5F14; --on-orange:#15171A;
     --bar-bg:rgba(231,231,227,.92); --bar-line:#CFCFC8;
     --pill-line:#AFAFA7; --pill-quiet:#C2C2BA; --pill-fg:#6E7278;
     --thumb:#9C9C93; --thumb-hi:#7C7C74; --rail:#BC7038; --lens-hi:#D9D9D3; --cue:var(--orange);
@@ -47,9 +55,10 @@
     --rad:16px; --mo:.25s; --mo-ease:cubic-bezier(.32,.72,0,1);
   }
   html.offline[data-theme="dark"]{         /* OFF THE CLOCK - DARK: warm night */
+    color-scheme:dark;
     --card:#221C15; --cream:#F1E7D6; --cream-dim:#A99C88;
     --panel:#2C251C; --light:#251E17; --line:#3B3227; --ink:#F1E7D6;
-    --orange:#D9975C;
+    --orange:#D9975C; --on-orange:#221C15;
     --bar-bg:rgba(34,28,21,.92); --bar-line:#3B3227;
     --pill-line:#584C3D; --pill-quiet:#463C30; --pill-fg:#9C907E;
     --thumb:#6B5B48; --thumb-hi:#8C7860; --rail:var(--orange); --lens-hi:#2F271D; --cue:#F1E7D6;
@@ -58,9 +67,10 @@
     --rad:26px; --mo:.45s; --mo-ease:cubic-bezier(.22,.61,.36,1);
   }
   html.offline[data-theme="light"]{        /* OFF THE CLOCK - LIGHT: warm day */
+    color-scheme:light;
     --card:#F3EEE3; --cream:#2B261F; --cream-dim:#6F675B;
     --panel:#EFE7D6; --light:#F8F3E9; --line:#DED5C4; --ink:#2B261F;
-    --orange:#CE8A4F;
+    --orange:#CE8A4F; --on-orange:#2B261F;
     --bar-bg:rgba(243,238,227,.92); --bar-line:#DED5C4;
     --pill-line:#C6BCA8; --pill-quiet:#D3CAB8; --pill-fg:#8A8172;
     --thumb:#B5A992; --thumb-hi:#9A8C73; --rail:var(--orange); --lens-hi:#E9E1D2; --cue:#2B261F;
@@ -68,8 +78,15 @@
     --meta:#6F675B; --meta-strong:#5A5348;
     --rad:26px; --mo:.45s; --mo-ease:cubic-bezier(.22,.61,.36,1);
   }
-  @media (min-width:1900px){
-    :root{--gut:max(64px,calc((100vw - 1800px) / 2))}
+  /* content caps at --measure; past that the gutter grows instead, so the
+     page centres at a readable width while backgrounds stay full-bleed.
+     (Was 1800px, which let lines and cards sprawl on 1600-1920px screens.) */
+  :root{--measure:1320px;--vw:1vw}
+  @media (min-width:1448px){
+    /* --vw: a "1vw" that stops growing with the content, so the hero's
+       vw-sized headline, portrait and stickers keep their proportions to
+       the capped column instead of outgrowing it on a wide screen */
+    :root{--gut:calc((100vw - var(--measure)) / 2);--vw:calc((var(--measure) + 128px) / 100)}
   }
   /* the stage loses its technical grid off the clock */
   body.offline .stage-panel{background-image:none}
@@ -85,6 +102,12 @@
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   [hidden]{display:none!important}
   html{scroll-behavior:smooth}
+  /* keyboard focus never lands under the floating bar (WCAG 2.4.11); the
+     sections cancel it out below because their own top padding already
+     clears the bar, so anchor jumps land exactly where they did before */
+  html{scroll-padding-top:96px}
+  @media (min-width:861px){section[id],footer[id]{scroll-margin-top:-96px}}
+  @media (max-width:860px){html{scroll-padding-top:74px}}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -94,8 +117,16 @@
     background:var(--card);color:var(--ink);
     font-family:var(--body);font-size:16px;line-height:1.6;
     -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
   }
-  ::selection{background:var(--orange);color:#fff}
+  /* headings never leave a one-word last line; paragraphs avoid orphans */
+  /* headings were inheriting the body's 1.6 leading, so any title that
+     wrapped split into two loose lines; components that set their own win */
+  h1,h2,h3,h4,h5{text-wrap:balance;line-height:1.15}
+  p,li,figcaption{text-wrap:pretty}
+  /* kills the 300ms double-tap delay on every control without touching zoom */
+  a,button,input,textarea,label,summary,[role="button"]{touch-action:manipulation}
+  ::selection{background:var(--orange);color:var(--on-orange)}
   a{color:inherit}
   /* one visible focus ring for everything interactive, not just links */
   a:focus-visible,button:focus-visible,[tabindex]:focus-visible,
@@ -105,8 +136,8 @@
   /* skip link: the first tab stop, parked off-screen until focused */
   .skiplink{
     position:fixed;left:12px;top:-120px;z-index:200;
-    background:var(--orange);color:#fff;text-decoration:none;
-    font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    background:var(--orange);color:var(--on-orange);text-decoration:none;
+    font-family:var(--mono);font-size:12px;letter-spacing:var(--track-label);text-transform:uppercase;
     padding:12px 18px;border-radius:10px;transition:top .18s ease-out;
   }
   .skiplink:focus{top:12px}

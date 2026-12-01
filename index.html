@@ -37,8 +37,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
 <link rel="stylesheet" href="styles/09-feedback.css">
 <link rel="stylesheet" href="styles/10-sky.css">
 <link rel="stylesheet" href="styles/11-assistant.css">
+<link rel="stylesheet" href="styles/12-writeups.css">
 <script defer src="scripts/01-hero.js"></script>
-<script defer src="scripts/02-projects.js"></script>
 <script defer src="scripts/03-experience.js"></script>
 <script defer src="scripts/04-overlays.js"></script>
 <script defer src="scripts/05-contact.js"></script>
@@ -54,6 +54,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
 <script defer src="scripts/16-assistant.js"></script>
 <script defer src="scripts/17-groupone.js"></script>
 <script defer src="scripts/18-certs.js"></script>
+<script defer src="blog/posts.js"></script>
+<script defer src="scripts/19-writeups.js"></script>
 </head>
 <body>
 
@@ -204,6 +206,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     <a href="#groupone">My Team</a>
     <a href="#stack">Stack</a>
     <a href="#certs">Certifications</a>
+    <a href="#writeups">Writeups</a>
     <a href="#contact">Contacts</a>
     <span class="bar-nav-glow" aria-hidden="true"></span>
   </nav>
@@ -380,7 +383,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     <div class="asst-chips" id="asstChips" aria-label="Topics"></div>
     <form class="asst-form" id="asstForm">
       <label class="sr-only" for="asstInput">Ask a question</label>
-      <input type="text" id="asstInput" placeholder="Ask about James..." autocomplete="off">
+      <input type="text" id="asstInput" placeholder="Ask about James…" autocomplete="off">
       <button type="submit" aria-label="Send">&rarr;</button>
     </form>
   </section>
@@ -404,6 +407,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         <a href="#groupone">My Team</a>
         <a href="#stack">Stack</a>
         <a href="#certs">Certifications</a>
+        <a href="#writeups">Writeups</a>
         <a href="#contact">Contacts</a>
       </nav>
       <nav data-view="off" aria-label="Sections" hidden>
@@ -778,37 +782,76 @@ document.documentElement.setAttribute('data-theme', 'dark');
   <!-- ============ EXPERIENCE ============ -->
   <section class="sec" id="experience" data-view="pro" aria-label="Experience" style="padding-top:0">
     <div class="sec-head">
-      <h2><button class="pa-open pa-open-xp" type="button">Experience<span class="h-cue">See all 7</span></button></h2>
-      <span class="meta big">Internship + org leadership</span>
+      <h2><button class="pa-open pa-open-xp" type="button">Experience<span class="h-cue">See all 9</span></button></h2>
+      <span class="meta big">Internships + org leadership</span>
     </div>
+    <div class="xp-group">
+    <h3 class="xp-group-h">Professional</h3>
     <div class="xp">
       <button class="xp-row" type="button" aria-expanded="true">
         <div class="xp-co">
-          <img class="olg" src="logos/dost.png" alt="">
+          <img class="olg" src="logos/maribank.png" alt="">
           <div class="co-txt">
-            <h3>Department of Science and Technology</h3>
-            <span class="span">Manila · Jul 2026 – Aug 2026 · 2 mos</span>
+            <h3>MariBank Philippines, Inc.</h3>
+            <span class="span">Ortigas, Philippines</span>
           </div>
         </div>
         <div class="xp-right">
           <ul class="xp-role">
-          <li><h4>Software Developer Intern</h4><p class="r-when">Jul 2026 - Aug 2026 · 2 mos</p></li>
+          <li><h4>Information Security &amp; Data Governance Intern</h4><p class="r-when">Oct 2026 – Dec 2026 · 3 mos</p></li>
         </ul>
-          <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Contributed to the development and security of DOST software systems across the frontend, backend, and file service layers. Focused primarily on identifying and remediating application security vulnerabilities, including an authentication flaw that accepted forged tokens due to improper signature validation. Secured file handling by validating uploaded content against declared file types, preventing malicious files containing embedded scripts, and addressing vulnerabilities in SVG processing and upload workflows. Supported frontend and backend development while conducting security audits, documenting findings using CWE classifications, and implementing security-focused fixes across the application stack.</li></ul></div></div>
+          <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Processed 4,000+ records through my automated filtering system to identify and consolidate PRAs for efficient review. Centralized 100+ rows of confidential records in my Data Privacy Inventory for the PIA and DPO, supporting security and governance. Automated Privacy Impact Assessments to evaluate risks, identify security gaps, and assess data protection measures.</li></ul></div></div>
         </div>
         <span class="xp-cue" aria-hidden="true"><span class="pm"></span></span>
       </button>
       <button class="xp-row" type="button" aria-expanded="false">
         <div class="xp-co">
-          <img class="olg" src="logos/microsoft.png" alt="">
+          <img class="olg" src="logos/mvmc.png" alt="">
           <div class="co-txt">
-            <h3>Microsoft PUP Student Community</h3>
-            <span class="span">Aug 2026 – Present · 1 mo</span>
+            <h3>Marikina Valley Medical Center</h3>
+            <span class="span">Marikina, Philippines</span>
           </div>
         </div>
         <div class="xp-right">
           <ul class="xp-role">
-          <li><h4>Security Operations Lead</h4><p class="r-when">Aug 2026 - Present · 1 mo</p></li>
+          <li><h4>Data Privacy &amp; Information Management Associate</h4><p class="r-when">Aug 2026 – Oct 2026 · 3 mos</p></li>
+        </ul>
+          <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Digitized and encoded sensitive patient records while maintaining data integrity, accuracy, and confidentiality. Executed secure data transfers of confidential healthcare records, minimizing unauthorized access and data exposure.</li></ul></div></div>
+        </div>
+        <span class="xp-cue" aria-hidden="true"><span class="pm"></span></span>
+      </button>
+      <button class="xp-row" type="button" aria-expanded="false">
+        <div class="xp-co">
+          <img class="olg" src="logos/dost.png" alt="">
+          <div class="co-txt">
+            <h3>Department of Science and Technology</h3>
+            <span class="span">Manila · Internship</span>
+          </div>
+        </div>
+        <div class="xp-right">
+          <ul class="xp-role">
+          <li><h4>Software Developer Intern</h4><p class="r-when">Jul 2026 – Aug 2026 · 2 mos</p></li>
+        </ul>
+          <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Contributed to the development and security of DOST software systems across the frontend, backend, and file service layers. Focused primarily on identifying and remediating application security vulnerabilities, including an authentication flaw that accepted forged tokens due to improper signature validation. Secured file handling by validating uploaded content against declared file types, preventing malicious files containing embedded scripts, and addressing vulnerabilities in SVG processing and upload workflows. Supported frontend and backend development while conducting security audits, documenting findings using CWE classifications, and implementing security-focused fixes across the application stack.</li></ul></div></div>
+        </div>
+        <span class="xp-cue" aria-hidden="true"><span class="pm"></span></span>
+      </button>
+    </div>
+    </div>
+    <div class="xp-group">
+    <h3 class="xp-group-h">Organizations</h3>
+    <div class="xp">
+      <button class="xp-row" type="button" aria-expanded="false">
+        <div class="xp-co">
+          <img class="olg" src="logos/microsoft.png" alt="">
+          <div class="co-txt">
+            <h3>Microsoft PUP Student Community</h3>
+            <span class="span">Student org</span>
+          </div>
+        </div>
+        <div class="xp-right">
+          <ul class="xp-role">
+          <li><h4>Security Operations Lead</h4><p class="r-when">Aug 2026 – Present · 1 mo</p></li>
         </ul>
           <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Leads security-operations training and monitoring exercises for the Microsoft PUP Student Community, designing hands-on sessions that walk members through log analysis, alert triage, and incident-response fundamentals within a SOC workflow. Builds simulated monitoring exercises so members can practice detecting and escalating suspicious activity in a controlled environment, reinforcing the same blue-team habits used in real security operations centers. Works to raise the community's baseline security literacy by pairing Microsoft's security tooling and ecosystem with practical, scenario-based training.</li></ul></div></div>
         </div>
@@ -819,12 +862,12 @@ document.documentElement.setAttribute('data-theme', 'dark');
           <img class="olg" src="logos/pup.png" alt="">
           <div class="co-txt">
             <h3>Polytechnic University of the Philippines (OUS)</h3>
-            <span class="span">Manila, Philippines · Feb 2026 – Jul 2026 · 6 mos</span>
+            <span class="span">Manila, Philippines</span>
           </div>
         </div>
         <div class="xp-right">
           <ul class="xp-role">
-          <li><h4>Cybersecurity Lead (Project-Based)</h4><p class="r-when">Feb 2026 - Jul 2026 · 6 mos</p></li>
+          <li><h4>Cybersecurity Lead (Project-Based)</h4><p class="r-when">Feb 2026 – Jul 2026 · 6 mos</p></li>
         </ul>
           <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Led security efforts for the Polytechnic University of the Philippines Open University System, overseeing the security posture of internal systems handling sensitive personnel data. Implemented secure authentication by enforcing strong password requirements aligned with modern security standards, reducing the risk of credential-based attacks. Established data handling policies to support the confidentiality, integrity, and availability of personnel information, giving the project a clear framework for how sensitive records were stored, accessed, and protected. Implemented automated security scanning to detect vulnerabilities, insecure dependencies, and misconfigurations, allowing issues to be caught and addressed early in the development lifecycle.</li></ul></div></div>
         </div>
@@ -840,9 +883,9 @@ document.documentElement.setAttribute('data-theme', 'dark');
         </div>
         <div class="xp-right">
           <ul class="xp-role">
-          <li><h4>Vice Chief Technology Officer</h4><p class="r-when">Jul 2026 - Present · 2 mos</p></li>
-          <li><h4>Junior Networking Officer</h4><p class="r-when">Feb 2026 - Jul 2026 · 6 mos</p></li>
-          <li><h4>Cybersecurity Cadet</h4><p class="r-when">Nov 2025 - Feb 2026 · 4 mos</p></li>
+          <li><h4>Vice Chief Technology Officer</h4><p class="r-when">Jul 2026 – Present · 2 mos</p></li>
+          <li><h4>Junior Networking Officer</h4><p class="r-when">Feb 2026 – Jul 2026 · 6 mos</p></li>
+          <li><h4>Cybersecurity Cadet</h4><p class="r-when">Nov 2025 – Feb 2026 · 4 mos</p></li>
         </ul>
           <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Led technical initiatives centered around enterprise networking and infrastructure security. I applied CCNA concepts such as VLANs, trunking, STP, subnetting, DHCP, DNS, and network segmentation to design and evaluate secure network environments. I also designed, analyzed, and troubleshot network topologies using Cisco Packet Tracer, translating theoretical networking concepts into practical infrastructure solutions while considering reliability, scalability, and security.</li><li class="past"><span class="pt-role">Junior Networking Officer</span>Delivered a speakership on fundamental networking concepts and protocols, and how they integrate with cybersecurity infrastructure. To further deepen my technical expertise in network operations, I also completed a comprehensive three-week CCNA program at a dedicated training center.</li><li class="past"><span class="pt-role">Cybersecurity Cadet</span>Trained in foundational network security principles to effectively understand and identify potential infrastructure threats. I utilized Wireshark for packet analysis, gaining practical, hands-on experience in network traffic monitoring and protocol inspection.</li></ul></div></div>
         </div>
@@ -858,9 +901,9 @@ document.documentElement.setAttribute('data-theme', 'dark');
         </div>
         <div class="xp-right">
           <ul class="xp-role">
-          <li><h4>Cybersecurity Compliance Analyst</h4><p class="r-when">Feb 2026 - Present · 7 mos</p></li>
-          <li><h4>Red Team Cadet</h4><p class="r-when">Dec 2025 - Feb 2026 · 3 mos</p></li>
-          <li><h4>Cybersecurity Cadet</h4><p class="r-when">Nov 2025 - Dec 2025 · 2 mos</p></li>
+          <li><h4>Cybersecurity Compliance Analyst</h4><p class="r-when">Feb 2026 – Present · 7 mos</p></li>
+          <li><h4>Red Team Cadet</h4><p class="r-when">Dec 2025 – Feb 2026 · 3 mos</p></li>
+          <li><h4>Cybersecurity Cadet</h4><p class="r-when">Nov 2025 – Dec 2025 · 2 mos</p></li>
         </ul>
           <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Supported the cybersecurity education program for a cohort of more than 200 Cybersecurity Cadets. My role involved reviewing and maintaining the integrity of cybersecurity learning materials to ensure that technical information was accurate, relevant, and suitable for participants. I also co-facilitated cybersecurity workshops covering security concepts, tools, and best practices, helping translate technical topics into practical learning experiences. As part of the program, I designed a controlled CTF challenge that introduced participants to vulnerability exploitation in a safe, educational environment.</li><li class="past"><span class="pt-role">Red Team Cadet</span>Conducted introductory vulnerability assessments to identify and evaluate common weaknesses within web applications. To better understand and mitigate database-layer vulnerabilities, I also executed basic SQL injection techniques within safe, controlled environments.</li><li class="past"><span class="pt-role">Cybersecurity Cadet</span>Completed comprehensive foundational training focused on core cybersecurity concepts. Through this program, I developed a strong understanding of current threat landscapes and defensive best practices to protect digital environments.</li></ul></div></div>
         </div>
@@ -871,12 +914,12 @@ document.documentElement.setAttribute('data-theme', 'dark');
           <img class="olg" src="logos/aws-cloud-club.png" alt="">
           <div class="co-txt">
             <h3>AWS Cloud Club PUP</h3>
-            <span class="span">Dec 2025 – Present · 9 mos</span>
+            <span class="span">Student org</span>
           </div>
         </div>
         <div class="xp-right">
           <ul class="xp-role">
-          <li><h4>Associate, Department of Network Security</h4><p class="r-when">Dec 2025 - Present · 9 mos</p></li>
+          <li><h4>Associate, Department of Network Security</h4><p class="r-when">Dec 2025 – Present · 9 mos</p></li>
         </ul>
           <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Contributed to hands-on cloud security activities focused on designing and deploying secure AWS infrastructure. Participated in provisioning Amazon EC2 instances, configuring Virtual Private Clouds (VPCs), implementing network segmentation, and applying the Principle of Least Privilege to strengthen cloud environments. The experience provided practical exposure to cloud architecture and security engineering, while collaborating with other builders to understand how security can be integrated throughout the infrastructure deployment lifecycle.</li></ul></div></div>
         </div>
@@ -887,27 +930,28 @@ document.documentElement.setAttribute('data-theme', 'dark');
           <img class="olg" src="logos/enovators.png" alt="">
           <div class="co-txt">
             <h3>AWS User Group e:Novators Philippines</h3>
-            <span class="span">Feb 2026 – Present · 7 mos</span>
+            <span class="span">User group</span>
           </div>
         </div>
         <div class="xp-right">
           <ul class="xp-role">
-          <li><h4>Associate Marketing &amp; Communications Director</h4><p class="r-when">Feb 2026 - Present · 7 mos</p></li>
+          <li><h4>Associate Marketing &amp; Communications Director</h4><p class="r-when">Feb 2026 – Present · 7 mos</p></li>
         </ul>
           <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Led marketing and communications initiatives while promoting clear, responsible, and security-conscious digital communication. Developed and coordinated content designed to engage technical communities, translating complex technology into accessible messaging for broader audiences. Contributed to building digital trust by emphasizing responsible information sharing, privacy awareness, and effective communication of technology-related risks across organizational platforms.</li></ul></div></div>
         </div>
         <span class="xp-cue" aria-hidden="true"><span class="pm"></span></span>
       </button>
     </div>
+    </div>
   </section>
 
   <!-- ============ WORK ============ -->
   <section class="sec" id="work" data-view="pro" aria-label="Projects and field work" style="padding-top:0">
     <div class="sec-head">
-      <h2><button class="pa-open pa-open-proj" type="button">Projects / Field Work<span class="h-cue">See all 7</span></button></h2>
+      <h2><button class="pa-open pa-open-proj" type="button">Projects / Field Work<span class="h-cue">See all 8</span></button></h2>
       <span class="meta big">Builds, audits, hackathons, and competitions · 2025–2026</span>
     </div>
-    <div class="proj-rail">
+    <div class="proj-wrap">
       <div class="proj-grid">
       <article class="proj c1" data-repo="https://github.com/jamesmagpantay/PAMS---Ticketing-and-SIEM">
         <div class="proj-shot"><img src="photos/projects/siem.jpg" alt="SIEM dashboard and ticket queue" loading="lazy"></div>
@@ -973,71 +1017,6 @@ document.documentElement.setAttribute('data-theme', 'dark');
           <span class="fact">Immutable policies enforced across a two-repo trust boundary</span>
         </div>
       </article>
-        <!-- duplicated set: makes the marquee loop seamlessly -->
-      <article class="proj c1" aria-hidden="true" data-repo="https://github.com/jamesmagpantay/PAMS---Ticketing-and-SIEM">
-        <div class="proj-shot"><img src="photos/projects/siem.jpg" alt="SIEM dashboard and ticket queue" loading="lazy"></div>
-        <div class="proj-body">
-          <h3>PUP OUS SIEM &amp; Ticketing System</h3>
-          <p>Custom SIEM engine for the PUP Open University System: SHA-256 hash chaining on every database write, source-IP alert grouping, and client-IP rate limits with account lockout.</p>
-          <span class="fact">100% audit-log tamper detection</span>
-        </div>
-      </article>
-      <article class="proj c2" aria-hidden="true" data-repo="https://github.com/jamesmagpantay/python_nmap_scanner" data-demo="https://lnkd.in/p/eeZiktUi">
-        <div class="proj-shot"><img src="photos/projects/scanner.jpg" alt="Port scanner output" loading="lazy"></div>
-        <div class="proj-body">
-          <h3>Automated Network Vulnerability &amp; Change Scanner</h3>
-          <p>Two-phase Python and Nmap engine for rapid host discovery and targeted OS version detection, with risk classification that labels open ports by severity and explains each finding.</p>
-          <span class="fact">Flags new, closed, and modified ports over time</span>
-        </div>
-      </article>
-      <article class="proj c3" aria-hidden="true" data-repo="https://github.com/pams-ous/pams-ous">
-        <div class="proj-shot"><img src="photos/projects/pams.jpg" alt="Personnel monitoring system" loading="lazy"></div>
-        <div class="proj-body">
-          <h3>PUP OUS Personnel Accomplishment Monitoring System</h3>
-          <p>Directed the end-to-end project lifecycle to automate task management for multi-departmental personnel, enforcing secure authentication aligned with modern password standards.</p>
-          <span class="fact">Data handling policies for confidentiality, integrity, availability</span>
-        </div>
-      </article>
-      <article class="proj c4" aria-hidden="true" data-links="none">
-        <div class="proj-shot"><img class="top" src="photos/projects/ctf.jpg" alt="TryHackMe AI Odyssey CTF" loading="lazy"></div>
-        <div class="proj-body">
-          <h3>AI Odyssey CTF · TryHackMe</h3>
-          <p>International CTF: bypassed LLM safety filters via prompt injection to capture flags, used Burp Suite to intercept model traffic, and analysed adversarial machine learning risks.</p>
-          <span class="fact">Flags captured, vulnerabilities exploited</span>
-        </div>
-      </article>
-      <article class="proj c1" aria-hidden="true" data-links="none">
-        <div class="proj-shot"><img src="photos/projects/dost.jpg" alt="DOST platform" loading="lazy"></div>
-        <div class="proj-body">
-          <h3>DOST Security Remediation</h3>
-          <p>Internship at the Department of Science and Technology: restored signature validation on an auth service accepting forged tokens, blocked malicious uploads, and patched SVG handling.</p>
-          <span class="fact">Production auth flaw closed</span>
-        </div>
-      </article>
-      <article class="proj c2" aria-hidden="true" data-links="none">
-        <div class="proj-shot"><img src="photos/projects/buddy.jpg" alt="PUP Enrollment Buddy chatbot" loading="lazy"></div>
-        <div class="proj-body">
-          <h3>PUP Enrollment Buddy · AWS Cloud Club</h3>
-          <p>RAG chatbot built with LangFlow, DataStax Astra DB, and Google AI Studio to refine university processes, with prompt engineering to sharpen response accuracy and relevance.</p>
-          <span class="fact">LLM architecture in a real conversational interface</span>
-        </div>
-      </article>
-      <article class="proj c4" aria-hidden="true" data-repo="https://github.com/Utokotok/groupone-eely">
-        <div class="proj-shot"><img src="photos/projects/eely.jpg" alt="Eely bill scanner" loading="lazy"></div>
-        <div class="proj-body">
-          <h3>Eely · CODEKADA</h3>
-          <p>Cybersecurity lead on an AI electricity bill scanner: formulated data privacy protocols for AI modelling, secured data integrity during extraction, and shaped the energy-insight UI.</p>
-          <span class="fact">100% compliance securing sensitive utility data</span>
-        </div>
-      </article>
-      <article class="proj c3" aria-hidden="true" data-repo="https://github.com/Utokotok/Skillet/tree/main">
-        <div class="proj-shot"><img src="photos/projects/skillet.png" alt="Skillet skills library dashboard" loading="lazy"></div>
-        <div class="proj-body">
-          <h3>Skillet</h3>
-          <p>A reusable skills library for IBM Bob IDE: coding standards, security guidelines, and validation checks codified as structured, versioned skills, enforced through immutable policies split across a two-repo governance model.</p>
-          <span class="fact">Immutable policies enforced across a two-repo trust boundary</span>
-        </div>
-      </article>
       </div>
     </div>
   </section>
@@ -1051,7 +1030,6 @@ document.documentElement.setAttribute('data-theme', 'dark');
     <div class="off-grid grp-cols">
       <div style="display:flex;flex-direction:column;gap:clamp(14px,1.8vw,22px);max-width:58ch">
         <div class="nx" style="margin:0;padding-top:0">
-          <span class="nx-kick">CTF &amp; hackathon team</span>
           <p>Group One started as a hackathon team, before cybersecurity pulled us in. We're a CTF team now, though we still show up for hackathons together. Proudest result so far: 8th place out of almost 600 teams from around the world, in a TryHackMe CTF room.</p>
           <span class="nx-meta">8th of ~600 teams worldwide &middot; TryHackMe CTF</span>
         </div>
@@ -1134,8 +1112,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
       <div class="row earned" data-cert="ciscointro" tabindex="0" role="button"><img class="lg" src="logos/cisco-intro-cybersecurity.png" alt=""><div><h3>Introduction to Cybersecurity</h3><p class="via">Cisco Networking Academy</p></div><span class="yr">2026</span><span class="st">Earned</span></div>
       <div class="row" data-cert="google" tabindex="0" role="button"><img class="lg" src="logos/google-cyber.png" alt=""><div><h3>Google Cybersecurity Professional</h3><p class="via">Coursera</p></div><span class="yr">est. 2026</span><span class="st">In progress</span></div>
       <div class="row" data-cert="isc2cc" tabindex="0" role="button"><img class="lg chip-lg" src="logos/isc2-cc.png" alt=""><div><h3>ISC2 Certified in Cybersecurity</h3><p class="via">ISC2 Candidate</p></div><span class="yr">est. 2027</span><span class="st">Candidate</span></div>
-      <div class="row" data-cert="secplus" tabindex="0" role="button"><img class="lg" src="logos/security-plus.png" alt=""><div><h3>CompTIA Security+</h3><p class="via">Next on the roadmap</p></div><span class="yr">target</span><span class="st">Target</span></div>
-      <div class="row" data-cert="ccna" tabindex="0" role="button"><img class="lg chip-lg" src="logos/ccna.png" alt=""><div><h3>Cisco CCNA</h3><p class="via">Training via Cisco NetConnect PUP</p></div><span class="yr">target</span><span class="st">Target</span></div>
+      <div class="row" data-cert="secplus" tabindex="0" role="button"><img class="lg" src="logos/security-plus.png" alt=""><div><h3>CompTIA Security+</h3><p class="via">Next on the roadmap</p></div><span class="yr" aria-hidden="true"></span><span class="st">Target</span></div>
+      <div class="row" data-cert="ccna" tabindex="0" role="button"><img class="lg chip-lg" src="logos/ccna.png" alt=""><div><h3>Cisco CCNA</h3><p class="via">Training via Cisco NetConnect PUP</p></div><span class="yr" aria-hidden="true"></span><span class="st">Target</span></div>
     </div>
   </section>
 
@@ -1172,14 +1150,20 @@ document.documentElement.setAttribute('data-theme', 'dark');
     </div>
   </section>
 
-  <!-- ============ WHAT'S NEXT ============ -->
-  <section id="nextup" data-view="pro" aria-label="What's next" style="padding-top:1px">
-    <div class="nx">
-      <span class="nx-kick">Coming next</span>
-      <h2 class="nx-h">Writeups &amp; blog</h2>
-      <p>I'm starting to write the work down: CTF walkthroughs, lab notes, and what I
-        learn from breaking things and then fixing them. Keep an eye on this space.</p>
-      <span class="nx-meta">In progress · check back soon</span>
+  <!-- ============ WRITEUPS ============
+       The cards are rendered by scripts/19-writeups.js from blog/posts.js,
+       the same list the blog index reads. Without JS the link below is
+       still a working way in. -->
+  <section class="sec" id="writeups" data-view="pro" aria-label="Writeups">
+    <div class="sec-head">
+      <h2><a class="wr-open" href="blog/index.html">Writeups<span class="h-cue">Read all</span></a></h2>
+      <span class="meta big">CTF walkthroughs, lab notes, and what breaking things teaches</span>
+    </div>
+    <div class="wr-grid" id="wr-grid">
+      <a class="wr-card wr-fallback" href="blog/index.html">
+        <span class="wr-kick">Writeups</span>
+        <h3>Read the writeups &rarr;</h3>
+      </a>
     </div>
   </section>
 
@@ -1262,7 +1246,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
 <div class="pm" id="pm" role="dialog" aria-modal="true" aria-label="Project detail">
   <div class="pm-panel">
-    <div class="pm-shot"><img id="pm-img" src="" alt=""></div>
+    <div class="pm-shot"><img id="pm-img" alt=""></div>
     <div class="pm-body">
       <button class="pm-close" type="button" aria-label="Close">&times;</button>
       <h3 id="pm-title"></h3>
@@ -1284,13 +1268,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
   <button class="lb-close" type="button" aria-label="Close">&times;</button>
-  <figure><img id="lb-img" src="" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
 </div>
 
 <div class="pm" id="cm" role="dialog" aria-modal="true" aria-label="Certification detail">
   <div class="pm-panel">
     <div class="pm-shot" id="cm-shot">
-      <img id="cm-img" src="" alt="" hidden>
+      <img id="cm-img" alt="" hidden>
       <div class="cm-empty" id="cm-empty" hidden>
         <svg class="cm-empty-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="18" height="14" rx="2"/>

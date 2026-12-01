@@ -9,12 +9,12 @@
   /* ---------- the menu control, and the sheet it opens ---------- */
   .menu-btn{
     display:none;align-items:center;gap:9px;cursor:pointer;white-space:nowrap;
-    font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:var(--track-label);text-transform:uppercase;
     border:1.5px solid var(--pill-line);border-radius:99px;padding:10px 16px;
     background:transparent;color:var(--cream);min-height:44px;
     transition:border-color .18s ease-out,background .18s ease-out,color .18s ease-out;
   }
-  .menu-btn:hover{border-color:var(--orange);background:var(--orange);color:#fff}
+  .menu-btn:hover{border-color:var(--orange);background:var(--orange);color:var(--on-orange)}
   .menu-ico{display:flex;flex-direction:column;justify-content:center;gap:3px;width:16px;height:12px}
   .menu-ico i{display:block;height:2px;background:currentColor;border-radius:2px;transition:translate .2s ease-out}
   .menu-btn[aria-expanded="true"] .menu-ico i:first-child{translate:0 5px}
@@ -34,7 +34,7 @@
     padding-bottom:14px;border-bottom:1px solid var(--bar-line);
   }
   .msheet-title{
-    font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:var(--track-label);
     text-transform:uppercase;color:var(--cream-dim);
   }
   .msheet-close{
@@ -43,7 +43,7 @@
     background:transparent;color:var(--cream);border:1.5px solid var(--pill-line);
     transition:background .18s ease-out,border-color .18s ease-out,color .18s ease-out;
   }
-  .msheet-close:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+  .msheet-close:hover{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
   .msheet-nav{
     display:flex;flex-direction:column;
     margin:clamp(14px,4vh,30px) 0 clamp(20px,5vh,36px);
@@ -60,20 +60,20 @@
   .msheet-flip{justify-content:center;min-height:50px;font-size:11px;padding:14px 18px}
   .msheet-ctl{display:flex;gap:10px;flex-wrap:wrap}
   .msheet-ctl .thm-btn,.msheet-ctl .mus-btn,.msheet-ctl .sfx-btn{
-    flex:1 1 auto;justify-content:center;min-height:48px;font-size:10.5px;padding:12px 14px;
+    flex:1 1 auto;justify-content:center;min-height:48px;font-size:11.5px;padding:12px 14px;
   }
   /* the labels are the point in here - keep them past the 600px cut-off */
   .msheet-ctl .thm-lab,.msheet-ctl .mus-lab,.msheet-ctl .sfx-lab{display:inline-block!important}
   /* explanatory, not detected - the page has no way to read the hardware
      switch, so this is a plain heads-up rather than a live status */
   .msheet-note{
-    font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:var(--track-mono);
     color:var(--cream-dim);text-align:center;margin:2px 0 0;
   }
   .msheet-cta{
     display:block;text-align:center;text-decoration:none;
-    font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-    background:var(--orange);color:#fff;border-radius:99px;padding:17px 20px;
+    font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:var(--track-label);text-transform:uppercase;
+    background:var(--orange);color:var(--on-orange);border-radius:99px;padding:17px 20px;
   }
   body.msheet-open{overflow:hidden}
   /* the sheet is full-screen and its own footer controls (theme/music/sound)
@@ -87,7 +87,6 @@
   .ph:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
   /* the rail is a scrollable region now, so it can take focus - the mask
      clips anything drawn outside it, so the ring goes on the inside */
-  .proj-rail:focus-visible{outline:2px solid var(--orange);outline-offset:-3px;border-radius:8px}
 
   /* ---------- viewport units that survive mobile browser chrome ---------- */
   @supports (height:100dvh){
@@ -104,6 +103,8 @@
       gap:12px;margin-top:4px;
     }
     .xp-cue .pm{width:38px;height:38px}
+    /* location + dates wrap on a phone rather than clipping at the card edge */
+    .xp-co .span{white-space:normal;overflow:visible;line-height:1.5}
     .xp-row[aria-expanded="true"] .xp-role h4{font-size:clamp(19px,4.4vw,26px)}
   }
 
@@ -181,27 +182,25 @@
     html:not(.js) .bar-nav{display:flex;flex-wrap:wrap;gap:8px 14px}
     body{padding-top:60px}
     /* headings must clear the fixed bar when an anchor lands on them */
-    section[id],footer[id]{scroll-margin-top:74px}
+    section[id],footer[id]{scroll-margin-top:0}  /* html scroll-padding-top supplies the 74px */
     .vbadge{min-height:44px}
     .skipto{bottom:calc(clamp(12px,2vw,24px) + 64px)}
   }
 
   /* ============ below 760px ============ */
   @media (max-width:760px){
-    /* the marquee card was wider than the screen it had to fit in */
-    .proj{width:min(82vw,420px)}
     .proj h3{font-size:clamp(20px,5.4vw,26px)}
     /* nothing on a phone should be able to push the page sideways */
     html,body{overflow-x:hidden}
     .h-cols{max-width:100%}
     .sec-cta p{font-size:clamp(34px,11vw,60px)}
     footer .big{font-size:clamp(38px,12vw,72px)}
-    .nx{padding:clamp(22px,6vw,34px)}
+    .nx{padding:clamp(22px,6vw,34px) 0}
     /* tap targets: 44px is the floor, everywhere */
     .dl a,.git,.f-links a,.msheet-nav a{min-height:44px}
     .dl a{display:flex;align-items:center;justify-content:center}
     .cform button[type=submit]{min-height:48px;align-self:stretch;text-align:center}
-    .h-cue{padding:9px 14px;font-size:11.5px;letter-spacing:.1em}
+    .h-cue{padding:9px 14px;font-size:11.5px;letter-spacing:var(--track-label)}
   }
 
   /* ====== below 900px: the stage stops being a collage ======
@@ -295,8 +294,8 @@
     #set-certs,#set-social{grid-template-columns:repeat(3,minmax(0,1fr))}
     .sticker img,.s2 img,.s4 img,.s7 img{height:clamp(44px,12.5vw,58px)}
     .sticker b{font-size:12.5px;line-height:1.2}
-    .sticker small{font-size:9.5px;letter-spacing:.05em}
-    .ss.revealed .num{font-size:9.5px}
+    .sticker small{font-size:11px;letter-spacing:var(--track-mono)}
+    .ss.revealed .num{font-size:11px}
     .dl a{padding:12px 18px;font-size:12px}
   }
 
@@ -352,5 +351,4 @@
     .stage-photo,body.offline .stage-photo{width:min(74vw,240px)}
     .bar-brand{font-size:11.5px}
     .h-line .ol{letter-spacing:.09em}
-    .proj{width:86vw}
   }

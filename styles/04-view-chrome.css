@@ -23,12 +23,12 @@
   @media (max-width:860px){.bar-nav{display:none}}
   .bar-flip,.vbadge{
     display:flex;align-items:center;gap:9px;cursor:pointer;white-space:nowrap;
-    font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:var(--track-label);text-transform:uppercase;
     border:1.5px solid var(--pill-line);border-radius:99px;padding:9px 16px;
     background:transparent;color:var(--cream);
     transition:border-color .18s ease-out,background .18s ease-out,color .18s ease-out;
   }
-  .bar-flip:hover,.vbadge:hover{border-color:var(--orange);background:var(--orange);color:#fff}
+  .bar-flip:hover,.vbadge:hover{border-color:var(--orange);background:var(--orange);color:var(--on-orange)}
   /* --cream is whichever of white/near-black reads against the bar in the
      palette you are in: #EFE9DC on the dark security bar, #15171A on the
      light one. So one value gives a white dot here and still holds up if the
@@ -37,7 +37,7 @@
     width:8px;height:8px;border-radius:50%;background:var(--cream);flex:none;
     transition:background .18s ease-out;
   }
-  .bar-flip:hover .dot,.vbadge:hover .dot{background:#fff}
+  .bar-flip:hover .dot,.vbadge:hover .dot{background:var(--on-orange)}
   body.offline .bar-flip:hover .dot,body.offline .vbadge:hover .dot{background:var(--ink)}
   .bar-flip .swap{color:var(--cream-dim);border-left:1px solid var(--pill-line);padding-left:9px}
   /* the header pill (#barflip only - #msheetflip in the mobile menu shares
@@ -49,13 +49,13 @@
      any more, the divider that used to separate it from one has nothing
      left to divide. */
   .bar-flip-ico{width:14px;height:14px;flex:none;color:var(--cream)}
-  .bar-flip:hover .bar-flip-ico{color:#fff}
+  .bar-flip:hover .bar-flip-ico{color:var(--on-orange)}
   #barflip .swap{border-left:none;padding-left:0}
   /* sound toggle - same pill language as the flip control */
   .bar-right{display:flex;align-items:center;gap:clamp(8px,1vw,14px)}
   .sfx-btn{
     display:flex;align-items:center;gap:9px;cursor:pointer;white-space:nowrap;
-    font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:var(--track-label);text-transform:uppercase;
     border:1.5px solid var(--pill-quiet);border-radius:99px;padding:9px 14px;
     background:transparent;color:var(--pill-fg);
     transition:border-color .18s ease-out,color .18s ease-out;
@@ -65,7 +65,7 @@
   /* in the floating bar specifically, "on" reads as filled orange, same
      accent .hero-top already uses for its own pressed state below - the
      bar's own base rule above stays the neutral outline for "off" */
-  .bar .sfx-btn[aria-pressed="true"]{background:var(--orange);color:#fff;border-color:var(--orange)}
+  .bar .sfx-btn[aria-pressed="true"]{background:var(--orange);color:var(--on-orange);border-color:var(--orange)}
   /* one speaker glyph either way - off wears the muted X any OS volume
      control uses, on swaps that for a pair of signal arcs that pulse
      outward, so the icon itself carries the "it's on" state rather than
@@ -92,7 +92,7 @@
      that just starts moving reads as simpler than two icons trading off */
   .mus-btn{
     display:flex;align-items:center;gap:9px;cursor:pointer;white-space:nowrap;
-    font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:var(--track-label);text-transform:uppercase;
     border:1.5px solid var(--pill-quiet);border-radius:99px;padding:9px 14px;
     background:transparent;color:var(--pill-fg);
     transition:border-color .18s ease-out,color .18s ease-out;
@@ -101,7 +101,7 @@
   .mus-btn[aria-pressed="true"]{color:var(--cream);border-color:#5A554C}
   /* same filled-orange "on" treatment as the sound toggle above, scoped
      to the floating bar */
-  .bar .mus-btn[aria-pressed="true"]{background:var(--orange);color:#fff;border-color:var(--orange)}
+  .bar .mus-btn[aria-pressed="true"]{background:var(--orange);color:var(--on-orange);border-color:var(--orange)}
   .mus-btn[disabled]{opacity:.45;cursor:not-allowed}
   /* a beamed pair of quavers - at 15px a single note with a flag turns to
      mush, while two noteheads under a beam stay legible. It matters more
@@ -143,7 +143,7 @@
   }
   .hero-top .mus-ico{width:18px;height:18px}
   .hero-top .mus-btn:hover,
-  .hero-top .mus-btn[aria-pressed="true"]{background:var(--orange);color:#fff;border-color:var(--orange)}
+  .hero-top .mus-btn[aria-pressed="true"]{background:var(--orange);color:var(--on-orange);border-color:var(--orange)}
   @media (max-width:760px){.hero-top .mus-btn{font-size:12px;padding:10px 15px}}
   @media (max-width:600px){.mus-btn .mus-lab{display:none}.mus-btn{padding:9px 11px}}
   /* volume popover: only on the two desktop music pills (the bar and the
@@ -242,7 +242,7 @@
   /* theme pill - same shell again; the icon shows the mode you are in */
   .thm-btn{
     display:flex;align-items:center;gap:9px;cursor:pointer;white-space:nowrap;
-    font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:var(--track-label);text-transform:uppercase;
     border:1.5px solid var(--pill-quiet);border-radius:99px;padding:9px 14px;
     background:transparent;color:var(--pill-fg);
     transition:border-color .18s ease-out,color .18s ease-out;
@@ -271,7 +271,7 @@
     border:2px solid var(--orange);color:var(--cream);
   }
   .hero-top .thm-ico{width:18px;height:18px}
-  .hero-top .thm-btn:hover{background:var(--orange);color:#fff}
+  .hero-top .thm-btn:hover{background:var(--orange);color:var(--on-orange)}
   @media (max-width:760px){.hero-top .thm-btn{font-size:12px;padding:10px 15px}}
   @media (max-width:600px){.thm-btn .thm-lab{display:none}.thm-btn{padding:9px 11px}}
   /* gap sizes are tuned per content, not per side - the wider gap suits
@@ -286,7 +286,7 @@
   }
   .hero-top .sfx-ico{width:18px;height:18px}
   .hero-top .sfx-btn:hover,
-  .hero-top .sfx-btn[aria-pressed="true"]{background:var(--orange);color:#fff;border-color:var(--orange)}
+  .hero-top .sfx-btn[aria-pressed="true"]{background:var(--orange);color:var(--on-orange);border-color:var(--orange)}
   /* three soft pulses on arrival, then it stops asking */
   .hero-top .sfx-btn[aria-pressed="false"]{animation:sfx-pulse 2.2s ease-out 1.4s 3}
   @keyframes sfx-pulse{
@@ -297,11 +297,11 @@
   @media (max-width:760px){.hero-top .sfx-btn{font-size:12px;padding:10px 15px}}
   @media (max-width:600px){.sfx-btn .sfx-lab{display:none}.sfx-btn{padding:9px 11px}}
 
-  .bar-flip:hover .swap{color:#fff;border-color:rgba(255,255,255,.5)}
+  .bar-flip:hover .swap{color:var(--on-orange);border-color:rgba(0,0,0,.25)}
   /* nav swap: links drop in one after another, the bar sweeps behind them */
   .bar-nav a,.bar-flip span:not(.swap),.vbadge span:not(.dot){
     display:inline-block;
-    animation:nav-in .62s cubic-bezier(.22,1.35,.36,1) backwards;
+    animation:nav-in .5s cubic-bezier(.16,1,.3,1) backwards;
   }
   .bar-nav a:nth-child(1){animation-delay:.06s}
   .bar-nav a:nth-child(2){animation-delay:.13s}
@@ -310,9 +310,8 @@
   .bar-nav a:nth-child(5){animation-delay:.34s}
   .bar-nav a:nth-child(6){animation-delay:.41s}
   @keyframes nav-in{
-    0%{opacity:0;translate:0 -26px;scale:.86;filter:blur(6px)}
-    60%{opacity:1;filter:blur(0)}
-    100%{opacity:1;translate:0 0;scale:1}
+    0%{opacity:0;translate:0 -10px;filter:blur(4px)}
+    100%{opacity:1;translate:0 0;filter:blur(0)}
   }
   /* an orange light sweeps across the bar as the page underneath changes */
   .bar::after{
@@ -328,9 +327,9 @@
   }
   .bar.flipping{border-bottom-color:var(--orange)}
   .bar.flipping .bar-brand .mark{color:var(--orange);scale:1.25}
-  .bar .bar-brand .mark{transition:color .45s ease-out,scale .45s cubic-bezier(.22,1.35,.36,1)}
+  .bar .bar-brand .mark{transition:color .45s ease-out,scale .45s cubic-bezier(.16,1,.3,1)}
   /* the status dot snaps over as the view lands */
-  .bar.flipping .dot,.vbadge.flipping .dot{animation:dot-pop .6s cubic-bezier(.22,1.35,.36,1)}
+  .bar.flipping .dot,.vbadge.flipping .dot{animation:dot-pop .6s cubic-bezier(.16,1,.3,1)}
   @keyframes dot-pop{0%{scale:0}55%{scale:2.1}100%{scale:1}}
   .bar{
     overflow:hidden;
@@ -361,8 +360,8 @@
       position:relative;z-index:1;padding:9px 14px;border-radius:999px;
       white-space:nowrap;
     }
-    .bar-nav a[aria-current="true"]{color:#fff}
-    .bar-nav a[aria-current="true"]:hover{color:#fff}
+    .bar-nav a[aria-current="true"]{color:var(--on-orange);font-weight:500}
+    .bar-nav a[aria-current="true"]:hover{color:var(--on-orange)}
     .bar-nav-glow{
       position:absolute;top:0;bottom:0;left:0;z-index:0;
       width:0;border-radius:999px;background:var(--orange);
@@ -408,7 +407,7 @@
        utility icon (James: "make it more noticable"). border-color is kept
        transparent rather than removed outright so the shared .bar-flip,
        .vbadge hover rule below still has something to transition from. */
-    background:var(--orange);border-color:transparent;color:#fff;
+    background:var(--orange);border-color:transparent;color:var(--on-orange);
     box-shadow:0 10px 28px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.18);
     opacity:0;pointer-events:none;translate:0 12px;
     transition:opacity .28s ease-out,translate .28s cubic-bezier(.32,.72,0,1),
@@ -447,12 +446,12 @@
      fold - a moving thing just below the hero is the scroll invitation */
   .lead-arm .sec-head h2,.lead-arm .sec-head .meta{opacity:0;translate:0 26px;filter:blur(5px)}
   .lead-go .sec-head h2,.lead-go .sec-head .meta{
-    animation:lead-in .72s cubic-bezier(.22,1.35,.36,1) forwards;
+    animation:lead-in .72s cubic-bezier(.16,1,.3,1) forwards;
   }
   .lead-go .sec-head .meta{animation-delay:.09s}
   @keyframes lead-in{
-    0%{opacity:0;translate:0 26px;filter:blur(5px)}
-    100%{opacity:1;translate:0 0}
+    0%{opacity:0;translate:0 18px;filter:blur(5px)}
+    100%{opacity:1;translate:0 0;filter:blur(0)}
   }
   @media (prefers-reduced-motion: reduce){
     .lead-arm .sec-head h2,.lead-arm .sec-head .meta{opacity:1;translate:0 0;filter:none}

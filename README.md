@@ -8,6 +8,7 @@ in a browser and it runs; upload the folder and it is live.
 ```
 index.html      the markup, and two scripts that must stay inline (see below)
 404.html        the not-found page — deliberately standalone, see below
+blog/           the writeups: index, one HTML file per post, posts.js
 styles/         the stylesheet, in load order
 scripts/        the behaviour, in load order
 logos/ photos/ docs/ audio/       assets
@@ -58,6 +59,23 @@ talk to each other through four globals only:
 
 `14-feedback.js` loads last but defines two of those. That is fine — nothing
 calls them until a visitor clicks something, long after every file has run.
+
+## blog/
+
+| file | what it is |
+|---|---|
+| `posts.js` | the one list of posts (newest first). The homepage strip, the blog index and each post's "Read next" all render from it |
+| `index.html` | the writeups index, with topic filters built from the posts' tags |
+| `<slug>.html` | one post. `demo-recon-to-root.html` is the demo and the template |
+| `blog.css` / `blog.js` | the blog's own styles and behaviour; loads `../styles/01-tokens.css` for the palette |
+
+**Adding a post:** copy `demo-recon-to-root.html` to `<slug>.html`, change the
+`<head>` title/description, the header, `data-slug` on `<body>`, and the
+content inside `<article class="prose">`. Then add an entry at the top of
+`posts.js`. `h2`s are numbered and listed in the table of contents
+automatically. Delete the demo's file and entry once a real post exists.
+
+The homepage side is `styles/12-writeups.css` and `scripts/19-writeups.js`.
 
 ## The two inline scripts
 

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recon to root on a fictional box — James Magpantay</title>
+<meta name="description" content="A demo writeup that walks a made-up lab machine from first scan to final flag.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Recon to root on a fictional box">
+<meta property="og:description" content="A demo writeup that walks a made-up lab machine from first scan to final flag.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#171512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/01-tokens.css">
+<link rel="stylesheet" href="blog.css">
+<script defer src="posts.js"></script>
+<script defer src="blog.js"></script>
+</head>
+<!-- data-slug must match this file's entry in posts.js (it drives "Read next") -->
+<body data-slug="demo-recon-to-root">
+<a class="skiplink" href="#post">Skip to the writeup</a>
+
+<header class="bt">
+  <a class="bt-brand" href="../index.html" aria-label="James Magpantay, back to the portfolio">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M20 0H80A20 20 0 0 1 100 20V80A20 20 0 0 1 80 100H0V20A20 20 0 0 1 20 0ZM41 26V74H12V61H28V26ZM49 74V26H62L68.5 44L75 26H88V74H75V50L68.5 62L62 50V74Z"/></svg>
+    <span>James Magpantay</span>
+  </a>
+  <nav class="bt-nav" aria-label="Site">
+    <a class="bt-home" href="../index.html">Portfolio</a>
+    <a href="index.html">Writeups</a>
+    <a class="bt-cta" href="../index.html#contact">Contact</a>
+  </nav>
+  <i class="bt-prog" aria-hidden="true"></i>
+</header>
+
+<main>
+  <header class="ph">
+    <div class="ph-in">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="index.html">Writeups</a><span class="sep">/</span>
+        <a href="index.html?tag=CTF">CTF</a>
+        <span class="demo-badge">Demo post · placeholder content</span>
+      </nav>
+      <h1>Recon to root on a fictional box</h1>
+      <p class="ph-dek">A made-up lab machine, walked from the first scan to the final flag. Every
+        host, port and flag here is invented: this post exists to show what a writeup looks like on this site.</p>
+      <div class="ph-meta">
+        <span class="who"><img src="../signature/headshot-circle.png" alt="">James Magpantay</span>
+        <time datetime="2026-12-01">Dec 1, 2026</time>
+        <span>6 min read</span>
+        <span class="chips"><span class="chip">CTF</span><span class="chip">Walkthrough</span><span class="chip">Web</span></span>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt>Target</dt><dd>LANTERN (fictional)</dd></div>
+      <div><dt>Platform</dt><dd>Home lab</dd></div>
+      <div><dt>Difficulty</dt><dd>Easy<span class="lvl" aria-label="2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></dd></div>
+      <div><dt>Focus</dt><dd>Web · Linux privesc</dd></div>
+      <div><dt>Time</dt><dd>~2 hours</dd></div>
+    </dl>
+  </header>
+
+  <div class="pw">
+    <aside class="toc" aria-label="On this page">
+      <span class="toc-h">On this page</span>
+      <ol id="toc-list"></ol>
+      <button class="toc-top" id="toc-top" type="button">↑ Back to top</button>
+    </aside>
+
+    <article class="prose" id="post">
+      <p><strong>LANTERN</strong> is a box I made up for this demo. The shape of the walkthrough
+        is the real thing, though: enumerate, find the one thing that looks wrong, pull on it, and
+        write down every dead end so the next attempt is faster.</p>
+
+      <div class="callout">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <b>Scope</b>
+        <span>Everything below ran against my own VM on an isolated host-only network. Only test
+          systems you own or have written permission to test.</span>
+      </div>
+
+      <h2>Recon</h2>
+      <p>Start wide, then narrow. A fast scan across every TCP port finds what is open; a second,
+        targeted scan fingerprints just those ports instead of wasting time on the other 65,000.</p>
+
+      <div class="code">
+        <div class="code-bar"><span>terminal · phase 1</span><button class="code-copy" type="button">Copy</button></div>
+<pre><code><span class="p">$ </span>nmap -p- --min-rate 2000 -oN all-ports.txt 10.10.10.42
+<span class="c"># results trimmed</span>
+<span class="k">22/tcp</span>   open  ssh
+<span class="k">80/tcp</span>   open  http
+<span class="k">8080/tcp</span> open  http-proxy</code></pre>
+      </div>
+
+      <div class="code">
+        <div class="code-bar"><span>terminal · phase 2</span><button class="code-copy" type="button">Copy</button></div>
+<pre><code><span class="p">$ </span>nmap -sC -sV -p 22,80,8080 10.10.10.42
+<span class="k">22/tcp</span>   open  ssh     <span class="s">OpenSSH 8.9p1</span>
+<span class="k">80/tcp</span>   open  http    <span class="s">nginx 1.18.0</span>  <span class="c">"Lantern Notes"</span>
+<span class="k">8080/tcp</span> open  http    <span class="s">Werkzeug 2.0.2</span> <span class="w">(debug=True)</span></code></pre>
+      </div>
+
+      <p>Three services. SSH is rarely the way in on an easy box, so it goes to the bottom of the
+        list. A Werkzeug server announcing <code>debug=True</code> goes straight to the top.</p>
+
+      <h3>What each port told me</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Port</th><th>Service</th><th>Note</th><th>Priority</th></tr></thead>
+          <tbody>
+            <tr><td>22</td><td>OpenSSH 8.9</td><td>Current, no known shortcut. Park it.</td><td><span class="sev lo">Low</span></td></tr>
+            <tr><td>80</td><td>nginx, notes app</td><td>Public notes, a login form, a file upload.</td><td><span class="sev md">Medium</span></td></tr>
+            <tr><td>8080</td><td>Werkzeug, debug on</td><td>Debug console may be reachable.</td><td><span class="sev hi">High</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Foothold</h2>
+      <p>The debug console on <code>/console</code> asks for a PIN. On a real system that PIN is
+        derived from machine details, so the question becomes: can I read files on this box from
+        somewhere else? The notes app on port 80 had an export feature that took a filename.</p>
+
+      <figure>
+        <img src="../photos/projects/scanner.jpg" alt="Placeholder screenshot standing in for the notes app" loading="lazy">
+        <figcaption>Placeholder image. A real post would show the export request in Burp here.</figcaption>
+      </figure>
+
+      <p>Swapping the exported filename for a path outside the notes folder returned the file
+        instead of an error. That is a path traversal, and it is enough to read what the PIN needs.</p>
+
+      <div class="callout warn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+        <b>The real lesson</b>
+        <span>Neither bug alone was critical. A read-only traversal plus a debug console left on
+          in production chained into code execution. Severity lives in combinations.</span>
+      </div>
+
+      <p>With a shell as the <code>notes</code> user, the first flag was in the home directory:</p>
+
+      <div class="flag">
+        <span class="flag-k">User flag</span>
+        <code>DEMO{n0t_a_r3al_fl4g_jus7_a_placeholder}</code>
+        <button type="button" aria-expanded="false">Reveal</button>
+      </div>
+
+      <h2>Privilege escalation</h2>
+      <p>The first three commands on any new shell: who am I, what can I run as someone else, and
+        what is running on a schedule. Press <kbd>Ctrl</kbd> + <kbd>R</kbd> and you will find
+        I type these often enough to search for them.</p>
+
+      <div class="code">
+        <div class="code-bar"><span>terminal · as notes</span><button class="code-copy" type="button">Copy</button></div>
+<pre><code><span class="p">notes@lantern:~$ </span>sudo -l
+User notes may run the following commands on lantern:
+    (root) NOPASSWD: <span class="w">/usr/bin/tar</span></code></pre>
+      </div>
+
+      <p><code>tar</code> as root, without a password, is a well-documented escalation: it can be
+        told to run a command at a checkpoint. One line later, the prompt ended in <code>#</code>.</p>
+
+      <ol>
+        <li>Confirm the sudo rule and that the binary is the real <code>tar</code>.</li>
+        <li>Use its checkpoint action to spawn a shell as root.</li>
+        <li>Read the root flag, then write down the fix while it is fresh.</li>
+      </ol>
+
+      <div class="flag">
+        <span class="flag-k">Root flag</span>
+        <code>DEMO{r00t_fl4gs_l00k_lik3_th1s}</code>
+        <button type="button" aria-expanded="false">Reveal</button>
+      </div>
+
+      <h2>Takeaways</h2>
+      <blockquote>
+        Enumeration is not the boring part before the hacking. It is the hacking.
+        <cite>Note to self</cite>
+      </blockquote>
+      <ul>
+        <li><strong>Defender view:</strong> never ship with a framework's debug mode on, and
+          resolve user-supplied paths against an allow-list rather than trusting them.</li>
+        <li><strong>Least privilege:</strong> a sudo rule for any binary that can run commands is
+          a sudo rule for a root shell.</li>
+        <li><strong>Process:</strong> two-phase scanning saved most of the recon time.</li>
+      </ul>
+
+      <div class="callout tip">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+        <b>Template note</b>
+        <span>To publish a real post, copy this file, replace the content inside
+          <code>&lt;article&gt;</code>, and add one entry to <code>blog/posts.js</code>.</span>
+      </div>
+    </article>
+  </div>
+
+  <section class="pe" aria-label="About this post">
+    <div class="pe-row">
+      <div class="pe-tags"><span class="chip">CTF</span><span class="chip">Walkthrough</span><span class="chip">Web</span></div>
+      <button class="pe-share" id="pe-share" type="button">Copy link</button>
+    </div>
+
+    <div class="author">
+      <img src="../signature/headshot-circle.png" alt="">
+      <div>
+        <b>James Magpantay</b>
+        <p>BSIT student at PUP Manila working toward SOC, GRC, network and cloud security roles.
+          <a href="../index.html">See the portfolio</a> or <a href="../index.html#contact">get in touch</a>.</p>
+      </div>
+    </div>
+
+    <div class="nextp">
+      <div class="nextp-h"><h2>Read next</h2><a href="index.html">All writeups →</a></div>
+      <div class="nextp-grid" id="nextp-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="bf">
+  <span>© 2026 James Randall A. Magpantay</span>
+  <a href="index.html">← All writeups</a>
+</footer>
+</body>
+</html>

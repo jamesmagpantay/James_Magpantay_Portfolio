@@ -1,14 +1,18 @@
   /* ---------- stage: cream panel + photo + stickers ---------- */
-  .stage{position:relative;padding:0 0 clamp(28px,4vw,56px)}
+  .stage{position:relative;padding:0 0 clamp(28px,calc(4 * var(--vw)),56px)}
   /* the intro copy used to sit in normal flow under the headline and its
      own height kept the panel clear of "SECURITY"'s baseline - now that it
      rides beside the headline instead (out of flow, see .h-intro), that
      clearance has to come from here directly */
-  @media (min-width:1000px){.stage{margin-top:clamp(105px,13.5vh,205px)}}
+  @media (min-width:1360px){.stage{margin-top:clamp(105px,13.5vh,205px)}}
+  /* stacked intro on tablets and small laptops: the portrait rises
+     clamp(150px,calc(15 * var(--vw)),280px) above the panel, so leave it that much air
+     under the lede instead of letting it cover the copy */
+  @media (min-width:761px) and (max-width:1359px){.stage{margin-top:clamp(120px,calc(14 * var(--vw)),190px)}}
   .stage-panel{
     position:relative;background:var(--panel);
     border-radius:0 200px 0 0;
-    height:clamp(360px,52vw,560px);overflow:hidden;
+    height:clamp(360px,calc(52 * var(--vw)),560px);overflow:hidden;
     background-image:
       linear-gradient(rgba(23,21,18,.07) 1px,transparent 1px),
       linear-gradient(90deg,rgba(23,21,18,.07) 1px,transparent 1px);
@@ -18,9 +22,9 @@
 
   /* cut-out photo: stands on the panel floor, rises over the headline (v1-style overlap) */
   .stage-photo{
-    position:absolute;left:50%;bottom:clamp(28px,4vw,56px);transform:translateX(-50%);
-    width:clamp(280px,40vw,470px);
-    height:calc(100% - clamp(28px,4vw,56px) + clamp(150px,15vw,280px));
+    position:absolute;left:50%;bottom:clamp(28px,calc(4 * var(--vw)),56px);transform:translateX(-50%);
+    width:clamp(280px,calc(40 * var(--vw)),470px);
+    height:calc(100% - clamp(28px,calc(4 * var(--vw)),56px) + clamp(150px,calc(15 * var(--vw)),280px));
     z-index:1;pointer-events:none;
   }
   .stage-photo img{cursor:pointer;pointer-events:auto;
@@ -30,7 +34,7 @@
   }
   .stage-photo img:not([hidden]){animation:pop .6s cubic-bezier(.16,1,.3,1)}
   /* the blazer crop is wider than the fleece; widen its box so both reach the same height */
-  body.offline .stage-photo{width:clamp(360px,51vw,600px)}
+  body.offline .stage-photo{width:clamp(360px,calc(51 * var(--vw)),600px)}
 
   /* CV buttons sit across the waist of the portrait, in both views */
   .dl{
@@ -38,7 +42,7 @@
     display:flex;gap:12px;pointer-events:auto;white-space:nowrap;
   }
   .dl a{
-    font-family:var(--mono);font-size:clamp(13px,1.15vw,17px);font-weight:700;letter-spacing:.09em;
+    font-family:var(--mono);font-size:clamp(13px,calc(1.15 * var(--vw)),17px);font-weight:700;letter-spacing:var(--track-label);
     text-transform:uppercase;text-decoration:none;
     border-radius:99px;padding:16px 28px;
     border:2px solid var(--chip-bg);background:var(--chip-bg);color:var(--chip-fg);
@@ -50,7 +54,7 @@
      photo's own tone to read as a button. A fixed, lighter warm brown
      stays legible against it regardless of theme. */
   body.offline .dl a{background:#5C4B37;border-color:#5C4B37;color:#F1E7D6}
-  .dl a:hover{background:var(--orange);color:#fff;border-color:var(--orange);translate:0 -3px}
+  .dl a:hover{background:var(--orange);color:var(--on-orange);border-color:var(--orange);translate:0 -3px}
   @media (max-width:640px){
     .dl{flex-direction:column;gap:9px;top:73%}
     .dl a{padding:13px 20px}
@@ -70,7 +74,7 @@
   .scroll-hint{
     position:absolute;left:50%;top:88%;translate:-50% 0;z-index:4;
     display:flex;flex-direction:column;align-items:center;gap:8px;
-    font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:var(--track-label);text-transform:uppercase;
     color:var(--cream);text-decoration:none;cursor:pointer;pointer-events:auto;
     transition:translate .18s ease-out;
   }
@@ -102,7 +106,7 @@
 
   .sticker{
     position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;
-    width:clamp(130px,15vw,200px);text-align:center;
+    width:clamp(130px,calc(15 * var(--vw)),200px);text-align:center;
     animation:morph .65s cubic-bezier(.34,1.56,.64,1) backwards,float 5.5s ease-in-out infinite;
   }
   @keyframes float{0%,100%{translate:0 0}50%{translate:0 -9px}}
@@ -118,8 +122,8 @@
   .sticker:not(.ss){cursor:pointer;transition:transform .2s ease-out,filter .2s ease-out}
   .sticker:not(.ss):hover{transform:scale(1.08);filter:drop-shadow(0 8px 16px rgba(0,0,0,.22))}
   .sticker:not(.ss):focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:12px}
-  .sticker img{width:100%;height:clamp(72px,9vw,124px);object-fit:contain}
-  .s2 img,.s4 img{height:clamp(92px,11.5vw,158px)}
+  .sticker img{width:100%;height:clamp(72px,calc(9 * var(--vw)),124px);object-fit:contain}
+  .s2 img,.s4 img{height:clamp(92px,calc(11.5 * var(--vw)),158px)}
   /* CTIA's badge is two logos, not one: AMA out front (the issuing school),
      TESDA tucked behind and to the side (the sponsor) - still visible,
      not competing for attention. .logo-pair takes over the box .sticker
@@ -136,14 +140,14 @@
      (which buried it behind the ledger row entirely; the hero sticker
      only looked fine by accident). */
   .logo-pair{position:relative;z-index:0;display:inline-block}
-  .sticker .logo-pair{width:100%;height:clamp(72px,9vw,124px)}
+  .sticker .logo-pair{width:100%;height:clamp(72px,calc(9 * var(--vw)),124px)}
   .logo-pair-sub{
     position:absolute;right:-10%;bottom:-12%;z-index:-1;
     width:52% !important;height:52% !important;object-fit:contain;
     filter:drop-shadow(0 3px 6px rgba(0,0,0,.32));
   }
-  .sticker b{font-weight:700;font-size:clamp(13.5px,1.3vw,18px);line-height:1.25;color:var(--ink)}
-  .sticker small{display:block;font-family:var(--mono);font-weight:400;font-size:clamp(10px,.82vw,12px);letter-spacing:.1em;text-transform:uppercase;color:var(--meta)}
+  .sticker b{font-weight:700;font-size:clamp(13.5px,calc(1.3 * var(--vw)),18px);line-height:1.25;color:var(--ink)}
+  .sticker small{display:block;font-family:var(--mono);font-weight:400;font-size:clamp(10px,calc(.82 * var(--vw)),12px);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--meta)}
   .s1{left:4%;top:6%;rotate:-7deg;animation-delay:.02s,.2s}
   .s2{left:20%;top:20%;rotate:3deg;animation-delay:.1s,1.4s}
   .s3{left:4%;top:44%;rotate:4deg;animation-delay:.06s,1.1s}
@@ -163,7 +167,7 @@
   .ss img{transition:scale .18s ease-out}
   .ss:hover img{scale:1.08}
   .ss .num{display:none}
-  .ss.revealed .num{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink);font-weight:500}
+  .ss.revealed .num{display:block;font-family:var(--mono);font-size:11px;letter-spacing:var(--track-mono);color:var(--ink);font-weight:500}
   .ss.revealed .hint{display:none}
 
   /* the social set reuses the cert stickers' s1-s8 positions/sizing, but the
@@ -171,7 +175,7 @@
      wrap to an extra line, pushing the right-hand column (linkedin/
      facebook/discord/phone) tall enough to collide. Space that column out
      with its own top/bottom values instead of the cert ones. */
-  .ss small{font-size:clamp(9px,.75vw,11px)}
+  .ss small{font-size:clamp(9px,calc(.75 * var(--vw)),11px)}
   .ss.s5{top:7%}
   .ss.s6{top:32%}
   .ss.s7{bottom:22%;right:22%}

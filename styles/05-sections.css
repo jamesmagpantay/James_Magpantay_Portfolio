@@ -2,8 +2,14 @@
   .sec{padding:clamp(56px,9vh,110px) var(--gut)}
   .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:clamp(30px,5vh,52px)}
   .sec-head h2{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(34px,5vw,64px);line-height:1}
-  .sec-head .meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--meta)}
-  .sec-head .meta.big{font-size:clamp(14px,1.3vw,21px);letter-spacing:.07em;color:var(--meta-strong)}
+  .sec-head .meta{font-family:var(--mono);font-size:11.5px;letter-spacing:var(--track-label);text-transform:uppercase;color:var(--meta)}
+  /* section subtitles are sentences, so they read as sentences: the body
+     face in sentence case. Tracked mono caps stay for genuine tags only. */
+  .sec-head .meta.big{
+    font-family:var(--body);text-transform:none;letter-spacing:-.005em;
+    font-size:clamp(15px,1.3vw,20px);line-height:1.4;color:var(--meta-strong);
+    max-width:44ch;text-wrap:balance;
+  }
 
   /* education - three static cards, nothing to expand: unlike a work
      history, an institution's whole story is a couple of lines and a short
@@ -76,7 +82,7 @@
   /* tech stack - bare logos, grouped; security leads at a larger size */
   .tk-groups{display:flex;flex-direction:column;gap:clamp(24px,2.6vw,42px)}
   .tkg-h{
-    font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:var(--track-label);text-transform:uppercase;
     color:var(--meta);font-weight:500;
     padding-bottom:9px;margin-bottom:clamp(15px,1.7vw,23px);border-bottom:1px solid var(--line);
   }
@@ -102,7 +108,7 @@
     width:var(--sz);height:var(--sz);object-fit:contain;
     scale:var(--k,1);
   }
-  .tk-n{font-size:clamp(12px,.92vw,14px);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+  .tk-n{font-size:clamp(13px,.92vw,14px);font-weight:700;letter-spacing:-.01em;line-height:1.2}
   .tkg-main .tk-n{font-size:clamp(14px,1.15vw,18px)}
   /* the reverse of .chip-lg further down (the cert ledger's light card) -
      a pale or white-on-transparent mark (a game or show logo cut for a
@@ -172,7 +178,7 @@
   .row .via{font-size:13px;color:var(--meta)}
   .row .yr{font-family:var(--mono);font-size:11px;color:var(--meta);white-space:nowrap}
   .row .st{
-    font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:var(--track-label);text-transform:uppercase;
     border:1.5px solid var(--ink);border-radius:99px;padding:5px 13px;white-space:nowrap;
     transition:background .18s ease-out,color .18s ease-out;
   }
@@ -183,39 +189,34 @@
     .row .st{grid-column:2;justify-self:start}
   }
 
-  /* projects - one-row auto-scrolling carousel */
-  .proj-rail{
-    --g:clamp(20px,2.4vw,32px);
-    /* seconds for one full set to pass - the JS reads this to set drift speed */
-    --speed:68s;
-    position:relative;overflow-x:auto;overflow-y:hidden;cursor:grab;user-select:none;
-    scrollbar-width:none;-ms-overflow-style:none;
-    overscroll-behavior-x:contain;
-    /* bleed past the section padding so the row runs edge to edge */
-    margin-inline:calc(-1 * var(--gut));
-    padding-inline:var(--gut);
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
-            mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+  /* projects - a contained grid inside the content column. It used to be a
+     full-bleed auto-drifting carousel that ran past the column on both sides
+     and broke the page's edge; now two featured cards lead, then rows of
+     three, and nothing moves unless the visitor does. */
+  .proj-grid{
+    --g:clamp(16px,1.8vw,26px);
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--g);
   }
-  .proj-rail::-webkit-scrollbar{display:none}
-  .proj-rail.dragging{cursor:grabbing}
-  .proj-rail.dragging .proj{pointer-events:none}
-  .proj-grid{display:flex;gap:var(--g);width:max-content;padding:6px 0 18px}
-  /* the rail covers more ground on a big screen, so shorten the cycle to keep
-     the perceived pace even */
-  @media (min-width:1400px){.proj-rail{--speed:52s}}
-  @media (min-width:1900px){.proj-rail{--speed:46s}}
-  @media (prefers-reduced-motion:reduce){
-    .proj-rail{scroll-snap-type:x mandatory}
-    .proj{scroll-snap-align:center}
+  .proj-grid > .proj{grid-column:span 2}
+  .proj-grid > .proj:nth-child(-n+2){grid-column:span 3}
+  /* the smaller cards get a quieter scale so three fit without crowding */
+  .proj-grid > .proj:nth-child(n+3) h3{font-size:clamp(19px,1.45vw,24px)}
+  @media (max-width:1100px){
+    .proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .proj-grid > .proj,.proj-grid > .proj:nth-child(-n+2){grid-column:auto}
+  }
+  /* a phone shows the first four; "See all 8" in the heading holds the rest */
+  @media (max-width:700px){
+    .proj-grid{grid-template-columns:1fr}
+    .proj-grid > .proj:nth-child(n+5){display:none}
   }
   .proj{
-    flex:none;width:clamp(360px,44vw,660px);
+    min-width:0;
     border:2px solid var(--ink);border-radius:18px;padding:clamp(20px,1.6vw,26px);background:var(--light);
-    display:flex;flex-direction:column;gap:18px;
+    display:flex;flex-direction:column;gap:16px;
     transition:background .18s ease-out,box-shadow .18s ease-out,translate .18s ease-out;
   }
-  .proj-body{display:flex;flex-direction:column;gap:12px;min-width:0;flex:1}
+  .proj-body{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;flex:1}
   /* image tile - placeholder until real screenshots land; swap the div for an <img> */
   .proj-shot{
     position:relative;border:2px solid var(--ink);border-radius:12px;overflow:hidden;
@@ -227,7 +228,7 @@
     background:repeating-linear-gradient(45deg,rgba(23,21,18,.09) 0 2px,transparent 2px 9px);
   }
   .proj-shot span{
-    position:relative;font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+    position:relative;font-family:var(--mono);font-size:11px;letter-spacing:var(--track-label);
     text-transform:uppercase;color:rgba(23,21,18,.72);
   }
   .proj-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -239,20 +240,35 @@
   .proj.c4 .proj-shot{--shot:color-mix(in srgb,var(--green) 30%,var(--light))}
   .proj:hover{background:#fff;box-shadow:0 14px 30px rgba(23,21,18,.14);translate:0 -4px}
   .proj h3{font-size:clamp(22px,2vw,32px);font-weight:700;letter-spacing:-.015em;line-height:1.15}
-  .proj p{font-size:clamp(15px,1.05vw,17px);line-height:1.55;color:#54514A}
-  /* the security claim is the payoff of each card - give it real weight */
-  .proj .fact{
-    margin-top:auto;padding-top:15px;border-top:1.5px solid var(--ink);
-    display:flex;align-items:baseline;gap:9px;
-    font-family:var(--mono);font-size:clamp(15px,1.35vw,20px);font-weight:700;
-    letter-spacing:-.01em;line-height:1.35;color:var(--ink);
+  .proj p{font-size:clamp(15px,1.05vw,17px);line-height:var(--lh-body);color:#54514A}
+  /* The card is a teaser: shot, title, one-line result. The full
+     description opens in the detail panel (04-overlays.js reads it from
+     this <p>), so on the card it is kept for screen readers only - eight
+     paragraphs at once was a wall of text. */
+  .proj-grid > .proj .proj-body > p{
+    position:absolute;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
   }
-  .proj .fact::before{content:"»";color:var(--orange);font-size:1.2em;line-height:1}
+  .proj .fact{
+    margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
+    display:flex;align-items:baseline;gap:9px;
+    font-family:var(--body);font-size:clamp(14.5px,1vw,16px);font-weight:500;
+    letter-spacing:0;line-height:1.45;color:var(--meta-strong);
+  }
+  .proj .fact::before{content:"»";color:var(--orange);font-size:1.15em;line-height:1;flex:none}
+  /* "opens" cue: an arrow at the end of the result line that slides on hover */
+  .proj .fact::after{
+    content:"→";margin-left:auto;padding-left:12px;flex:none;color:var(--orange);
+    transition:translate .2s var(--mo-ease);
+  }
+  .proj:hover .fact::after,.proj:focus-visible .fact::after{translate:4px 0}
+  .proj h3{text-wrap:balance}
 
   /* project detail overlay - image large on the left, copy on the right */
   .proj{cursor:pointer}
   .proj h3{transition:color .18s ease-out}
-  .proj:hover h3{color:var(--orange)}
+  .proj:hover h3,.proj:focus-visible h3{color:var(--orange)}
+  .proj:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:18px}
   .pm{
     position:fixed;inset:0;z-index:95;display:none;place-items:center;
     background:rgba(12,11,9,.9);padding:clamp(14px,3vw,40px);
@@ -280,7 +296,7 @@
      certs don't have an uploaded photo yet */
   .cm-status{
     display:inline-block;width:fit-content;color:var(--ink);
-    font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:var(--track-label);text-transform:uppercase;
     border:1.5px solid var(--ink);border-radius:99px;padding:5px 13px;
   }
   .cm-status.earned{background:var(--ink);color:var(--light)}
@@ -289,7 +305,7 @@
     color:var(--meta);text-align:center;padding:0 24px;
   }
   .cm-empty-ico{width:44px;height:44px;flex:none;opacity:.6}
-  .cm-empty span{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .cm-empty span{font-family:var(--mono);font-size:12px;letter-spacing:var(--track-label);text-transform:uppercase}
   .pm-body .fact{
     margin-top:6px;padding-top:16px;border-top:1.5px solid var(--ink);
     display:flex;align-items:baseline;gap:10px;
@@ -303,7 +319,7 @@
   .pm-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
   .pm-link{
     display:inline-flex;align-items:center;gap:9px;
-    font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:var(--track-label);text-transform:uppercase;
     color:var(--ink);text-decoration:none;
     border:1.5px solid var(--ink);border-radius:99px;padding:11px 20px;
     transition:background .18s ease-out,color .18s ease-out,translate .18s ease-out,opacity .18s ease-out;
@@ -311,7 +327,7 @@
   .pm-link svg{width:17px;height:17px;flex:none}
   .pm-link:hover{background:var(--ink);color:var(--light);translate:0 -2px}
   html[data-theme="dark"] .pm-link{color:var(--cream);border-color:var(--pill-line)}
-  html[data-theme="dark"] .pm-link:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+  html[data-theme="dark"] .pm-link:hover{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
   .pm-link-disabled{
     opacity:.4;cursor:default;border-style:dashed;pointer-events:none;
   }
@@ -334,7 +350,7 @@
   html[data-theme="dark"] .cm-status.earned{background:var(--cream);color:var(--sec-hi)}
   html[data-theme="dark"] .cm-empty{color:var(--pill-fg)}
   html[data-theme="dark"] .pm-close{background:var(--sec-hi);border-color:var(--pill-line);color:var(--cream)}
-  html[data-theme="dark"] .pm-close:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+  html[data-theme="dark"] .pm-close:hover{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
   @media (max-width:900px){
     .pm-panel{width:94vw;height:auto;max-height:92vh;grid-template-columns:1fr;grid-template-rows:auto 1fr}
     .pm-shot{aspect-ratio:16/9}
@@ -358,15 +374,25 @@
   }
 
   /* experience - company | role, expanding to the description on click */
-  .xp{display:flex;flex-direction:column;gap:10px}
-  /* each row is a card, so it reads as a control rather than a table line */
+  /* An open, ruled list rather than a stack of boxes: rows are separated by
+     a hairline and generous padding, and only the opened row becomes a card,
+     so "selected" is the one boxed thing on screen. */
+  .xp{display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+  /* professional roles and student orgs read as two lists, not one: a plain
+     heading over each, with a real gap between the groups */
+  .xp-group + .xp-group{margin-top:clamp(48px,6vw,84px)}
+  .xp-group-h{
+    font-family:var(--body);font-weight:600;letter-spacing:-.01em;
+    font-size:clamp(18px,1.5vw,23px);line-height:1.2;color:var(--ink);
+    margin:0 0 clamp(12px,1.2vw,18px);
+  }
   .xp-row{
     position:relative;overflow:hidden;width:100%;text-align:left;cursor:pointer;
     font:inherit;color:inherit;
     /* buttons suppress selection in the UA sheet - put it back so the copy
        in here can be highlighted and pasted */
     -webkit-user-select:text;user-select:text;
-    background:rgba(255,255,255,.5);border:1px solid var(--line);border-radius:16px;
+    background:transparent;border:1px solid transparent;border-top-color:var(--line);border-radius:0;
     /* minmax(0,…) rather than a bare fr: a plain fr track's implicit min
        width is its content's min-content, so a long company name (or the
        long "See all" description) was quietly widening that row's column
@@ -375,35 +401,31 @@
        lining up down the list. */
     display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
     gap:clamp(18px,2.6vw,52px);
-    --pad:clamp(15px,1.5vw,20px);
+    --pad:clamp(24px,2.3vw,34px);
     padding:var(--pad) clamp(78px,7vw,110px) var(--pad) clamp(16px,1.7vw,24px);
     align-items:center;
     --ex:.52s cubic-bezier(.32,.72,0,1);              /* one curve for everything that grows */
-    transition:background .22s ease-out,border-color .22s ease-out,
-               translate .22s ease-out,box-shadow .22s ease-out,
-               padding var(--ex),grid-template-columns var(--ex);
+    transition:background .22s ease-out,border-color .22s ease-out,border-radius .22s ease-out,
+               box-shadow .22s ease-out,
+               padding var(--ex),grid-template-columns var(--ex),margin var(--ex);
   }
   /* gutter wipes in on hover and stays on once opened, in the orange accent */
-  .xp-row::before{
-    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--orange);
-    scale:1 0;transform-origin:50% 50%;transition:scale .24s ease-out;
-  }
-  .xp-row:hover,.xp-row:focus-visible{
-    background:#fff;border-color:#BFB9AC;translate:6px 0;
-    box-shadow:0 10px 24px rgba(23,21,18,.08);
-  }
+  /* the open state used to be a 4px orange gutter stripe; a hairline of the
+     accent all the way round reads as "selected" without the sticker-tab look */
+  .xp-row::before{content:none}
+  /* hover tints the row in place; no sideways nudge, which made the
+     dividers above and below jump */
+  .xp-row:hover,.xp-row:focus-visible{background:rgba(255,255,255,.6);border-radius:16px}
   .xp-row:hover .xp-co h3,.xp-row:focus-visible .xp-co h3,
   .xp-row:hover .xp-role h4,.xp-row:focus-visible .xp-role h4{color:var(--orange)}
-  .xp-row:hover::before,.xp-row:focus-visible::before,
-  .xp-row[aria-expanded="true"]::before{scale:1 1}
   .xp-row:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
   /* the ask, spelled out and sitting in the reading path */
   /* the ask, spelled out - parked on the far right of the row */
   .xp-cue{
     position:absolute;right:clamp(16px,1.8vw,28px);top:50%;translate:0 -50%;
     display:flex;flex-direction:column;align-items:center;gap:9px;
-    font-family:var(--mono);font-size:clamp(10px,.85vw,12px);
-    letter-spacing:.14em;text-transform:uppercase;
+    font-family:var(--mono);font-size:clamp(11px,.85vw,12px);
+    letter-spacing:var(--track-label);text-transform:uppercase;
     color:var(--meta);transition:color .2s ease-out;
   }
   .xp-cue::after{content:"What I did"}
@@ -434,12 +456,18 @@
     transition:width var(--ex),height var(--ex),border-radius var(--ex),
                left var(--ex),translate var(--ex),scale .22s ease-out,box-shadow var(--ex);
   }
-  .xp-row:hover .xp-co .olg,.xp-row:focus-visible .xp-co .olg{scale:1.28}
-  /* landing spot: dead centre of the compartment, bigger, with a little lift
-     now that it's sitting on top of (rather than beside) the name */
+  .xp-row:hover .xp-co .olg,.xp-row:focus-visible .xp-co .olg{scale:1.12}
+  /* open: the logo grows and sits above the company's full name and
+     location, centred in the compartment. (It used to slide over the name
+     and fade it out, leaving an open row - and every card in "See all" -
+     with a logo and no name.) */
+  .xp-row[aria-expanded="true"] .xp-co{
+    flex-direction:column;justify-content:center;align-items:center;
+    gap:clamp(14px,1.4vw,20px);text-align:center;
+  }
   .xp-row[aria-expanded="true"] .xp-co .olg{
-    left:50%;translate:-50% -50%;scale:1;
-    width:clamp(88px,7.6vw,130px);height:clamp(88px,7.6vw,130px);border-radius:18px;
+    position:relative;left:auto;top:auto;translate:none;scale:1;
+    width:clamp(80px,6.4vw,112px);height:clamp(80px,6.4vw,112px);border-radius:18px;
     box-shadow:0 14px 32px rgba(23,21,18,.26);
   }
   .co-txt{
@@ -449,22 +477,21 @@
     padding-left:calc(clamp(42px,3.3vw,58px) + clamp(14px,1.3vw,20px));
     transition:opacity .3s ease-out;
   }
-  /* the name and date fade out as the logo sweeps over them - "erased" by
-     the same thing that's about to sit in their place */
-  .xp-row[aria-expanded="true"] .co-txt{opacity:0;transition-duration:.2s}
+  .xp-row[aria-expanded="true"] .co-txt{padding-left:0;align-items:center;max-width:30ch}
+  .xp-row[aria-expanded="true"] .xp-co h3{transform-origin:center}
   /* the name holds one line in both states - it resizes to fit the column
      instead of reflowing onto a second row mid-transition */
   .xp-co h3{
     font-family:var(--disp);font-weight:400;text-transform:uppercase;
-    font-size:clamp(17px,1.7vw,26px);letter-spacing:.03em;line-height:.98;
+    font-size:clamp(17px,1.7vw,26px);letter-spacing:.03em;line-height:1.05;
     color:var(--ink);transition:font-size var(--ex),scale .22s ease-out;
     transform-origin:left center;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    /* long names wrap onto two balanced lines rather than being cut to "..." */
+    white-space:normal;text-wrap:balance;overflow-wrap:break-word;
   }
-  .xp-row:hover .xp-co h3,.xp-row:focus-visible .xp-co h3{scale:1.16}
+  .xp-row:hover .xp-co h3,.xp-row:focus-visible .xp-co h3{scale:1.05}
   .xp-co .span{
     font-family:var(--mono);font-size:clamp(12px,.85vw,14px);letter-spacing:0;color:var(--meta);
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     transition:font-size var(--ex);
   }
   /* divider runs the full height of the row so the rule reads as one
@@ -474,7 +501,17 @@
     content:"";position:absolute;left:0;width:1px;background:var(--line);
     top:calc(-1 * var(--pad));bottom:calc(-1 * var(--pad));
   }
-  .xp-role{list-style:none;display:flex;flex-direction:column;gap:14px;padding:0}
+  .xp-role{list-style:none;display:flex;flex-direction:column;gap:18px;padding:0}
+  /* earlier roles at the same org hang off a thin timeline: a real sequence,
+     so the line carries information rather than decoration */
+  .xp-role li:not(:first-child){position:relative;padding-left:18px}
+  .xp-role li:not(:first-child)::before{
+    content:"";position:absolute;left:3px;top:-12px;bottom:0;width:1px;background:var(--line);
+  }
+  .xp-role li:not(:first-child)::after{
+    content:"";position:absolute;left:0;top:.42em;width:7px;height:7px;border-radius:50%;
+    background:var(--sec-bg,var(--light));border:1px solid var(--meta);
+  }
   /* current role leads; earlier ones step down in size and weight */
   .xp-role h4{
     font-family:var(--body);font-size:clamp(15px,1.5vw,22px);font-weight:700;
@@ -496,8 +533,8 @@
   .xp-pts{list-style:none;padding:22px 0 6px;display:flex;flex-direction:column;gap:13px}
   /* one bullet per role, set as a paragraph - it wraps and holds a readable measure */
   .xp-pts li{
-    position:relative;padding-left:26px;max-width:74ch;
-    font-size:clamp(13px,1.02vw,16px);line-height:1.72;color:#403D36;
+    position:relative;padding-left:26px;max-width:var(--prose);
+    font-size:clamp(15px,1.05vw,17px);line-height:var(--lh-body);color:#403D36;
     text-wrap:pretty;
   }
   .xp-pts li::before{
@@ -508,20 +545,22 @@
      instead of the orange one - so the lead description stays the thing you
      read first and these read as history under it. */
   .xp-pts li.past{
-    font-size:clamp(12px,.92vw,14.5px);line-height:1.66;
-    color:#5A564E;max-width:70ch;
+    font-size:clamp(14px,.95vw,15.5px);line-height:var(--lh-body);
+    color:#5A564E;max-width:var(--prose);
   }
   .xp-pts li.past::before{background:#C4BEB1;width:7px}
   .pt-role{
     display:block;margin-bottom:5px;
-    font-family:var(--mono);font-size:clamp(10px,.75vw,11.5px);
-    letter-spacing:.12em;text-transform:uppercase;color:var(--meta);
+    font-family:var(--mono);font-size:11.5px;
+    letter-spacing:var(--track-label);text-transform:uppercase;color:var(--meta);
   }
   /* no bullets to show - the row still opens, it just grows */
   .xp-row.no-detail .xp-cue{display:none}
-  .xp-row[aria-expanded="true"]{background:#fff;border-color:#BFB9AC;grid-template-columns:minmax(0,.95fr) minmax(0,1.95fr)}
+  .xp-row[aria-expanded="true"]{background:#fff;border-color:#BFB9AC;border-radius:18px;grid-template-columns:minmax(0,.95fr) minmax(0,1.95fr);margin:10px 0}
   .xp-row[aria-expanded="true"] .xp-desc{grid-template-rows:1fr;opacity:1}
-  .xp-row[aria-expanded="true"]{--pad:clamp(24px,2.8vw,38px)}
+  /* the open card carries its own edge, so the next row drops its rule */
+  .xp-row[aria-expanded="true"] + .xp-row{border-top-color:transparent}
+  .xp-row[aria-expanded="true"]{--pad:clamp(30px,3vw,44px)}
   .xp-row[aria-expanded="true"] .xp-role h4{font-size:clamp(21px,2.3vw,34px)}
   .xp-row[aria-expanded="true"] .xp-role li:not(:first-child) h4{font-size:clamp(15px,1.3vw,19px)}
   @media (max-width:900px){
@@ -556,19 +595,19 @@
     translate:0 8px;
     margin-left:clamp(12px,1.5vw,26px);
     font-family:var(--mono);font-size:clamp(12.5px,1.05vw,17px);font-weight:500;
-    letter-spacing:.13em;text-transform:uppercase;
+    letter-spacing:var(--track-label);text-transform:uppercase;
     border:2px solid var(--orange);color:var(--orange);
     border-radius:99px;padding:9px 19px;white-space:nowrap;
     transition:background .18s ease-out,color .18s ease-out;
   }
-  .pa-open:hover .h-cue,.pa-open:focus-visible .h-cue{background:var(--orange);color:#fff}
+  .pa-open:hover .h-cue,.pa-open:focus-visible .h-cue{background:var(--orange);color:var(--on-orange)}
   /* the events gallery is long; once someone is deep inside it, offer the way
      out to the next section rather than making them scroll the whole set */
   .skipto{
     position:fixed;z-index:62;left:50%;bottom:clamp(46px,8vh,104px);
     display:flex;align-items:center;gap:11px;cursor:pointer;white-space:nowrap;
     font-family:var(--mono);font-size:clamp(10.5px,.82vw,12.5px);font-weight:500;
-    letter-spacing:.13em;text-transform:uppercase;
+    letter-spacing:var(--track-label);text-transform:uppercase;
     background:var(--card);color:var(--cream);
     border:2px solid var(--pill-line);border-radius:99px;
     padding:12px 20px;box-shadow:0 12px 30px rgba(0,0,0,.28);
@@ -577,7 +616,7 @@
                background .18s ease-out,border-color .18s ease-out,color .18s ease-out;
   }
   .skipto.on{opacity:1;pointer-events:auto;translate:-50% 0}
-  .skipto:hover,.skipto:focus-visible{background:var(--orange);border-color:var(--orange);color:#fff}
+  .skipto:hover,.skipto:focus-visible{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
   .skipto svg{width:13px;height:15px;flex:none;overflow:visible}
   .skipto svg path{stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
   .skipto.on svg{animation:skip-bob 1.7s ease-in-out infinite}
@@ -623,7 +662,7 @@
     font-size:clamp(30px,4.6vw,62px);line-height:1;color:var(--cream);
   }
   .pa-meta{
-    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:var(--track-label);text-transform:uppercase;
     color:var(--cream-dim);
   }
   /* the cards are fixed-width flex items in the rail; here they fill a cell */
@@ -641,7 +680,7 @@
     font-size:24px;line-height:1;font-family:var(--body);
     transition:background .18s ease-out,color .18s ease-out,border-color .18s ease-out;
   }
-  .pa-close:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+  .pa-close:hover{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
   @media (max-width:700px){.pa-grid{grid-template-columns:1fr}}
 
   /* Security dark mode: the handful of colors above that were written as
@@ -659,12 +698,14 @@
      around it still read as pale: every row sat on its own little patch of
      white regardless. A translucent light overlay this faint reads as
      "barely lighter than the dark surface" instead. */
-  html[data-theme="dark"] .xp-row{background:rgba(255,255,255,.05)}
+  html[data-theme="dark"] .xp-row{background:transparent}
   html[data-theme="dark"] .xp-row:hover,
-  html[data-theme="dark"] .xp-row:focus-visible,
+  html[data-theme="dark"] .xp-row:focus-visible{background:rgba(255,255,255,.035)}
   html[data-theme="dark"] .xp-row[aria-expanded="true"]{
     background:var(--sec-hi);border-color:var(--pill-line);
   }
+  html[data-theme="dark"] .xp-row[aria-expanded="true"],
+  .xp-row[aria-expanded="true"]{border-color:color-mix(in srgb,var(--orange) 55%,transparent)}
   html[data-theme="dark"] .proj:hover{background:var(--sec-hi)}
   /* GitHub and OpenAI ship their marks as solid black on a transparent
      background - correct on the light stack grid, invisible once that

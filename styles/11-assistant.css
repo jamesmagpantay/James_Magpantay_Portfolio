@@ -1229,7 +1229,7 @@
   .asst-badge{
     position:absolute;left:-3px;top:-3px;min-width:19px;height:19px;padding:0 4px;
     border-radius:10px;background:var(--card);color:var(--cream);border:1px solid var(--bar-line);
-    font-family:var(--mono);font-size:10px;line-height:17px;text-align:center;
+    font-family:var(--mono);font-size:11px;line-height:17px;text-align:center;
     animation:asstBadgeIn .32s var(--mo-ease);
   }
   @keyframes asstBadgeIn{0%{scale:0}70%{scale:1.2}100%{scale:1}}
@@ -1251,10 +1251,13 @@
   }
   .asst-bubble p{margin:0}
   .asst-bubble-close{
-    position:absolute;right:6px;top:6px;width:18px;height:18px;border-radius:50%;
+    /* 28px hit area (WCAG 2.5.8 wants 24 minimum); the glyph stays small */
+    position:absolute;right:2px;top:2px;width:28px;height:28px;border-radius:50%;
+    display:grid;place-items:center;
     background:none;border:none;color:var(--cream-dim);font-size:14px;line-height:1;cursor:pointer;
+    transition:color .15s ease-out,background .15s ease-out;
   }
-  .asst-bubble-close:hover{color:var(--cream)}
+  .asst-bubble-close:hover{color:var(--cream);background:var(--pill-quiet)}
 
   .asst-panel{
     position:absolute;right:0;bottom:88px;width:min(360px,86vw);
@@ -1303,7 +1306,7 @@
      var(--chip-fg) instead, a token meant for var(--chip-bg), not this. */
   .amsg-bot{align-self:flex-start;background:var(--panel);color:var(--ink);
     border-radius:14px 14px 14px 4px;padding:9px 12px}
-  .amsg-user{align-self:flex-end;background:var(--orange);color:#fff;
+  .amsg-user{align-self:flex-end;background:var(--orange);color:var(--on-orange);
     border-radius:14px 14px 4px 14px;padding:9px 12px}
   .amsg-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .amsg-actions button{
@@ -1348,7 +1351,7 @@
   .asst-form input::placeholder{color:var(--cream-dim)}
   .asst-form input:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
   .asst-form button{
-    flex:none;width:36px;height:36px;border-radius:10px;background:var(--orange);color:#fff;
+    flex:none;width:36px;height:36px;border-radius:10px;background:var(--orange);color:var(--on-orange);
     border:none;font-size:16px;cursor:pointer;
   }
 
@@ -1378,5 +1381,5 @@
       right:66px;max-width:min(220px,calc(100vw - 96px));
       padding:8px 26px 8px 12px;font-size:13px;
     }
-    .asst-bubble-close{width:16px;height:16px;font-size:12px}
+    .asst-bubble-close{width:26px;height:26px;font-size:12px}
   }

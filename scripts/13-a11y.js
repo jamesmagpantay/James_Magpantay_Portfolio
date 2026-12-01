@@ -6,9 +6,7 @@
 
    The project cards are deliberately left alone: their heading, copy and
    claim are already read in place, and wrapping them in a button role would
-   hide exactly that. What the rail needed instead was a way to be scrolled
-   without a pointer - which also gives the auto-drift something to pause
-   for, since it already stops while focus is inside. */
+   hide exactly that. They get a tab stop and a key handler instead (below). */
 (function(){
   document.querySelectorAll('.ph').forEach(function(fig){
     var i = fig.querySelector('img');
@@ -25,12 +23,13 @@
     t.click();
   });
 
-  var rail = document.querySelector('.proj-rail');
-  if(rail){
-    rail.setAttribute('tabindex', '0');
-    rail.setAttribute('role', 'region');
-    rail.setAttribute('aria-label', 'Projects, scrollable row');
-  }
+  /* the projects are a static grid now, not a scrolling rail: each card
+     gets a tab stop and Enter/Space opens its detail panel (no button role,
+     so its heading, copy and claim are still read in place) */
+  document.querySelectorAll('.proj-grid .proj').forEach(function(card){
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('data-kbd', '1');
+  });
 })();
 
 /* Modals: send focus in, and put it back where it came from on the way out.
