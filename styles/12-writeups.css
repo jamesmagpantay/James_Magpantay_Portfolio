@@ -22,17 +22,14 @@
   .wr-card{
     --acc:var(--cyan);
     position:relative;display:flex;flex-direction:column;gap:14px;min-height:clamp(260px,22vw,330px);
-    border:2px solid var(--ink);border-radius:18px;background:var(--light);
-    padding:clamp(22px,1.8vw,30px);padding-top:calc(clamp(22px,1.8vw,30px) + 8px);
+    border:1px solid var(--line);border-radius:18px;background:var(--light);
+    padding:clamp(22px,1.8vw,30px);
     color:var(--ink);text-decoration:none;overflow:hidden;
     transition:background .18s ease-out,box-shadow .18s ease-out,translate .18s ease-out;
   }
-  .wr-card::before{
-    content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--acc);
-    transform-origin:left center;transition:height .22s var(--mo-ease);
-  }
+  /* the accent lives in the small dot beside the kind label, not a stripe */
+  .wr-card::before{content:none}
   a.wr-card:hover{background:#fff;box-shadow:0 14px 30px rgba(23,21,18,.14);translate:0 -4px}
-  a.wr-card:hover::before{height:12px}
   a.wr-card:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:18px}
 
   .wr-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -54,7 +51,7 @@
   .wr-dek{font-size:clamp(15px,1.02vw,16.5px);line-height:var(--lh-body);color:#54514A}
 
   .wr-foot{
-    margin-top:auto;padding-top:14px;border-top:1.5px solid var(--ink);
+    margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
     display:flex;align-items:center;justify-content:space-between;gap:12px;
   }
   .wr-tags{color:var(--meta);letter-spacing:var(--track-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}

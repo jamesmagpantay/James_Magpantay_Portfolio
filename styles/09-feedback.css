@@ -16,6 +16,8 @@
     transition:opacity .5s ease-out,visibility .5s ease-out;
   }
   html.js.ready .pre{opacity:0;visibility:hidden;pointer-events:none}
+  /* a hop back from a writeup: the curtain never shows (see index.html) */
+  html.warm .pre{display:none}
   .pre-mark{width:clamp(52px,6vw,78px);height:auto;display:block;color:var(--cream)}
   .pre-mark path{fill:currentColor}
   .pre-name{

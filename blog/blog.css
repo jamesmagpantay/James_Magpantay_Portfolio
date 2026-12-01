@@ -12,47 +12,31 @@
   --quiet:var(--pill-fg);
   --rule:var(--bar-line);
   --rule-hi:var(--pill-line);
-  --measure:68ch;
+  --text-w:68ch;   /* text line length. Not --measure: that name is the site-wide 1320px content cap in 01-tokens.css, and redefining it here shrank the page gutters to fit 68ch */
 }
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--fg);min-height:100vh;display:flex;flex-direction:column}
 main{flex:1}
 
-/* ---------- masthead ---------- */
-.bt{
-  position:sticky;top:0;z-index:50;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:14px var(--gut);
-  background:var(--bar-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--rule);
+/* ---------- close ----------
+   No nav bar: like the portfolio's "See all" overlays, a page here is a
+   view you step into and close. The x goes one level up (post -> list,
+   list -> the portfolio's Writeups section). Same look as .pa-close. */
+.bt-close{
+  position:fixed;top:clamp(12px,2vw,26px);right:clamp(12px,2vw,26px);z-index:60;
+  width:clamp(40px,3.4vw,52px);height:clamp(40px,3.4vw,52px);
+  display:grid;place-items:center;text-decoration:none;
+  background:var(--bg);color:var(--fg);
+  border:2px solid var(--rule-hi);border-radius:50%;
+  font-size:24px;line-height:1;font-family:var(--body);
+  transition:background .18s ease-out,color .18s ease-out,border-color .18s ease-out;
 }
-.bt-brand{
-  display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--fg);
-  font-weight:700;font-size:clamp(16px,1.6vw,19px);letter-spacing:-.02em;white-space:nowrap;
-  transition:color .18s ease-out;
-}
-.bt-brand svg{width:28px;height:28px;flex:none}
-.bt-brand path{fill:currentColor}
-.bt-brand:hover{color:var(--orange)}
-.bt-nav{display:flex;align-items:center;gap:6px}
-.bt-nav a{
-  display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;
-  font-family:var(--mono);font-size:11px;letter-spacing:var(--track-label);text-transform:uppercase;
-  color:var(--dim);text-decoration:none;border:1.5px solid transparent;
-  transition:color .18s ease-out,border-color .18s ease-out,background .18s ease-out;
-}
-.bt-nav a:hover{color:var(--fg);border-color:var(--rule-hi)}
-.bt-nav a[aria-current="page"]{color:var(--fg);border-color:var(--rule-hi)}
-.bt-nav a.bt-cta{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.bt-nav a.bt-cta:hover{background:var(--orange);border-color:var(--orange);color:#171512}
+.bt-close:hover{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
+.bt-close:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 /* reading progress, posts only: --read (0..1) is written by blog.js */
 .bt-prog{
-  position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--orange);
-  transform-origin:left center;scale:var(--read,0) 1;
-}
-@media (max-width:640px){
-  .bt-brand span{display:none}
-  .bt-nav a.bt-home{display:none}
+  position:fixed;left:0;right:0;top:0;z-index:59;height:3px;background:var(--orange);
+  transform-origin:left center;scale:var(--read,0) 1;pointer-events:none;
 }
 
 /* ---------- shared bits ---------- */
@@ -170,7 +154,7 @@ main{flex:1}
   padding:clamp(40px,8vh,96px) var(--gut) clamp(28px,5vh,48px);
   border-bottom:1px solid var(--rule);
 }
-.ph-in{max-width:1100px}
+.ph-in{max-width:none}
 .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:clamp(18px,3vh,28px)}
 .crumbs a{
   font-family:var(--mono);font-size:11px;letter-spacing:var(--track-label);text-transform:uppercase;
@@ -197,7 +181,7 @@ main{flex:1}
 /* the fact sheet: a CTF writeup's at-a-glance box, as a log-style strip */
 .facts{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  margin-top:clamp(24px,4vh,40px);max-width:1100px;
+  margin-top:clamp(24px,4vh,40px);max-width:none;
   border:1px solid var(--rule-hi);border-radius:14px;overflow:hidden;
 }
 .facts div{padding:14px 18px;border-right:1px solid var(--rule);background:rgba(255,255,255,.02)}
@@ -214,12 +198,11 @@ main{flex:1}
 
 /* body + table of contents */
 .pw{
-  display:grid;grid-template-columns:minmax(0,var(--measure)) minmax(180px,240px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,240px);
   justify-content:space-between;gap:clamp(32px,6vw,96px);
   padding:clamp(36px,6vh,64px) var(--gut) clamp(40px,7vh,80px);
-  max-width:calc(1100px + 2 * var(--gut));
 }
-.toc{position:sticky;top:96px;align-self:start;order:2}
+.toc{position:sticky;top:clamp(72px,8vw,96px);align-self:start;order:2}
 .toc-h{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:var(--track-label);text-transform:uppercase;color:var(--quiet);margin-bottom:14px}
 .toc ol{list-style:none;border-left:1px solid var(--rule)}
 .toc a{
@@ -274,7 +257,7 @@ main{flex:1}
   background:var(--bg-hi);color:var(--fg);border:1px solid var(--rule);word-break:break-word;
 }
 .prose blockquote{
-  border-left:3px solid var(--orange);padding:.2em 0 .2em 1.2em;
+  border:0;padding:0;
   font-size:1.12em;line-height:var(--lh-body);color:var(--fg);font-style:italic;
 }
 .prose blockquote cite{display:block;margin-top:.6em;font-style:normal;font-family:var(--mono);font-size:.62em;letter-spacing:var(--track-label);text-transform:uppercase;color:var(--quiet)}
@@ -356,10 +339,10 @@ main{flex:1}
 .flag button:hover{background:var(--yellow);color:#171512}
 
 /* ---------- end of post ---------- */
-.pe{padding:0 var(--gut) clamp(40px,7vh,72px);max-width:calc(1100px + 2 * var(--gut))}
+.pe{padding:0 var(--gut) clamp(40px,7vh,72px)}
 .pe-row{
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;
-  max-width:var(--measure);padding:22px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  max-width:var(--text-w);padding:22px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
 }
 .pe-tags{display:flex;flex-wrap:wrap;gap:6px}
 .pe-share{
@@ -373,8 +356,8 @@ main{flex:1}
 
 .author{
   display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;
-  max-width:var(--measure);margin-top:clamp(28px,4vh,40px);
-  padding:22px;border:2px solid var(--fg);border-radius:18px;
+  max-width:var(--text-w);margin-top:clamp(28px,4vh,40px);
+  padding:22px;border:1px solid var(--rule-hi);border-radius:18px;
 }
 .author img{width:72px;height:72px;border-radius:50%}
 .author b{display:block;font-size:18px;color:var(--fg)}
@@ -391,10 +374,11 @@ main{flex:1}
 .np{
   --acc:var(--cyan);
   position:relative;display:flex;flex-direction:column;gap:10px;min-height:180px;overflow:hidden;
-  border:2px solid var(--rule-hi);border-radius:16px;padding:24px 22px 20px;
+  border:1px solid var(--rule-hi);border-radius:16px;padding:22px;
   color:var(--fg);text-decoration:none;transition:border-color .18s ease-out,translate .18s ease-out;
 }
-.np::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--acc)}
+.np::before{content:none}
+.np span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--acc);margin-right:8px;translate:0 -1px}
 a.np:hover{border-color:var(--fg);translate:0 -3px}
 .np span{font-family:var(--mono);font-size:11.5px;letter-spacing:var(--track-label);text-transform:uppercase;color:var(--quiet)}
 .np b{font-size:20px;line-height:1.2;letter-spacing:-.01em}
@@ -414,4 +398,139 @@ a.np:hover b{color:var(--orange)}
 
 @media (prefers-reduced-motion:reduce){
   a.np:hover,.bx-link:hover .bx-go i{translate:none}
+}
+
+/* post header with a credential badge beside the title */
+.ph-title{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px)}
+.ph-badge{width:clamp(72px,8vw,120px);height:auto;flex:none;border-radius:16px;background:#fff;padding:8px}
+@media (max-width:560px){.ph-title{flex-direction:column;align-items:flex-start}}
+
+/* media in the prose */
+/* tall phone media keep a readable size instead of filling the column */
+/* the last line of a story, set apart */
+.prose .closer{
+  margin-top:1.6em;font-family:var(--disp);text-transform:uppercase;letter-spacing:.01em;
+  font-size:clamp(28px,3vw,42px);line-height:1.05;color:var(--fg);text-wrap:balance;
+}
+
+/* text holds a ~68ch reading line; figures, tables and code may use the
+   column's full width, so the page fills the site's 1320px measure */
+.prose > :not(figure):not(.tbl):not(.code){max-width:var(--text-w)}
+
+/* ---- media frame ----
+   Every photo and video sits in the same frame: the text column's width,
+   one fixed media height, centred, caption inside. Whatever the aspect
+   ratio (4:3 selfie, 4:5 photo, 9:16 video), each figure takes the same
+   width and the same space above and below, so the page keeps one rhythm. */
+/* no box: the media itself is the figure. It shares the text's left edge,
+   every piece sits at the same height, and the caption is held to the
+   media's own width (fit-content) so it never runs past the picture */
+.prose figure{
+  width:min(100%,var(--text-w),calc(var(--mh) * var(--r,1.333)));margin-block:2.2em;
+  padding:0;border:0;background:none;
+}
+.prose > figure:first-child{margin-top:0}
+/* width comes from the frame height x the media's own ratio (--r, set on
+   each figure from its width/height), so the box is reserved before the
+   file loads: no jump when a lazy image arrives */
+.prose figure{--mh:min(500px,62vh)}
+.prose figure img,.prose figure video{
+  display:block;margin-inline:0;border:0;border-radius:14px;
+  width:100%;height:auto;
+}
+.prose figure video{background:#000}
+.prose figcaption{margin-top:10px;padding-inline:0}
+
+/* ---- text wraps around tall media (desktop) ----
+   The article holds the reading measure, so a floated figure sits at the
+   text's right edge. Floats are kept narrow so the lines beside them still
+   run ~45-55 characters. Wide media (the selfie) never float, and every
+   section heading clears, so a picture never leaks into the next section.
+   Phones stack. */
+@media (min-width:760px){
+  .prose{max-width:var(--text-w)}
+  .prose figure.portrait{
+    float:right;clear:right;margin:.35em 0 2em clamp(24px,3vw,36px);
+  }
+  .prose figure.portrait{--mh:min(380px,56vh)}
+  .prose figure.portrait + p{margin-top:0}
+  .prose h2,.prose h3,.prose .callout,.prose .closer{clear:both}
+  .prose .prep{overflow:hidden}  /* rows end beside the float instead of running under it */
+  .prose::after{content:"";display:block;clear:both}
+}
+
+/* prep at a glance: label column + detail, ruled rows */
+.prose .prep{list-style:none;padding:0;border-top:1px solid var(--rule)}
+.prose .prep li{
+  display:grid;grid-template-columns:minmax(120px,9.5em) minmax(0,1fr);gap:4px 20px;
+  padding:12px 0;border-bottom:1px solid var(--rule);line-height:1.6;
+}
+.prose .prep li::marker{content:none}
+.prose .prep b{color:var(--fg);font-weight:600}
+@media (max-width:560px){.prose .prep li{grid-template-columns:1fr}}
+/* phones: photos take the full column; the vertical video keeps its cap */
+@media (max-width:759px){.prose figure.portrait:not(:has(video)){width:100%}}
+
+/* the TOC toggle looks like the old label on desktop and does nothing there */
+.toc-toggle{all:unset;display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:var(--track-label);text-transform:uppercase;color:var(--quiet);margin-bottom:14px}
+@media (min-width:761px){.toc-toggle{pointer-events:none}}
+
+/* ================= phones: usable + readable =================
+   Labels and captions up to a readable size, tap targets to 44px, the
+   close button moved into thumb reach where it doesn't cover the copy,
+   and the contents box collapsed so the story starts on screen one. */
+@media (max-width:760px){
+  /* labels */
+  .crumbs a,.crumbs .sep{font-size:12.5px}
+  .crumbs a{display:inline-flex;align-items:center;min-height:44px}
+  .crumbs{margin-bottom:8px}
+  .ph-meta{font-size:12.5px;gap:8px 16px}
+  .chip{font-size:12px}
+  .facts dt{font-size:12px}
+  .facts dd{font-size:15.5px}
+  .facts div{padding:12px 14px}
+  .prose figcaption{font-size:13px;letter-spacing:0;line-height:1.5}
+  .callout b{font-size:12.5px}
+  .nextp-h a,.pe-share{font-size:12.5px}
+  .nextp-h a,.bf a{display:inline-flex;align-items:center;min-height:44px}
+  .bf{font-size:12.5px}
+
+  /* section-link "#" anchors are hover-only; on touch they are tiny
+     invisible targets, so drop them */
+  .prose .anchor{display:none}
+
+  /* contents: one compact row that expands */
+  .toc{position:static;border:1px solid var(--rule);border-radius:14px;padding:0 16px}
+  .toc-toggle{
+    display:flex;align-items:center;justify-content:space-between;width:100%;box-sizing:border-box;min-height:48px;margin:0;
+    font-size:12.5px;cursor:pointer;
+  }
+  .toc-toggle::after{content:"+";font-family:var(--body);font-size:20px;line-height:1;color:var(--fg)}
+  .toc.open .toc-toggle::after{content:"\2212"}
+  .toc ol,.toc .toc-top{display:none}
+  .toc.open ol{display:block;margin-bottom:12px}
+  .toc a{display:flex;align-items:center;min-height:40px}
+
+  /* close: bottom-right, in thumb reach, lifted off the text */
+  .bt-close{
+    top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));right:16px;
+    width:48px;height:48px;font-size:22px;
+    box-shadow:0 10px 28px rgba(0,0,0,.5);
+  }
+
+  /* media: a little narrower than the column so a photo never fills the
+     whole screen; the vertical video keeps its cap */
+  .prose figure.portrait:not(:has(video)){width:min(100%,320px)}
+  .prose figure{margin-block:1.8em}
+
+  /* the empty "next up" placeholder doesn't need desktop height */
+  .np{min-height:0}
+  .closer{font-size:30px}
+  /* keep the last lines clear of the floating close button */
+  .bf{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:760px){
+  /* author card: avatar beside a narrow column wasted the width; stack it */
+  .author{grid-template-columns:1fr;gap:12px}
+  .author img{width:52px;height:52px}
 }

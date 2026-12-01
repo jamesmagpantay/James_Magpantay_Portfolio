@@ -10,14 +10,13 @@
    demo     true while it is placeholder content; shows a "Demo" badge */
 window.BLOG_POSTS = [
   {
-    slug:   'demo-recon-to-root',
-    title:  'Recon to root on a fictional box',
-    dek:    'A demo writeup that walks a made-up lab machine from first scan to final flag, written to show off every piece of the post layout.',
-    date:   '2026-12-01',
-    kind:   'CTF',
-    tags:   ['CTF', 'Walkthrough', 'Web'],
-    mins:   6,
-    accent: 'cyan',
-    demo:   true
+    slug:   'isc2-cc-after-a-flood',
+    title:  'Passing ISC2 CC after a flood',
+    dek:    'In August, a flooded Gil Puyat Avenue cost me my ISC2 CC exam slot. On December 1, 2026, I passed it.',
+    date:   '2026-12-02',
+    kind:   'Certification',
+    tags:   ['Certification', 'ISC2', 'Exam prep'],
+    mins:   3,
+    accent: 'green'
   }
 ];

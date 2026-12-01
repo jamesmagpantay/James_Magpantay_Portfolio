@@ -66,14 +66,14 @@ calls them until a visitor clicks something, long after every file has run.
 |---|---|
 | `posts.js` | the one list of posts (newest first). The homepage strip, the blog index and each post's "Read next" all render from it |
 | `index.html` | the writeups index, with topic filters built from the posts' tags |
-| `<slug>.html` | one post. `demo-recon-to-root.html` is the demo and the template |
+| `<slug>.html` | one post. `isc2-cc-after-a-flood.html` is the current template |
 | `blog.css` / `blog.js` | the blog's own styles and behaviour; loads `../styles/01-tokens.css` for the palette |
 
-**Adding a post:** copy `demo-recon-to-root.html` to `<slug>.html`, change the
+**Adding a post:** copy `isc2-cc-after-a-flood.html` to `<slug>.html`, change the
 `<head>` title/description, the header, `data-slug` on `<body>`, and the
-content inside `<article class="prose">`. Then add an entry at the top of
+content inside `<article class="prose">` (code blocks, tables and flag boxes are styled in `blog.css`; the demo post that showed them is in git history). Then add an entry at the top of
 `posts.js`. `h2`s are numbered and listed in the table of contents
-automatically. Delete the demo's file and entry once a real post exists.
+automatically.
 
 The homepage side is `styles/12-writeups.css` and `scripts/19-writeups.js`.
 

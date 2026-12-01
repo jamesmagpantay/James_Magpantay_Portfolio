@@ -1,14 +1,12 @@
-/* Experience rows: click a row and it opens into the description for that role. */
+/* Organizations: each row is an accordion header (WAI-ARIA pattern: a button
+   inside a heading, aria-expanded + aria-controls). Rows open independently.
+   Delegated, so the clones in the "See all" overlay toggle too. The
+   professional timeline has no toggle - it is always open. */
 (function(){
-  var rows = [].slice.call(document.querySelectorAll('.xp-row'));
-  rows.forEach(function(row){
-    row.addEventListener('click', function(){
-      /* a click that ends a text selection should not collapse the row */
-      var sel = window.getSelection();
-      if(sel && sel.toString().trim() && row.contains(sel.anchorNode)) return;
-      var open = row.getAttribute('aria-expanded') === 'true';
-      rows.forEach(function(r){ r.setAttribute('aria-expanded','false'); });
-      row.setAttribute('aria-expanded', open ? 'false' : 'true');
-    });
-  });
+  document.addEventListener('click', function(e){
+    var head = e.target.closest && e.target.closest('.xpo-head');
+    if(!head) return;
+    var open = head.getAttribute('aria-expanded') === 'true';
+    head.setAttribute('aria-expanded', open ? 'false' : 'true');
+  }, true);  /* capture: flip first, so the guide and sound (09/16) read the new state */
 })();

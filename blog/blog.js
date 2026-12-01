@@ -160,6 +160,25 @@
     tocTargets.forEach(function(h, i){ if(h.getBoundingClientRect().top <= mid) active = i; });
     tocLinks.forEach(function(a, i){ a.setAttribute('aria-current', i === active ? 'true' : 'false'); });
   }
+  /* phones: "On this page" starts collapsed so the story starts on the
+     first screen; the heading becomes a toggle (desktop is unaffected) */
+  var toc = document.querySelector('.toc'), tocH = toc && toc.querySelector('.toc-h');
+  if(toc && tocH && tocList){
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'toc-h toc-toggle';
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'toc-list');
+    btn.textContent = tocH.textContent;
+    tocH.replaceWith(btn);
+    btn.addEventListener('click', function(){
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toc.classList.toggle('open', open);
+    });
+    /* jumping to a section closes it again on a phone */
+    tocList.addEventListener('click', function(e){
+      if(e.target.closest('a')){ btn.setAttribute('aria-expanded', 'false'); toc.classList.remove('open'); }
+    });
+  }
   var toTop = document.getElementById('toc-top');
   if(toTop) toTop.addEventListener('click', function(){ scrollTo({top:0, behavior:'smooth'}); });
 

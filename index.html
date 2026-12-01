@@ -26,36 +26,36 @@
    the security profile, so set that before first paint. */
 document.documentElement.setAttribute('data-theme', 'dark');
 </script>
-<link rel="stylesheet" href="styles/01-tokens.css?v=20261202">
-<link rel="stylesheet" href="styles/02-hero.css?v=20261202">
-<link rel="stylesheet" href="styles/03-stage.css?v=20261202">
-<link rel="stylesheet" href="styles/04-view-chrome.css?v=20261202">
-<link rel="stylesheet" href="styles/05-sections.css?v=20261202">
-<link rel="stylesheet" href="styles/06-progress.css?v=20261202">
-<link rel="stylesheet" href="styles/07-galleries.css?v=20261202">
-<link rel="stylesheet" href="styles/08-responsive.css?v=20261202">
-<link rel="stylesheet" href="styles/09-feedback.css?v=20261202">
-<link rel="stylesheet" href="styles/10-sky.css?v=20261202">
-<link rel="stylesheet" href="styles/11-assistant.css?v=20261202">
-<link rel="stylesheet" href="styles/12-writeups.css?v=20261202">
-<script defer src="scripts/01-hero.js?v=20261202"></script>
-<script defer src="scripts/03-experience.js?v=20261202"></script>
-<script defer src="scripts/04-overlays.js?v=20261202"></script>
-<script defer src="scripts/05-contact.js?v=20261202"></script>
-<script defer src="scripts/06-hero-motion.js?v=20261202"></script>
-<script defer src="scripts/07-view-chrome.js?v=20261202"></script>
-<script defer src="scripts/09-sound.js?v=20261202"></script>
-<script defer src="scripts/10-theme.js?v=20261202"></script>
-<script defer src="scripts/11-see-all.js?v=20261202"></script>
-<script defer src="scripts/12-navigation.js?v=20261202"></script>
-<script defer src="scripts/13-a11y.js?v=20261202"></script>
-<script defer src="scripts/14-feedback.js?v=20261202"></script>
-<script defer src="scripts/15-sky.js?v=20261202"></script>
-<script defer src="scripts/16-assistant.js?v=20261202"></script>
-<script defer src="scripts/17-groupone.js?v=20261202"></script>
-<script defer src="scripts/18-certs.js?v=20261202"></script>
-<script defer src="blog/posts.js?v=20261202"></script>
-<script defer src="scripts/19-writeups.js?v=20261202"></script>
+<link rel="stylesheet" href="styles/01-tokens.css?v=20261203f">
+<link rel="stylesheet" href="styles/02-hero.css?v=20261203f">
+<link rel="stylesheet" href="styles/03-stage.css?v=20261203f">
+<link rel="stylesheet" href="styles/04-view-chrome.css?v=20261203f">
+<link rel="stylesheet" href="styles/05-sections.css?v=20261203f">
+<link rel="stylesheet" href="styles/06-progress.css?v=20261203f">
+<link rel="stylesheet" href="styles/07-galleries.css?v=20261203f">
+<link rel="stylesheet" href="styles/08-responsive.css?v=20261203f">
+<link rel="stylesheet" href="styles/09-feedback.css?v=20261203f">
+<link rel="stylesheet" href="styles/10-sky.css?v=20261203f">
+<link rel="stylesheet" href="styles/11-assistant.css?v=20261203f">
+<link rel="stylesheet" href="styles/12-writeups.css?v=20261203f">
+<script defer src="scripts/01-hero.js?v=20261203f"></script>
+<script defer src="scripts/03-experience.js?v=20261203f"></script>
+<script defer src="scripts/04-overlays.js?v=20261203f"></script>
+<script defer src="scripts/05-contact.js?v=20261203f"></script>
+<script defer src="scripts/06-hero-motion.js?v=20261203f"></script>
+<script defer src="scripts/07-view-chrome.js?v=20261203f"></script>
+<script defer src="scripts/09-sound.js?v=20261203f"></script>
+<script defer src="scripts/10-theme.js?v=20261203f"></script>
+<script defer src="scripts/11-see-all.js?v=20261203f"></script>
+<script defer src="scripts/12-navigation.js?v=20261203f"></script>
+<script defer src="scripts/13-a11y.js?v=20261203f"></script>
+<script defer src="scripts/14-feedback.js?v=20261203f"></script>
+<script defer src="scripts/15-sky.js?v=20261203f"></script>
+<script defer src="scripts/16-assistant.js?v=20261203f"></script>
+<script defer src="scripts/17-groupone.js?v=20261203f"></script>
+<script defer src="scripts/18-certs.js?v=20261203f"></script>
+<script defer src="blog/posts.js?v=20261203f"></script>
+<script defer src="scripts/19-writeups.js?v=20261203f"></script>
 </head>
 <body>
 
@@ -130,6 +130,18 @@ document.documentElement.setAttribute('data-theme', 'dark');
   var root = document.documentElement;
   root.className += ' js loading';
 
+  /* Arriving from another page of this site (a writeup, the 404) is a
+     continuation, not a first visit: no curtain, the page shows as soon as
+     the DOM is ready. A fresh visit or a reload still gets the curtain. */
+  var warm = false;
+  try{
+    var nav = performance.getEntriesByType('navigation')[0];
+    var ref = document.referrer && new URL(document.referrer);
+    warm = !!(ref && ref.host === location.host && ref.pathname !== location.pathname) &&
+           !(nav && nav.type === 'reload');
+  }catch(err){}
+  if(warm) root.className += ' warm';
+
   /* A curtain nobody sees is just a flash of dark. On a warm cache this page
      is ready in under 200ms, so hold the opening for a beat and it reads as
      deliberate rather than as a rendering hiccup. Someone who asked for less
@@ -169,6 +181,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     finish();
   }
   window.__reveal = reveal;
+  if(warm) document.addEventListener('DOMContentLoaded', function(){ reveal(true); });
   setTimeout(function(){ reveal(true); }, 4500);   /* the hard failsafe */
   addEventListener('load', function(){ reveal(); });
   addEventListener('error', function(){ setTimeout(reveal, 300); }, true);
@@ -200,8 +213,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
     <span class="menu-lab">Menu</span>
   </button>
   <nav class="bar-nav" data-view="pro" aria-label="Sections">
-    <a href="#education">Education</a>
     <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
     <a href="#work">Projects</a>
     <a href="#groupone">My Team</a>
     <a href="#stack">Stack</a>
@@ -401,8 +414,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
       <div class="hero-top-left">
       <span class="brand" aria-label="James Magpantay"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M20 0H80A20 20 0 0 1 100 20V80A20 20 0 0 1 80 100H0V20A20 20 0 0 1 20 0ZM41 26V74H12V61H28V26ZM49 74V26H62L68.5 44L75 26H88V74H75V50L68.5 62L62 50V74Z"/></svg></span>
       <nav data-view="pro" aria-label="Sections">
-        <a href="#education">Education</a>
         <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
         <a href="#work">Projects</a>
         <a href="#groupone">My Team</a>
         <a href="#stack">Stack</a>
@@ -467,8 +480,8 @@ document.documentElement.setAttribute('data-theme', 'dark');
 
     <div class="stage">
       <div class="stage-photo">
-        <img id="img-fleece" src="james-fleece.png" alt="James Randall A. Magpantay" fetchpriority="high" decoding="async">
-        <img id="img-blazer" src="james-hero.png" alt="James Randall A. Magpantay" hidden decoding="async">
+        <img id="img-fleece" src="james-fleece.png" alt="James Randall A. Magpantay" fetchpriority="high" decoding="async" width="966" height="1495">
+        <img id="img-blazer" src="james-hero.png" alt="James Randall A. Magpantay" hidden decoding="async" width="1180" height="1499">
         <div class="ph-reveal" id="plens" aria-hidden="true"></div>
         <div class="dl">
           <a href="docs/James_Magpantay_CV.pdf" download>Download CV</a>
@@ -481,47 +494,47 @@ document.documentElement.setAttribute('data-theme', 'dark');
       </div>
       <div class="stage-panel">
         <div id="set-certs">
-          <span class="sticker s1" data-cert="ctia" tabindex="0" role="button"><span class="logo-pair"><img src="logos/ctia-ama.png" alt=""><img class="logo-pair-sub" src="logos/tesda.png" alt=""></span><b>CTIA Level III</b><small>Earned</small></span>
-          <span class="sticker s2" data-cert="google" tabindex="0" role="button"><img src="logos/google-cyber.png" alt=""><b>Google Cybersecurity</b><small>In progress</small></span>
-          <span class="sticker s3" data-cert="ccna" tabindex="0" role="button"><img src="logos/ccna.png" alt=""><b>Cisco CCNA</b><small>In training</small></span>
-          <span class="sticker s4" data-cert="ccp" tabindex="0" role="button"><img src="logos/ccp.png" alt=""><b>CCP · Appkademiya</b><small>Earned</small></span>
-          <span class="sticker s5" data-cert="isc2cc" tabindex="0" role="button"><img src="logos/isc2-cc.png" alt=""><b>ISC2 CC</b><small>Candidate</small></span>
-          <span class="sticker s6" data-cert="secplus" tabindex="0" role="button"><img src="logos/security-plus.png" alt=""><b>CompTIA Security+</b><small>Target</small></span>
-          <span class="sticker s7" data-cert="ciscointro" tabindex="0" role="button"><img src="logos/cisco-intro-cybersecurity.png" alt=""><b>Intro to Cybersecurity</b><small>Earned</small></span>
-          <span class="sticker s8" data-cert="thm" tabindex="0" role="button"><img src="logos/tryhackme.png" alt=""><b>TryHackMe</b><small>AI Odyssey CTF</small></span>
+          <span class="sticker s1" data-cert="ctia" tabindex="0" role="button"><span class="logo-pair"><img src="logos/ctia-ama.png" alt="" width="470" height="197"><img class="logo-pair-sub" src="logos/tesda.png" alt="" width="1280" height="720"></span><b>CTIA Level III</b><small>Earned</small></span>
+          <span class="sticker s2" data-cert="google" tabindex="0" role="button"><img src="logos/google-cyber.png" alt="" width="1204" height="1014"><b>Google Cybersecurity</b><small>In progress</small></span>
+          <span class="sticker s3" data-cert="ccna" tabindex="0" role="button"><img src="logos/ccna.png" alt="" width="387" height="248"><b>Cisco CCNA</b><small>In training</small></span>
+          <span class="sticker s4" data-cert="ccp" tabindex="0" role="button"><img src="logos/ccp.png" alt="" width="464" height="560"><b>CCP · Appkademiya</b><small>Earned</small></span>
+          <span class="sticker s5" data-cert="isc2cc" tabindex="0" role="button"><img src="logos/isc2-cc.png" alt="" width="600" height="600"><b>ISC2 CC</b><small>Candidate</small></span>
+          <span class="sticker s6" data-cert="secplus" tabindex="0" role="button"><img src="logos/security-plus.png" alt="" width="601" height="601"><b>CompTIA Security+</b><small>Target</small></span>
+          <span class="sticker s7" data-cert="ciscointro" tabindex="0" role="button"><img src="logos/cisco-intro-cybersecurity.png" alt="" width="600" height="600"><b>Intro to Cybersecurity</b><small>Earned</small></span>
+          <span class="sticker s8" data-cert="thm" tabindex="0" role="button"><img src="logos/tryhackme.png" alt="" width="552" height="564"><b>TryHackMe</b><small>AI Odyssey CTF</small></span>
         </div>
 
         <div id="set-social" hidden>
           <a class="sticker ss s1" href="https://mail.google.com/mail/u/0/?fs=1&amp;tf=cm&amp;to=jamess.a.magpantay@gmail.com" target="_blank" rel="noopener">
-            <img src="logos/social-gmail.png" alt="">
+            <img src="logos/social-gmail.png" alt="" width="1280" height="960">
             <b>Gmail</b><small>jamess.a.magpantay</small>
           </a>
           <a class="sticker ss s5" href="https://www.linkedin.com/in/james-randall-magpantay-60017b349" target="_blank" rel="noopener">
-            <img src="logos/social-linkedin.png" alt="">
+            <img src="logos/social-linkedin.png" alt="" width="1024" height="1024">
             <b>LinkedIn</b><small>james-randall-magpantay</small>
           </a>
           <a class="sticker ss s3" href="https://github.com/jamesmagpantay" target="_blank" rel="noopener">
-            <img src="logos/social-github.png" alt="">
+            <img src="logos/social-github.png" alt="" width="512" height="512">
             <b>GitHub</b><small>jamesmagpantay</small>
           </a>
           <a class="sticker ss s2" href="https://outlook.office.com/mail/deeplink/compose?to=janesrandallamagpantay@iskolarngbayan.pup.edu.ph" target="_blank" rel="noopener">
-            <img src="logos/social-outlook.png" alt="">
+            <img src="logos/social-outlook.png" alt="" width="960" height="909">
             <b>Outlook</b><small>PUP webmail</small>
           </a>
           <a class="sticker ss s6" href="https://www.facebook.com/jamesrandall.a.magpantay/" target="_blank" rel="noopener">
-            <img src="logos/social-facebook.png" alt="">
+            <img src="logos/social-facebook.png" alt="" width="2084" height="2084">
             <b>Facebook</b><small>jamesrandall.a.magpantay</small>
           </a>
           <a class="sticker ss s4" href="https://www.instagram.com/threndir_j/" target="_blank" rel="noopener">
-            <img src="logos/social-instagram.png" alt="">
+            <img src="logos/social-instagram.png" alt="" width="1280" height="1280">
             <b>Instagram</b><small>threndir_j</small>
           </a>
           <a class="sticker ss s7" id="dc" href="https://discord.com/app" target="_blank" rel="noopener">
-            <img src="logos/social-discord.png" alt="">
+            <img src="logos/social-discord.png" alt="" width="422" height="422">
             <b>Discord</b><small class="hint">d.grimes</small><small class="num">Copied ✓</small>
           </a>
           <a class="sticker ss s8" id="ph" href="tel:+639915863298">
-            <img src="logos/social-phone.png" alt="">
+            <img src="logos/social-phone.png" alt="" width="512" height="512">
             <b>Phone</b>
             <small class="hint">Tap to reveal</small>
             <small class="num">0991 586 3298</small>
@@ -542,10 +555,10 @@ document.documentElement.setAttribute('data-theme', 'dark');
       <p><a href="https://mail.google.com/mail/u/0/?fs=1&amp;tf=cm&amp;to=jamess.a.magpantay@gmail.com&amp;su=Speaking%20invitation" target="_blank" rel="noopener">Book the speaker →</a></p>
     </div>
     <div class="gal gal-feat">
-        <figure class="ph" style="--ar:1.0"><img src="photos/speak/speak-01.jpg" alt="Cisco NetConnect speakership" loading="lazy"><figcaption>Cisco NetConnect speakership</figcaption></figure>
-        <figure class="ph" style="--ar:1.333"><img src="photos/speak/speak-02.jpg" alt="Front of the room" loading="lazy"><figcaption>Front of the room</figcaption></figure>
-        <figure class="ph" style="--ar:1.304"><img src="photos/speak/speak-03.jpg" alt="Hosting the room" loading="lazy"><figcaption>Hosting the room</figcaption></figure>
-        <figure class="ph" style="--ar:1.775"><img src="photos/speak/speak-04.jpg" alt="On the mic" loading="lazy"><figcaption>On the mic</figcaption></figure>
+        <figure class="ph" style="--ar:1.0"><img src="photos/speak/speak-01.jpg" alt="Cisco NetConnect speakership" loading="lazy" width="1024" height="1024"><figcaption>Cisco NetConnect speakership</figcaption></figure>
+        <figure class="ph" style="--ar:1.333"><img src="photos/speak/speak-02.jpg" alt="Front of the room" loading="lazy" width="1200" height="900"><figcaption>Front of the room</figcaption></figure>
+        <figure class="ph" style="--ar:1.304"><img src="photos/speak/speak-03.jpg" alt="Hosting the room" loading="lazy" width="1200" height="920"><figcaption>Hosting the room</figcaption></figure>
+        <figure class="ph" style="--ar:1.775"><img src="photos/speak/speak-04.jpg" alt="On the mic" loading="lazy" width="1200" height="676"><figcaption>On the mic</figcaption></figure>
     </div>
   </section>
 
@@ -556,57 +569,57 @@ document.documentElement.setAttribute('data-theme', 'dark');
       <span class="meta big">Summits, meetups, upskilling, and the people met there</span>
     </div>
     <div class="gal">
-        <figure class="ph" style="--ar:1.334"><img src="photos/events/events-01.jpg" alt="AWS AI workshop" loading="lazy"><figcaption>AWS AI workshop</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-02.jpg" alt="Front row, AWS AI" loading="lazy"><figcaption>Front row, AWS AI</figcaption></figure>
-        <figure class="ph" style="--ar:1.776"><img src="photos/events/events-03.jpg" alt="AWS Cloud Club shoot" loading="lazy"><figcaption>AWS Cloud Club shoot</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-04.jpg" alt="New year, new heights" loading="lazy"><figcaption>New year, new heights</figcaption></figure>
-        <figure class="ph" style="--ar:1.776"><img src="photos/events/events-05.jpg" alt="e:Novators meetup" loading="lazy"><figcaption>e:Novators meetup</figcaption></figure>
-        <figure class="ph" style="--ar:1.333"><img src="photos/events/events-06.jpg" alt="Org Christmas party" loading="lazy"><figcaption>Org Christmas party</figcaption></figure>
-        <figure class="ph" style="--ar:1.467"><img src="photos/events/events-07.jpg" alt="Cisco bridge programme" loading="lazy"><figcaption>Cisco bridge programme</figcaption></figure>
-        <figure class="ph" style="--ar:1.778"><img src="photos/events/events-08.jpg" alt="Cisco office tour" loading="lazy"><figcaption>Cisco office tour</figcaption></figure>
-        <figure class="ph" style="--ar:0.837"><img src="photos/events/events-09.jpg" alt="At Cisco" loading="lazy"><figcaption>At Cisco</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-10.jpg" alt="Cybersecurity summit" loading="lazy"><figcaption>Cybersecurity summit</figcaption></figure>
-        <figure class="ph" style="--ar:1.501"><img src="photos/events/events-11.jpg" alt="Christmas, eating" loading="lazy"><figcaption>Christmas, eating</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-13.jpg" alt="Nexus certification day" loading="lazy"><figcaption>Nexus certification day</figcaption></figure>
-        <figure class="ph" style="--ar:1.333"><img src="photos/events/events-14.jpg" alt="Project defended" loading="lazy"><figcaption>Project defended</figcaption></figure>
-        <figure class="ph" style="--ar:1.333"><img src="photos/events/events-15.jpg" alt="New year, new heights" loading="lazy"><figcaption>New year, new heights</figcaption></figure>
-        <figure class="ph" style="--ar:1.333"><img src="photos/events/events-16.jpg" alt="Nexus CCNA cohort" loading="lazy"><figcaption>Nexus CCNA cohort</figcaption></figure>
-        <figure class="ph" style="--ar:0.556"><img src="photos/events/events-12.jpg" alt="GDG cybersecurity team" loading="lazy"><figcaption>GDG cybersecurity team</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-17.jpg" alt="Hands on the switch" loading="lazy"><figcaption>Hands on the switch</figcaption></figure>
-        <figure class="ph" style="--ar:1.776"><img src="photos/events/events-18.jpg" alt="Vibe Code team" loading="lazy"><figcaption>Vibe Code team</figcaption></figure>
-        <figure class="ph" style="--ar:0.563"><img src="photos/events/events-19.jpg" alt="Vibe Code: IDS build" loading="lazy"><figcaption>Vibe Code: IDS build</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-20.jpg" alt="YGG Summit" loading="lazy"><figcaption>YGG Summit</figcaption></figure>
-        <figure class="ph" style="--ar:1.778"><img src="photos/events/events-21.jpg" alt="ChainSec" loading="lazy"><figcaption>ChainSec</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-22.jpg" alt="Digital safety summit" loading="lazy"><figcaption>Digital safety summit</figcaption></figure>
-        <figure class="ph" style="--ar:1.776"><img src="photos/events/events-23.jpg" alt="e:Novators" loading="lazy"><figcaption>e:Novators</figcaption></figure>
-        <figure class="ph" style="--ar:1.776"><img src="photos/events/events-24.jpg" alt="e:Novators marketing team" loading="lazy"><figcaption>e:Novators marketing team</figcaption></figure>
-        <figure class="ph" style="--ar:1.778"><img src="photos/events/events-25.jpg" alt="e:Novators onboarding" loading="lazy"><figcaption>e:Novators onboarding</figcaption></figure>
-        <figure class="ph" style="--ar:1.11"><img src="photos/events/events-26.jpg" alt="Last-minute changes" loading="lazy"><figcaption>Last-minute changes</figcaption></figure>
-        <figure class="ph" style="--ar:0.556"><img src="photos/events/events-27.jpg" alt="With Ayen" loading="lazy"><figcaption>With Ayen</figcaption></figure>
-        <figure class="ph" style="--ar:1.333"><img src="photos/events/events-28.jpg" alt="With VJ" loading="lazy"><figcaption>With VJ</figcaption></figure>
-        <figure class="ph" style="--ar:0.751"><img src="photos/events/events-29.jpg" alt="With Denisse" loading="lazy"><figcaption>With Denisse</figcaption></figure>
-        <figure class="ph" style="--ar:1.5"><img src="photos/events/events-30.jpg" alt="With Max at e:Novators" loading="lazy"><figcaption>With Max at e:Novators</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-31.jpg" alt="With Max" loading="lazy"><figcaption>With Max</figcaption></figure>
-        <figure class="ph" style="--ar:0.734"><img src="photos/events/events-32.jpg" alt="ASEAN Tech Summit, suited up" loading="lazy"><figcaption>ASEAN Tech Summit, suited up</figcaption></figure>
-        <figure class="ph" style="--ar:1.4"><img src="photos/events/events-33.jpg" alt="Hilton Manila, Newport World" loading="lazy"><figcaption>Hilton Manila, Newport World</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-34.jpg" alt="Cybersecurity summit hall" loading="lazy"><figcaption>Cybersecurity summit hall</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-35.jpg" alt="BusinessWorld Cybersecurity Summit" loading="lazy"><figcaption>BusinessWorld Cybersecurity Summit</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-36.jpg" alt="Toward stronger digital defense" loading="lazy"><figcaption>Toward stronger digital defense</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-37.jpg" alt="Building ASEAN's digital economy" loading="lazy"><figcaption>Building ASEAN's digital economy</figcaption></figure>
-        <figure class="ph" style="--ar:0.796"><img src="photos/events/events-38.jpg" alt="ASEAN Fintech Alliance wall" loading="lazy"><figcaption>ASEAN Fintech Alliance wall</figcaption></figure>
-        <figure class="ph" style="--ar:1.333"><img src="photos/events/events-39.jpg" alt="The economics of AI, keynote" loading="lazy"><figcaption>The economics of AI, keynote</figcaption></figure>
-        <figure class="ph" style="--ar:0.804"><img src="photos/events/events-40.jpg" alt="Before the summit" loading="lazy"><figcaption>Before the summit</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-41.jpg" alt="Four truths for business leaders" loading="lazy"><figcaption>Four truths for business leaders</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-42.jpg" alt="With the speaker" loading="lazy"><figcaption>With the speaker</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-43.jpg" alt="VST ECS Philippines, welcome" loading="lazy"><figcaption>VST ECS Philippines, welcome</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-44.jpg" alt="Microtel, event day" loading="lazy"><figcaption>Microtel, event day</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-45.jpg" alt="Cisco x VST ECS" loading="lazy"><figcaption>Cisco x VST ECS</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-46.jpg" alt="Cisco kit" loading="lazy"><figcaption>Cisco kit</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-47.jpg" alt="Cato Networks" loading="lazy"><figcaption>Cato Networks</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-48.jpg" alt="Catopia Tour 2026, Manila" loading="lazy"><figcaption>Catopia Tour 2026, Manila</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-49.jpg" alt="Catopia Tour, main stage" loading="lazy"><figcaption>Catopia Tour, main stage</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-50.jpg" alt="Catopia giveaway" loading="lazy"><figcaption>Catopia giveaway</figcaption></figure>
-        <figure class="ph" style="--ar:1.333"><img src="photos/events/events-51.jpg" alt="At the Cato backdrop" loading="lazy"><figcaption>At the Cato backdrop</figcaption></figure>
+        <figure class="ph" style="--ar:1.334"><img src="photos/events/events-01.jpg" alt="AWS AI workshop" loading="lazy" width="1600" height="1199"><figcaption>AWS AI workshop</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-02.jpg" alt="Front row, AWS AI" loading="lazy" width="1200" height="1600"><figcaption>Front row, AWS AI</figcaption></figure>
+        <figure class="ph" style="--ar:1.776"><img src="photos/events/events-03.jpg" alt="AWS Cloud Club shoot" loading="lazy" width="1600" height="901"><figcaption>AWS Cloud Club shoot</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-04.jpg" alt="New year, new heights" loading="lazy" width="960" height="1280"><figcaption>New year, new heights</figcaption></figure>
+        <figure class="ph" style="--ar:1.776"><img src="photos/events/events-05.jpg" alt="e:Novators meetup" loading="lazy" width="1600" height="901"><figcaption>e:Novators meetup</figcaption></figure>
+        <figure class="ph" style="--ar:1.333"><img src="photos/events/events-06.jpg" alt="Org Christmas party" loading="lazy" width="1600" height="1200"><figcaption>Org Christmas party</figcaption></figure>
+        <figure class="ph" style="--ar:1.467"><img src="photos/events/events-07.jpg" alt="Cisco bridge programme" loading="lazy" width="1600" height="1091"><figcaption>Cisco bridge programme</figcaption></figure>
+        <figure class="ph" style="--ar:1.778"><img src="photos/events/events-08.jpg" alt="Cisco office tour" loading="lazy" width="1600" height="900"><figcaption>Cisco office tour</figcaption></figure>
+        <figure class="ph" style="--ar:0.837"><img src="photos/events/events-09.jpg" alt="At Cisco" loading="lazy" width="1285" height="1536"><figcaption>At Cisco</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-10.jpg" alt="Cybersecurity summit" loading="lazy" width="1179" height="1571"><figcaption>Cybersecurity summit</figcaption></figure>
+        <figure class="ph" style="--ar:1.501"><img src="photos/events/events-11.jpg" alt="Christmas, eating" loading="lazy" width="1600" height="1066"><figcaption>Christmas, eating</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-13.jpg" alt="Nexus certification day" loading="lazy" width="1200" height="1600"><figcaption>Nexus certification day</figcaption></figure>
+        <figure class="ph" style="--ar:1.333"><img src="photos/events/events-14.jpg" alt="Project defended" loading="lazy" width="1600" height="1200"><figcaption>Project defended</figcaption></figure>
+        <figure class="ph" style="--ar:1.333"><img src="photos/events/events-15.jpg" alt="New year, new heights" loading="lazy" width="1600" height="1200"><figcaption>New year, new heights</figcaption></figure>
+        <figure class="ph" style="--ar:1.333"><img src="photos/events/events-16.jpg" alt="Nexus CCNA cohort" loading="lazy" width="1600" height="1200"><figcaption>Nexus CCNA cohort</figcaption></figure>
+        <figure class="ph" style="--ar:0.556"><img src="photos/events/events-12.jpg" alt="GDG cybersecurity team" loading="lazy" width="889" height="1600"><figcaption>GDG cybersecurity team</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-17.jpg" alt="Hands on the switch" loading="lazy" width="1200" height="1600"><figcaption>Hands on the switch</figcaption></figure>
+        <figure class="ph" style="--ar:1.776"><img src="photos/events/events-18.jpg" alt="Vibe Code team" loading="lazy" width="1279" height="720"><figcaption>Vibe Code team</figcaption></figure>
+        <figure class="ph" style="--ar:0.563"><img src="photos/events/events-19.jpg" alt="Vibe Code: IDS build" loading="lazy" width="901" height="1600"><figcaption>Vibe Code: IDS build</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-20.jpg" alt="YGG Summit" loading="lazy" width="1200" height="1600"><figcaption>YGG Summit</figcaption></figure>
+        <figure class="ph" style="--ar:1.778"><img src="photos/events/events-21.jpg" alt="ChainSec" loading="lazy" width="1600" height="900"><figcaption>ChainSec</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-22.jpg" alt="Digital safety summit" loading="lazy" width="1200" height="1600"><figcaption>Digital safety summit</figcaption></figure>
+        <figure class="ph" style="--ar:1.776"><img src="photos/events/events-23.jpg" alt="e:Novators" loading="lazy" width="1600" height="901"><figcaption>e:Novators</figcaption></figure>
+        <figure class="ph" style="--ar:1.776"><img src="photos/events/events-24.jpg" alt="e:Novators marketing team" loading="lazy" width="1600" height="901"><figcaption>e:Novators marketing team</figcaption></figure>
+        <figure class="ph" style="--ar:1.778"><img src="photos/events/events-25.jpg" alt="e:Novators onboarding" loading="lazy" width="1600" height="900"><figcaption>e:Novators onboarding</figcaption></figure>
+        <figure class="ph" style="--ar:1.11"><img src="photos/events/events-26.jpg" alt="Last-minute changes" loading="lazy" width="1600" height="1441"><figcaption>Last-minute changes</figcaption></figure>
+        <figure class="ph" style="--ar:0.556"><img src="photos/events/events-27.jpg" alt="With Ayen" loading="lazy" width="889" height="1600"><figcaption>With Ayen</figcaption></figure>
+        <figure class="ph" style="--ar:1.333"><img src="photos/events/events-28.jpg" alt="With VJ" loading="lazy" width="1600" height="1200"><figcaption>With VJ</figcaption></figure>
+        <figure class="ph" style="--ar:0.751"><img src="photos/events/events-29.jpg" alt="With Denisse" loading="lazy" width="1074" height="1430"><figcaption>With Denisse</figcaption></figure>
+        <figure class="ph" style="--ar:1.5"><img src="photos/events/events-30.jpg" alt="With Max at e:Novators" loading="lazy" width="1600" height="1067"><figcaption>With Max at e:Novators</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-31.jpg" alt="With Max" loading="lazy" width="1200" height="1600"><figcaption>With Max</figcaption></figure>
+        <figure class="ph" style="--ar:0.734"><img src="photos/events/events-32.jpg" alt="ASEAN Tech Summit, suited up" loading="lazy" width="928" height="1264"><figcaption>ASEAN Tech Summit, suited up</figcaption></figure>
+        <figure class="ph" style="--ar:1.4"><img src="photos/events/events-33.jpg" alt="Hilton Manila, Newport World" loading="lazy" width="1600" height="1143"><figcaption>Hilton Manila, Newport World</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-34.jpg" alt="Cybersecurity summit hall" loading="lazy" width="1200" height="1600"><figcaption>Cybersecurity summit hall</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-35.jpg" alt="BusinessWorld Cybersecurity Summit" loading="lazy" width="1200" height="1600"><figcaption>BusinessWorld Cybersecurity Summit</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-36.jpg" alt="Toward stronger digital defense" loading="lazy" width="1200" height="1600"><figcaption>Toward stronger digital defense</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-37.jpg" alt="Building ASEAN's digital economy" loading="lazy" width="1200" height="1600"><figcaption>Building ASEAN's digital economy</figcaption></figure>
+        <figure class="ph" style="--ar:0.796"><img src="photos/events/events-38.jpg" alt="ASEAN Fintech Alliance wall" loading="lazy" width="1273" height="1600"><figcaption>ASEAN Fintech Alliance wall</figcaption></figure>
+        <figure class="ph" style="--ar:1.333"><img src="photos/events/events-39.jpg" alt="The economics of AI, keynote" loading="lazy" width="1600" height="1200"><figcaption>The economics of AI, keynote</figcaption></figure>
+        <figure class="ph" style="--ar:0.804"><img src="photos/events/events-40.jpg" alt="Before the summit" loading="lazy" width="1286" height="1600"><figcaption>Before the summit</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-41.jpg" alt="Four truths for business leaders" loading="lazy" width="1200" height="1600"><figcaption>Four truths for business leaders</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-42.jpg" alt="With the speaker" loading="lazy" width="1200" height="1600"><figcaption>With the speaker</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-43.jpg" alt="VST ECS Philippines, welcome" loading="lazy" width="1200" height="1600"><figcaption>VST ECS Philippines, welcome</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-44.jpg" alt="Microtel, event day" loading="lazy" width="1200" height="1600"><figcaption>Microtel, event day</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-45.jpg" alt="Cisco x VST ECS" loading="lazy" width="1200" height="1600"><figcaption>Cisco x VST ECS</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-46.jpg" alt="Cisco kit" loading="lazy" width="1200" height="1600"><figcaption>Cisco kit</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-47.jpg" alt="Cato Networks" loading="lazy" width="1200" height="1600"><figcaption>Cato Networks</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-48.jpg" alt="Catopia Tour 2026, Manila" loading="lazy" width="1200" height="1600"><figcaption>Catopia Tour 2026, Manila</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-49.jpg" alt="Catopia Tour, main stage" loading="lazy" width="1200" height="1600"><figcaption>Catopia Tour, main stage</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/events/events-50.jpg" alt="Catopia giveaway" loading="lazy" width="1200" height="1600"><figcaption>Catopia giveaway</figcaption></figure>
+        <figure class="ph" style="--ar:1.333"><img src="photos/events/events-51.jpg" alt="At the Cato backdrop" loading="lazy" width="1600" height="1200"><figcaption>At the Cato backdrop</figcaption></figure>
     </div>
 
   </section>
@@ -618,43 +631,43 @@ document.documentElement.setAttribute('data-theme', 'dark');
       <span class="meta big">The gym, the setup, RPGs, hiking, outfit shots, good friends, and family</span>
     </div>
     <div class="gal">
-        <figure class="ph" style="--ar:1.5"><img src="photos/life/life-01.jpg" alt="BSIT 1-2N" loading="lazy"><figcaption>BSIT 1-2N</figcaption></figure>
-        <figure class="ph" style="--ar:0.745"><img src="photos/life/life-02.jpg" alt="CAPSAA medal" loading="lazy"><figcaption>CAPSAA medal</figcaption></figure>
-        <figure class="ph" style="--ar:1.333"><img src="photos/life/life-03.jpg" alt="Dungeon Siege II" loading="lazy"><figcaption>Dungeon Siege II</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-04.jpg" alt="Green grass" loading="lazy"><figcaption>Green grass</figcaption></figure>
-        <figure class="ph" style="--ar:1.667"><img src="photos/life/life-05.jpg" alt="Receiving the diploma" loading="lazy"><figcaption>Receiving the diploma</figcaption></figure>
-        <figure class="ph" style="--ar:1.0"><img src="photos/life/life-06.jpg" alt="Archery" loading="lazy"><figcaption>Archery</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-07.jpg" alt="At the range" loading="lazy"><figcaption>At the range</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-08.jpg" alt="Billiards" loading="lazy"><figcaption>Billiards</figcaption></figure>
-        <figure class="ph" style="--ar:1.0"><img src="photos/life/life-09.jpg" alt="Escalator" loading="lazy"><figcaption>Escalator</figcaption></figure>
-        <figure class="ph" style="--ar:0.661"><img src="photos/life/life-10.jpg" alt="All black" loading="lazy"><figcaption>All black</figcaption></figure>
-        <figure class="ph" style="--ar:0.66"><img src="photos/life/life-11.jpg" alt="Side profile" loading="lazy"><figcaption>Side profile</figcaption></figure>
-        <figure class="ph" style="--ar:0.657"><img src="photos/life/life-12.jpg" alt="Blue and black" loading="lazy"><figcaption>Blue and black</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-13.jpg" alt="Blue cap" loading="lazy"><figcaption>Blue cap</figcaption></figure>
-        <figure class="ph" style="--ar:0.667"><img src="photos/life/life-14.jpg" alt="Night shot" loading="lazy"><figcaption>Night shot</figcaption></figure>
-        <figure class="ph" style="--ar:1.0"><img src="photos/life/life-15.jpg" alt="Creative shot" loading="lazy"><figcaption>Creative shot</figcaption></figure>
-        <figure class="ph" style="--ar:1.0"><img src="photos/life/life-16.jpg" alt="Dumbbells" loading="lazy"><figcaption>Dumbbells</figcaption></figure>
-        <figure class="ph" style="--ar:0.667"><img src="photos/life/life-17.jpg" alt="España" loading="lazy"><figcaption>España</figcaption></figure>
-        <figure class="ph" style="--ar:1.778"><img src="photos/life/life-18.jpg" alt="Friends" loading="lazy"><figcaption>Friends</figcaption></figure>
-        <figure class="ph" style="--ar:1.0"><img src="photos/life/life-19.jpg" alt="Gym" loading="lazy"><figcaption>Gym</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-20.jpg" alt="Lifting" loading="lazy"><figcaption>Lifting</figcaption></figure>
-        <figure class="ph" style="--ar:1.0"><img src="photos/life/life-21.jpg" alt="Hug" loading="lazy"><figcaption>Hug</figcaption></figure>
-        <figure class="ph" style="--ar:1.333"><img src="photos/life/life-22.jpg" alt="Vision board" loading="lazy"><figcaption>Vision board</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-23.jpg" alt="With my sister" loading="lazy"><figcaption>With my sister</figcaption></figure>
-        <figure class="ph" style="--ar:1.333"><img src="photos/life/life-37.jpg" alt="Family" loading="lazy"><figcaption>Family</figcaption></figure>
-        <figure class="ph" style="--ar:1.0"><img src="photos/life/life-27.jpg" alt="Nature trip" loading="lazy"><figcaption>Nature trip</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-26.jpg" alt="The setup" loading="lazy"><figcaption>The setup</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-25.jpg" alt="Trail day" loading="lazy"><figcaption>Trail day</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-28.jpg" alt="Shadows" loading="lazy"><figcaption>Shadows</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-29.jpg" alt="Fit check" loading="lazy"><figcaption>Fit check</figcaption></figure>
-        <figure class="ph" style="--ar:0.667"><img src="photos/life/life-30.jpg" alt="Looking up" loading="lazy"><figcaption>Looking up</figcaption></figure>
-        <figure class="ph" style="--ar:1.245"><img src="photos/life/life-31.jpg" alt="Graduation, with friends" loading="lazy"><figcaption>Graduation, with friends</figcaption></figure>
-        <figure class="ph" style="--ar:1.333"><img src="photos/life/life-32.jpg" alt="Senior high graduation" loading="lazy"><figcaption>Senior high graduation</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-33.jpg" alt="SHS medal" loading="lazy"><figcaption>SHS medal</figcaption></figure>
-        <figure class="ph" style="--ar:1.0"><img src="photos/life/life-34.jpg" alt="TFT nights" loading="lazy"><figcaption>TFT nights</figcaption></figure>
-        <figure class="ph" style="--ar:1.354"><img src="photos/life/life-35.jpg" alt="The boys" loading="lazy"><figcaption>The boys</figcaption></figure>
-        <figure class="ph" style="--ar:0.751"><img src="photos/life/life-36.jpg" alt="White and blue" loading="lazy"><figcaption>White and blue</figcaption></figure>
-        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-24.jpg" alt="Mini hike" loading="lazy"><figcaption>Mini hike</figcaption></figure>
+        <figure class="ph" style="--ar:1.5"><img src="photos/life/life-01.jpg" alt="BSIT 1-2N" loading="lazy" width="1200" height="800"><figcaption>BSIT 1-2N</figcaption></figure>
+        <figure class="ph" style="--ar:0.745"><img src="photos/life/life-02.jpg" alt="CAPSAA medal" loading="lazy" width="843" height="1132"><figcaption>CAPSAA medal</figcaption></figure>
+        <figure class="ph" style="--ar:1.333"><img src="photos/life/life-03.jpg" alt="Dungeon Siege II" loading="lazy" width="1200" height="900"><figcaption>Dungeon Siege II</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-04.jpg" alt="Green grass" loading="lazy" width="900" height="1200"><figcaption>Green grass</figcaption></figure>
+        <figure class="ph" style="--ar:1.667"><img src="photos/life/life-05.jpg" alt="Receiving the diploma" loading="lazy" width="1080" height="648"><figcaption>Receiving the diploma</figcaption></figure>
+        <figure class="ph" style="--ar:1.0"><img src="photos/life/life-06.jpg" alt="Archery" loading="lazy" width="1080" height="1080"><figcaption>Archery</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-07.jpg" alt="At the range" loading="lazy" width="900" height="1200"><figcaption>At the range</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-08.jpg" alt="Billiards" loading="lazy" width="900" height="1200"><figcaption>Billiards</figcaption></figure>
+        <figure class="ph" style="--ar:1.0"><img src="photos/life/life-09.jpg" alt="Escalator" loading="lazy" width="1080" height="1080"><figcaption>Escalator</figcaption></figure>
+        <figure class="ph" style="--ar:0.661"><img src="photos/life/life-10.jpg" alt="All black" loading="lazy" width="793" height="1200"><figcaption>All black</figcaption></figure>
+        <figure class="ph" style="--ar:0.66"><img src="photos/life/life-11.jpg" alt="Side profile" loading="lazy" width="792" height="1200"><figcaption>Side profile</figcaption></figure>
+        <figure class="ph" style="--ar:0.657"><img src="photos/life/life-12.jpg" alt="Blue and black" loading="lazy" width="789" height="1200"><figcaption>Blue and black</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-13.jpg" alt="Blue cap" loading="lazy" width="900" height="1200"><figcaption>Blue cap</figcaption></figure>
+        <figure class="ph" style="--ar:0.667"><img src="photos/life/life-14.jpg" alt="Night shot" loading="lazy" width="800" height="1200"><figcaption>Night shot</figcaption></figure>
+        <figure class="ph" style="--ar:1.0"><img src="photos/life/life-15.jpg" alt="Creative shot" loading="lazy" width="1080" height="1080"><figcaption>Creative shot</figcaption></figure>
+        <figure class="ph" style="--ar:1.0"><img src="photos/life/life-16.jpg" alt="Dumbbells" loading="lazy" width="1080" height="1080"><figcaption>Dumbbells</figcaption></figure>
+        <figure class="ph" style="--ar:0.667"><img src="photos/life/life-17.jpg" alt="España" loading="lazy" width="800" height="1200"><figcaption>España</figcaption></figure>
+        <figure class="ph" style="--ar:1.778"><img src="photos/life/life-18.jpg" alt="Friends" loading="lazy" width="1200" height="675"><figcaption>Friends</figcaption></figure>
+        <figure class="ph" style="--ar:1.0"><img src="photos/life/life-19.jpg" alt="Gym" loading="lazy" width="1080" height="1080"><figcaption>Gym</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-20.jpg" alt="Lifting" loading="lazy" width="900" height="1200"><figcaption>Lifting</figcaption></figure>
+        <figure class="ph" style="--ar:1.0"><img src="photos/life/life-21.jpg" alt="Hug" loading="lazy" width="1080" height="1080"><figcaption>Hug</figcaption></figure>
+        <figure class="ph" style="--ar:1.333"><img src="photos/life/life-22.jpg" alt="Vision board" loading="lazy" width="1200" height="900"><figcaption>Vision board</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-23.jpg" alt="With my sister" loading="lazy" width="900" height="1200"><figcaption>With my sister</figcaption></figure>
+        <figure class="ph" style="--ar:1.333"><img src="photos/life/life-37.jpg" alt="Family" loading="lazy" width="2048" height="1536"><figcaption>Family</figcaption></figure>
+        <figure class="ph" style="--ar:1.0"><img src="photos/life/life-27.jpg" alt="Nature trip" loading="lazy" width="1080" height="1080"><figcaption>Nature trip</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-26.jpg" alt="The setup" loading="lazy" width="900" height="1200"><figcaption>The setup</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-25.jpg" alt="Trail day" loading="lazy" width="900" height="1200"><figcaption>Trail day</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-28.jpg" alt="Shadows" loading="lazy" width="900" height="1200"><figcaption>Shadows</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-29.jpg" alt="Fit check" loading="lazy" width="900" height="1200"><figcaption>Fit check</figcaption></figure>
+        <figure class="ph" style="--ar:0.667"><img src="photos/life/life-30.jpg" alt="Looking up" loading="lazy" width="801" height="1200"><figcaption>Looking up</figcaption></figure>
+        <figure class="ph" style="--ar:1.245"><img src="photos/life/life-31.jpg" alt="Graduation, with friends" loading="lazy" width="1200" height="964"><figcaption>Graduation, with friends</figcaption></figure>
+        <figure class="ph" style="--ar:1.333"><img src="photos/life/life-32.jpg" alt="Senior high graduation" loading="lazy" width="1200" height="900"><figcaption>Senior high graduation</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-33.jpg" alt="SHS medal" loading="lazy" width="900" height="1200"><figcaption>SHS medal</figcaption></figure>
+        <figure class="ph" style="--ar:1.0"><img src="photos/life/life-34.jpg" alt="TFT nights" loading="lazy" width="526" height="526"><figcaption>TFT nights</figcaption></figure>
+        <figure class="ph" style="--ar:1.354"><img src="photos/life/life-35.jpg" alt="The boys" loading="lazy" width="1070" height="790"><figcaption>The boys</figcaption></figure>
+        <figure class="ph" style="--ar:0.751"><img src="photos/life/life-36.jpg" alt="White and blue" loading="lazy" width="901" height="1200"><figcaption>White and blue</figcaption></figure>
+        <figure class="ph" style="--ar:0.75"><img src="photos/life/life-24.jpg" alt="Mini hike" loading="lazy" width="900" height="1200"><figcaption>Mini hike</figcaption></figure>
     </div>
   </section>
 
@@ -668,40 +681,40 @@ document.documentElement.setAttribute('data-theme', 'dark');
       <div class="tkg">
         <h3 class="tkg-h">RPG favorites</h3>
         <ul class="tks">
-          <li class="tk"><img src="logos/games/bg3.png" alt="" loading="lazy"><span class="tk-n">Baldur&rsquo;s Gate 3</span></li>
-          <li class="tk"><img style="--k:1.15" src="logos/games/skyrim.png" alt="" loading="lazy"><span class="tk-n">Skyrim</span></li>
-          <li class="tk"><img style="--k:1.1" src="logos/games/dungeon-siege.png" alt="" loading="lazy"><span class="tk-n">Dungeon Siege II</span></li>
-          <li class="tk"><img style="--k:1.3" src="logos/games/warcraft3.png" alt="" loading="lazy"><span class="tk-n">Warcraft III</span></li>
+          <li class="tk"><img src="logos/games/bg3.png" alt="" loading="lazy" width="600" height="598"><span class="tk-n">Baldur&rsquo;s Gate 3</span></li>
+          <li class="tk"><img style="--k:1.15" src="logos/games/skyrim.png" alt="" loading="lazy" width="320" height="320"><span class="tk-n">Skyrim</span></li>
+          <li class="tk"><img style="--k:1.1" src="logos/games/dungeon-siege.png" alt="" loading="lazy" width="512" height="355"><span class="tk-n">Dungeon Siege II</span></li>
+          <li class="tk"><img style="--k:1.3" src="logos/games/warcraft3.png" alt="" loading="lazy" width="1200" height="679"><span class="tk-n">Warcraft III</span></li>
         </ul>
       </div>
       <div class="tkg">
         <h3 class="tkg-h">Story-driven favorites</h3>
         <ul class="tks">
-          <li class="tk"><img style="--k:1.05" src="logos/games/god-of-war.png" alt="" loading="lazy"><span class="tk-n">God of War</span></li>
-          <li class="tk"><img style="--k:1.15" src="logos/games/rdr2.png" alt="" loading="lazy"><span class="tk-n">Red Dead Redemption 2</span></li>
-          <li class="tk"><img style="--k:1.1" src="logos/games/last-of-us.png" alt="" loading="lazy"><span class="tk-n">The Last of Us</span></li>
-          <li class="tk"><img src="logos/games/gta.png" alt="" loading="lazy"><span class="tk-n">Grand Theft Auto</span></li>
-          <li class="tk"><img class="chip-dk" src="logos/games/detroit.png" alt="" loading="lazy"><span class="tk-n">Detroit: Become Human</span></li>
-          <li class="tk"><img style="--k:1.3" src="logos/games/twd.png" alt="" loading="lazy"><span class="tk-n">The Walking Dead</span></li>
-          <li class="tk"><img style="--k:1.25" src="logos/games/minecraft-story-mode.png" alt="" loading="lazy"><span class="tk-n">Minecraft: Story Mode</span></li>
+          <li class="tk"><img style="--k:1.05" src="logos/games/god-of-war.png" alt="" loading="lazy" width="512" height="512"><span class="tk-n">God of War</span></li>
+          <li class="tk"><img style="--k:1.15" src="logos/games/rdr2.png" alt="" loading="lazy" width="1280" height="464"><span class="tk-n">Red Dead Redemption 2</span></li>
+          <li class="tk"><img style="--k:1.1" src="logos/games/last-of-us.png" alt="" loading="lazy" width="672" height="1240"><span class="tk-n">The Last of Us</span></li>
+          <li class="tk"><img src="logos/games/gta.png" alt="" loading="lazy" width="1892" height="1692"><span class="tk-n">Grand Theft Auto</span></li>
+          <li class="tk"><img class="chip-dk" src="logos/games/detroit.png" alt="" loading="lazy" width="1128" height="384"><span class="tk-n">Detroit: Become Human</span></li>
+          <li class="tk"><img style="--k:1.3" src="logos/games/twd.png" alt="" loading="lazy" width="1793" height="1138"><span class="tk-n">The Walking Dead</span></li>
+          <li class="tk"><img style="--k:1.25" src="logos/games/minecraft-story-mode.png" alt="" loading="lazy" width="888" height="344"><span class="tk-n">Minecraft: Story Mode</span></li>
         </ul>
       </div>
       <div class="tkg">
         <h3 class="tkg-h">Competitive &amp; mobile</h3>
         <ul class="tks">
-          <li class="tk"><img style="--k:1.3" src="logos/games/tekken8.png" alt="" loading="lazy"><span class="tk-n">Tekken 8</span></li>
-          <li class="tk"><img style="--k:1.1" src="logos/games/mobile-legends.png" alt="" loading="lazy"><span class="tk-n">Mobile Legends: Bang Bang</span></li>
-          <li class="tk"><img style="--k:1.1" src="logos/games/tft.png" alt="" loading="lazy"><span class="tk-n">Teamfight Tactics</span></li>
-          <li class="tk"><img style="--k:.82" src="logos/games/roblox.png" alt="" loading="lazy"><span class="tk-n">Roblox</span></li>
-          <li class="tk"><img src="logos/games/minecraft.png" alt="" loading="lazy"><span class="tk-n">Minecraft</span></li>
+          <li class="tk"><img style="--k:1.3" src="logos/games/tekken8.png" alt="" loading="lazy" width="960" height="133"><span class="tk-n">Tekken 8</span></li>
+          <li class="tk"><img style="--k:1.1" src="logos/games/mobile-legends.png" alt="" loading="lazy" width="555" height="167"><span class="tk-n">Mobile Legends: Bang Bang</span></li>
+          <li class="tk"><img style="--k:1.1" src="logos/games/tft.png" alt="" loading="lazy" width="260" height="260"><span class="tk-n">Teamfight Tactics</span></li>
+          <li class="tk"><img style="--k:.82" src="logos/games/roblox.png" alt="" loading="lazy" width="400" height="400"><span class="tk-n">Roblox</span></li>
+          <li class="tk"><img src="logos/games/minecraft.png" alt="" loading="lazy" width="2400" height="2637"><span class="tk-n">Minecraft</span></li>
         </ul>
       </div>
       <div class="tkg">
         <h3 class="tkg-h">Platforms &amp; tools</h3>
         <ul class="tks">
-          <li class="tk"><img src="logos/games/steam.png" alt="" loading="lazy"><span class="tk-n">Steam</span></li>
-          <li class="tk"><img src="logos/games/epic-games.png" alt="" loading="lazy"><span class="tk-n">Epic Games</span></li>
-          <li class="tk"><img class="mono-lg" style="--k:1.6" src="logos/games/mod-organizer2.png" alt="" loading="lazy"><span class="tk-n">Mod Organizer 2</span></li>
+          <li class="tk"><img src="logos/games/steam.png" alt="" loading="lazy" width="960" height="960"><span class="tk-n">Steam</span></li>
+          <li class="tk"><img src="logos/games/epic-games.png" alt="" loading="lazy" width="1280" height="1486"><span class="tk-n">Epic Games</span></li>
+          <li class="tk"><img class="mono-lg" style="--k:1.6" src="logos/games/mod-organizer2.png" alt="" loading="lazy" width="280" height="280"><span class="tk-n">Mod Organizer 2</span></li>
         </ul>
       </div>
     </div>
@@ -714,24 +727,119 @@ document.documentElement.setAttribute('data-theme', 'dark');
       <span class="meta big">Favorites, ranked · The Lord of the Rings is unbeatable</span>
     </div>
     <div class="ledger">
-      <div class="row earned"><img class="lg lg-feat" src="logos/movies/lotr.png" alt="The Fellowship of the Ring poster"><div><h3>The Lord of the Rings</h3><p class="via">Trilogy · Fantasy epic</p></div><span class="yr">2001&ndash;2003</span><span class="st">All-time favorite</span></div>
-      <div class="row"><img class="lg" style="--k:1.05" src="logos/movies/harry-potter.png" alt=""><div><h3>Harry Potter</h3><p class="via">Film series · Fantasy</p></div><span class="yr">2001&ndash;2011</span><span class="st">Rewatched</span></div>
-      <div class="row"><img class="lg" style="--k:1.1" src="logos/movies/attack-on-titan.png" alt=""><div><h3>Attack on Titan</h3><p class="via">Anime series</p></div><span class="yr">2013&ndash;2023</span><span class="st">Watched</span></div>
-      <div class="row"><img class="lg" src="logos/movies/dragon-ball-z.png" alt=""><div><h3>Dragon Ball Z</h3><p class="via">Anime series</p></div><span class="yr">1989&ndash;1996</span><span class="st">Watched</span></div>
-      <div class="row"><img class="lg" style="--k:1.05" src="logos/movies/hajime-no-ippo.png" alt=""><div><h3>Hajime no Ippo</h3><p class="via">Anime series · Boxing</p></div><span class="yr">2000&ndash;</span><span class="st">Watched</span></div>
-      <div class="row"><img class="lg" src="logos/movies/transformers.png" alt=""><div><h3>Transformers</h3><p class="via">Film series · Action</p></div><span class="yr">2007&ndash;</span><span class="st">Watched</span></div>
-      <div class="row"><img class="lg" src="logos/movies/social-network.png" alt=""><div><h3>The Social Network</h3><p class="via">Film · Drama</p></div><span class="yr">2010</span><span class="st">Watched</span></div>
-      <div class="row"><img class="lg" src="logos/movies/brooklyn-99.png" alt=""><div><h3>Brooklyn Nine-Nine</h3><p class="via">Sitcom</p></div><span class="yr">2013&ndash;2021</span><span class="st">Watched</span></div>
-      <div class="row"><img class="lg mono-lg" style="--k:1.1" src="logos/movies/himym.png" alt=""><div><h3>How I Met Your Mother</h3><p class="via">Sitcom</p></div><span class="yr">2005&ndash;2014</span><span class="st">Watched</span></div>
-      <div class="row"><img class="lg" style="--k:1.05" src="logos/movies/big-bang-theory.png" alt=""><div><h3>The Big Bang Theory</h3><p class="via">Sitcom</p></div><span class="yr">2007&ndash;2019</span><span class="st">Watched</span></div>
-      <div class="row"><img class="lg" style="--k:1.15" src="logos/movies/suits.png" alt=""><div><h3>Suits</h3><p class="via">Legal drama</p></div><span class="yr">2011&ndash;2019</span><span class="st">Watched</span></div>
-      <div class="row"><img class="lg" src="logos/movies/silicon-valley.png" alt=""><div><h3>Silicon Valley</h3><p class="via">Tech comedy</p></div><span class="yr">2014&ndash;2019</span><span class="st">Watched</span></div>
-      <div class="row"><img class="lg" style="--k:1.6" src="logos/movies/nba.png" alt=""><div><h3>NBA</h3><p class="via">Sports · can&rsquo;t miss a game</p></div><span class="yr">ongoing</span><span class="st">On repeat</span></div>
+      <div class="row earned"><img class="lg lg-feat" src="logos/movies/lotr.png" alt="The Fellowship of the Ring poster" width="401" height="600" loading="lazy" decoding="async"><div><h3>The Lord of the Rings</h3><p class="via">Trilogy · Fantasy epic</p></div><span class="yr">2001&ndash;2003</span><span class="st">All-time favorite</span></div>
+      <div class="row"><img class="lg" style="--k:1.05" src="logos/movies/harry-potter.png" alt="" width="2400" height="949" loading="lazy" decoding="async"><div><h3>Harry Potter</h3><p class="via">Film series · Fantasy</p></div><span class="yr">2001&ndash;2011</span><span class="st">Rewatched</span></div>
+      <div class="row"><img class="lg" style="--k:1.1" src="logos/movies/attack-on-titan.png" alt="" width="3840" height="2160" loading="lazy" decoding="async"><div><h3>Attack on Titan</h3><p class="via">Anime series</p></div><span class="yr">2013&ndash;2023</span><span class="st">Watched</span></div>
+      <div class="row"><img class="lg" src="logos/movies/dragon-ball-z.png" alt="" width="2000" height="810" loading="lazy" decoding="async"><div><h3>Dragon Ball Z</h3><p class="via">Anime series</p></div><span class="yr">1989&ndash;1996</span><span class="st">Watched</span></div>
+      <div class="row"><img class="lg" style="--k:1.05" src="logos/movies/hajime-no-ippo.png" alt="" width="800" height="310" loading="lazy" decoding="async"><div><h3>Hajime no Ippo</h3><p class="via">Anime series · Boxing</p></div><span class="yr">2000&ndash;</span><span class="st">Watched</span></div>
+      <div class="row"><img class="lg" src="logos/movies/transformers.png" alt="" width="4000" height="1500" loading="lazy" decoding="async"><div><h3>Transformers</h3><p class="via">Film series · Action</p></div><span class="yr">2007&ndash;</span><span class="st">Watched</span></div>
+      <div class="row"><img class="lg" src="logos/movies/social-network.png" alt="" width="960" height="228" loading="lazy" decoding="async"><div><h3>The Social Network</h3><p class="via">Film · Drama</p></div><span class="yr">2010</span><span class="st">Watched</span></div>
+      <div class="row"><img class="lg" src="logos/movies/brooklyn-99.png" alt="" width="300" height="182" loading="lazy" decoding="async"><div><h3>Brooklyn Nine-Nine</h3><p class="via">Sitcom</p></div><span class="yr">2013&ndash;2021</span><span class="st">Watched</span></div>
+      <div class="row"><img class="lg mono-lg" style="--k:1.1" src="logos/movies/himym.png" alt="" width="3840" height="2484" loading="lazy" decoding="async"><div><h3>How I Met Your Mother</h3><p class="via">Sitcom</p></div><span class="yr">2005&ndash;2014</span><span class="st">Watched</span></div>
+      <div class="row"><img class="lg" style="--k:1.05" src="logos/movies/big-bang-theory.png" alt="" width="960" height="526" loading="lazy" decoding="async"><div><h3>The Big Bang Theory</h3><p class="via">Sitcom</p></div><span class="yr">2007&ndash;2019</span><span class="st">Watched</span></div>
+      <div class="row"><img class="lg" style="--k:1.15" src="logos/movies/suits.png" alt="" width="941" height="258" loading="lazy" decoding="async"><div><h3>Suits</h3><p class="via">Legal drama</p></div><span class="yr">2011&ndash;2019</span><span class="st">Watched</span></div>
+      <div class="row"><img class="lg" src="logos/movies/silicon-valley.png" alt="" width="960" height="479" loading="lazy" decoding="async"><div><h3>Silicon Valley</h3><p class="via">Tech comedy</p></div><span class="yr">2014&ndash;2019</span><span class="st">Watched</span></div>
+      <div class="row"><img class="lg" style="--k:1.6" src="logos/movies/nba.png" alt="" width="700" height="700" loading="lazy" decoding="async"><div><h3>NBA</h3><p class="via">Sports · can&rsquo;t miss a game</p></div><span class="yr">ongoing</span><span class="st">On repeat</span></div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="sec" id="experience" data-view="pro" aria-label="Experience">
+    <div class="sec-head">
+      <h2><button class="pa-open pa-open-xp" type="button">Experience<span class="h-cue">See all 9</span></button></h2>
+      <span class="meta big">Internships + org leadership</span>
+    </div>
+    <div class="xp-group">
+    <h3 class="xp-group-h">Professional</h3>
+    <ol class="xpp-list">
+      <li class="xpp">
+        <p class="xpp-when"><span>Oct 2026 – Dec 2026</span><span class="xpp-dur">3 mos</span></p>
+        <article class="xpp-main">
+          <div class="xpp-org"><img class="xpp-lg" src="logos/maribank.png" alt="" width="240" height="240" loading="lazy" decoding="async"><p><span class="xpp-co">MariBank Philippines, Inc.</span><span class="xpp-loc">Ortigas, Philippines</span></p></div>
+          <h4 class="xpp-role">Information Security &amp; Data Governance Intern</h4>
+          <p class="xpp-desc">Processed 4,000+ records through my automated filtering system to identify and consolidate PRAs for efficient review. Centralized 100+ rows of confidential records in my Data Privacy Inventory for the PIA and DPO, supporting security and governance. Automated Privacy Impact Assessments to evaluate risks, identify security gaps, and assess data protection measures.</p>
+        </article>
+      </li>
+      <li class="xpp">
+        <p class="xpp-when"><span>Aug 2026 – Oct 2026</span><span class="xpp-dur">3 mos</span></p>
+        <article class="xpp-main">
+          <div class="xpp-org"><img class="xpp-lg" src="logos/mvmc.png" alt="" width="256" height="256" loading="lazy" decoding="async"><p><span class="xpp-co">Marikina Valley Medical Center</span><span class="xpp-loc">Marikina, Philippines</span></p></div>
+          <h4 class="xpp-role">Data Privacy &amp; Information Management Associate</h4>
+          <p class="xpp-desc">Digitized and encoded sensitive patient records while maintaining data integrity, accuracy, and confidentiality. Executed secure data transfers of confidential healthcare records, minimizing unauthorized access and data exposure.</p>
+        </article>
+      </li>
+      <li class="xpp">
+        <p class="xpp-when"><span>Jul 2026 – Aug 2026</span><span class="xpp-dur">2 mos</span></p>
+        <article class="xpp-main">
+          <div class="xpp-org"><img class="xpp-lg" src="logos/dost.png" alt="" width="799" height="782" loading="lazy" decoding="async"><p><span class="xpp-co">Department of Science and Technology</span><span class="xpp-loc">Manila · Internship</span></p></div>
+          <h4 class="xpp-role">Software Developer Intern</h4>
+          <p class="xpp-desc">Contributed to the development and security of DOST software systems across the frontend, backend, and file service layers. Focused primarily on identifying and remediating application security vulnerabilities, including an authentication flaw that accepted forged tokens due to improper signature validation. Secured file handling by validating uploaded content against declared file types, preventing malicious files containing embedded scripts, and addressing vulnerabilities in SVG processing and upload workflows. Supported frontend and backend development while conducting security audits, documenting findings using CWE classifications, and implementing security-focused fixes across the application stack.</p>
+        </article>
+      </li>
+      <li class="xpp">
+        <p class="xpp-when"><span>Feb 2026 – Jul 2026</span><span class="xpp-dur">6 mos</span></p>
+        <article class="xpp-main">
+          <div class="xpp-org"><img class="xpp-lg" src="logos/pup.png" alt="" width="380" height="380" loading="lazy" decoding="async"><p><span class="xpp-co">Polytechnic University of the Philippines (OUS)</span><span class="xpp-loc">Manila, Philippines</span></p></div>
+          <h4 class="xpp-role">Cybersecurity Lead (Project-Based)</h4>
+          <p class="xpp-desc">Led security efforts for the Polytechnic University of the Philippines Open University System, overseeing the security posture of internal systems handling sensitive personnel data. Implemented secure authentication by enforcing strong password requirements aligned with modern security standards, reducing the risk of credential-based attacks. Established data handling policies to support the confidentiality, integrity, and availability of personnel information, giving the project a clear framework for how sensitive records were stored, accessed, and protected. Implemented automated security scanning to detect vulnerabilities, insecure dependencies, and misconfigurations, allowing issues to be caught and addressed early in the development lifecycle.</p>
+        </article>
+      </li>
+    </ol>
+    </div>
+    <div class="xp-group">
+    <h3 class="xp-group-h">Organizations</h3>
+    <ul class="xpo-list">
+      <li class="xpo">
+        <h4 class="xpo-h"><button class="xpo-head" type="button" aria-expanded="false" aria-controls="xpo-b1">
+          <img class="xpo-lg" src="logos/microsoft.png" alt="" width="500" height="500" loading="lazy" decoding="async">
+          <span class="xpo-org"><span class="xpo-co">Microsoft PUP Student Community</span><span class="xpo-meta">Student org</span></span>
+          <span class="xpo-now"><span class="xpo-role">Security Operations Lead</span><span class="xpo-when">Aug 2026 – Present · 1 mo</span></span>
+          <span class="xpo-tg" aria-hidden="true"></span>
+        </button></h4>
+        <div class="xpo-body" id="xpo-b1"><div class="xpo-in"><ol class="xpo-roles"><li><h5 class="xpo-r">Security Operations Lead</h5><p class="xpo-rw">Aug 2026 – Present · 1 mo</p><p class="xpo-d">Leads security-operations training and monitoring exercises for the Microsoft PUP Student Community, designing hands-on sessions that walk members through log analysis, alert triage, and incident-response fundamentals within a SOC workflow. Builds simulated monitoring exercises so members can practice detecting and escalating suspicious activity in a controlled environment, reinforcing the same blue-team habits used in real security operations centers. Works to raise the community's baseline security literacy by pairing Microsoft's security tooling and ecosystem with practical, scenario-based training.</p></li></ol></div></div>
+      </li>
+      <li class="xpo">
+        <h4 class="xpo-h"><button class="xpo-head" type="button" aria-expanded="false" aria-controls="xpo-b3">
+          <img class="xpo-lg" src="logos/netconnect.jpg" alt="" width="447" height="447" loading="lazy" decoding="async">
+          <span class="xpo-org"><span class="xpo-co">Cisco NetConnect PUP – Manila</span><span class="xpo-meta">CCNA training org · 10 mos</span></span>
+          <span class="xpo-now"><span class="xpo-role">Vice Chief Technology Officer</span><span class="xpo-when">Jul 2026 – Present · 2 mos</span><span class="xpo-more">+2 earlier roles</span></span>
+          <span class="xpo-tg" aria-hidden="true"></span>
+        </button></h4>
+        <div class="xpo-body" id="xpo-b3"><div class="xpo-in"><ol class="xpo-roles"><li><h5 class="xpo-r">Vice Chief Technology Officer</h5><p class="xpo-rw">Jul 2026 – Present · 2 mos</p><p class="xpo-d">Led technical initiatives centered around enterprise networking and infrastructure security. I applied CCNA concepts such as VLANs, trunking, STP, subnetting, DHCP, DNS, and network segmentation to design and evaluate secure network environments. I also designed, analyzed, and troubleshot network topologies using Cisco Packet Tracer, translating theoretical networking concepts into practical infrastructure solutions while considering reliability, scalability, and security.</p></li><li><h5 class="xpo-r">Junior Networking Officer</h5><p class="xpo-rw">Feb 2026 – Jul 2026 · 6 mos</p><p class="xpo-d">Delivered a speakership on fundamental networking concepts and protocols, and how they integrate with cybersecurity infrastructure. To further deepen my technical expertise in network operations, I also completed a comprehensive three-week CCNA program at a dedicated training center.</p></li><li><h5 class="xpo-r">Cybersecurity Cadet</h5><p class="xpo-rw">Nov 2025 – Feb 2026 · 4 mos</p><p class="xpo-d">Trained in foundational network security principles to effectively understand and identify potential infrastructure threats. I utilized Wireshark for packet analysis, gaining practical, hands-on experience in network traffic monitoring and protocol inspection.</p></li></ol></div></div>
+      </li>
+      <li class="xpo">
+        <h4 class="xpo-h"><button class="xpo-head" type="button" aria-expanded="false" aria-controls="xpo-b4">
+          <img class="xpo-lg" src="logos/gdg.jpg" alt="" width="200" height="200" loading="lazy" decoding="async">
+          <span class="xpo-org"><span class="xpo-co">Google Developer Groups on Campus PUP</span><span class="xpo-meta">Cybersecurity track · 10 mos</span></span>
+          <span class="xpo-now"><span class="xpo-role">Cybersecurity Compliance Analyst</span><span class="xpo-when">Feb 2026 – Present · 7 mos</span><span class="xpo-more">+2 earlier roles</span></span>
+          <span class="xpo-tg" aria-hidden="true"></span>
+        </button></h4>
+        <div class="xpo-body" id="xpo-b4"><div class="xpo-in"><ol class="xpo-roles"><li><h5 class="xpo-r">Cybersecurity Compliance Analyst</h5><p class="xpo-rw">Feb 2026 – Present · 7 mos</p><p class="xpo-d">Supported the cybersecurity education program for a cohort of more than 200 Cybersecurity Cadets. My role involved reviewing and maintaining the integrity of cybersecurity learning materials to ensure that technical information was accurate, relevant, and suitable for participants. I also co-facilitated cybersecurity workshops covering security concepts, tools, and best practices, helping translate technical topics into practical learning experiences. As part of the program, I designed a controlled CTF challenge that introduced participants to vulnerability exploitation in a safe, educational environment.</p></li><li><h5 class="xpo-r">Red Team Cadet</h5><p class="xpo-rw">Dec 2025 – Feb 2026 · 3 mos</p><p class="xpo-d">Conducted introductory vulnerability assessments to identify and evaluate common weaknesses within web applications. To better understand and mitigate database-layer vulnerabilities, I also executed basic SQL injection techniques within safe, controlled environments.</p></li><li><h5 class="xpo-r">Cybersecurity Cadet</h5><p class="xpo-rw">Nov 2025 – Dec 2025 · 2 mos</p><p class="xpo-d">Completed comprehensive foundational training focused on core cybersecurity concepts. Through this program, I developed a strong understanding of current threat landscapes and defensive best practices to protect digital environments.</p></li></ol></div></div>
+      </li>
+      <li class="xpo">
+        <h4 class="xpo-h"><button class="xpo-head" type="button" aria-expanded="false" aria-controls="xpo-b5">
+          <img class="xpo-lg" src="logos/aws-cloud-club.png" alt="" width="447" height="447" loading="lazy" decoding="async">
+          <span class="xpo-org"><span class="xpo-co">AWS Cloud Club PUP</span><span class="xpo-meta">Student org</span></span>
+          <span class="xpo-now"><span class="xpo-role">Associate, Department of Network Security</span><span class="xpo-when">Dec 2025 – Present · 9 mos</span></span>
+          <span class="xpo-tg" aria-hidden="true"></span>
+        </button></h4>
+        <div class="xpo-body" id="xpo-b5"><div class="xpo-in"><ol class="xpo-roles"><li><h5 class="xpo-r">Associate, Department of Network Security</h5><p class="xpo-rw">Dec 2025 – Present · 9 mos</p><p class="xpo-d">Contributed to hands-on cloud security activities focused on designing and deploying secure AWS infrastructure. Participated in provisioning Amazon EC2 instances, configuring Virtual Private Clouds (VPCs), implementing network segmentation, and applying the Principle of Least Privilege to strengthen cloud environments. The experience provided practical exposure to cloud architecture and security engineering, while collaborating with other builders to understand how security can be integrated throughout the infrastructure deployment lifecycle.</p></li></ol></div></div>
+      </li>
+      <li class="xpo">
+        <h4 class="xpo-h"><button class="xpo-head" type="button" aria-expanded="false" aria-controls="xpo-b6">
+          <img class="xpo-lg" src="logos/enovators.png" alt="" width="447" height="447" loading="lazy" decoding="async">
+          <span class="xpo-org"><span class="xpo-co">AWS User Group e:Novators Philippines</span><span class="xpo-meta">User group</span></span>
+          <span class="xpo-now"><span class="xpo-role">Associate Marketing &amp; Communications Director</span><span class="xpo-when">Feb 2026 – Present · 7 mos</span></span>
+          <span class="xpo-tg" aria-hidden="true"></span>
+        </button></h4>
+        <div class="xpo-body" id="xpo-b6"><div class="xpo-in"><ol class="xpo-roles"><li><h5 class="xpo-r">Associate Marketing &amp; Communications Director</h5><p class="xpo-rw">Feb 2026 – Present · 7 mos</p><p class="xpo-d">Led marketing and communications initiatives while promoting clear, responsible, and security-conscious digital communication. Developed and coordinated content designed to engage technical communities, translating complex technology into accessible messaging for broader audiences. Contributed to building digital trust by emphasizing responsible information sharing, privacy awareness, and effective communication of technology-related risks across organizational platforms.</p></li></ol></div></div>
+      </li>
+    </ul>
     </div>
   </section>
 
   <!-- ============ EDUCATION ============ -->
-  <section class="sec" id="education" data-view="pro" aria-label="Education">
+  <section class="sec" id="education" data-view="pro" aria-label="Education" style="padding-top:0">
     <div class="sec-head">
       <h2>Education</h2>
       <span class="meta big">Degree · scholarship · senior high</span>
@@ -739,7 +847,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     <div class="edu">
       <article class="edu-card">
         <div class="edu-head">
-          <img class="edu-lg" src="logos/pup.png" alt="">
+          <img class="edu-lg" src="logos/pup.png" alt="" width="380" height="380" loading="lazy" decoding="async">
           <div class="edu-txt">
             <h3>Polytechnic University of the Philippines</h3>
             <span class="edu-when">Manila · 2024 – 2028</span>
@@ -747,12 +855,12 @@ document.documentElement.setAttribute('data-theme', 'dark');
         </div>
         <p class="edu-role">BS in Information Technology<span class="edu-focus">Specializing in cybersecurity and networking</span></p>
         <ul class="edu-pts">
-          <li>Steering my coursework and independent projects toward cybersecurity and network security, with relevant coursework in Operating Systems, Network Administration, and Data Communications and Networking grounding the hands-on side: CCNA training, packet analysis, and infrastructure security work. Made the President&rsquo;s Lister, AY 2024&ndash;2025.</li>
+          <li>Coursework in Operating Systems, Network Administration, and Data Communications, backed by hands-on CCNA training and packet analysis. President&rsquo;s Lister, AY 2024&ndash;2025.</li>
         </ul>
       </article>
       <article class="edu-card">
         <div class="edu-head">
-          <img class="edu-lg" src="logos/gbf-mark.png" alt="">
+          <img class="edu-lg" src="logos/gbf-mark.png" alt="" width="240" height="214" loading="lazy" decoding="async">
           <div class="edu-txt">
             <h3>Gokongwei Brothers Foundation</h3>
             <span class="edu-when">Scholar · 2024 – Present</span>
@@ -760,12 +868,12 @@ document.documentElement.setAttribute('data-theme', 'dark');
         </div>
         <p class="edu-role">Scholarship recipient</p>
         <ul class="edu-pts">
-          <li>As part of a community of scholars, I regularly share what I&rsquo;m working on, and push myself and others to keep learning and improving when we meet. That accountability carries over into my academics at PUP and keeps me motivated to aim higher. The scholarship also encourages us to give back, which is why I enjoy taking on mentoring, speaking, and other opportunities where I can share what I&rsquo;ve learned with others.</li>
+          <li>A community of scholars who share their progress and push each other to keep improving. Its give-back spirit is why I take on mentoring and speaking.</li>
         </ul>
       </article>
       <article class="edu-card">
         <div class="edu-head">
-          <img class="edu-lg" src="logos/feu-roosevelt.png" alt="">
+          <img class="edu-lg" src="logos/feu-roosevelt.png" alt="" width="447" height="447" loading="lazy" decoding="async">
           <div class="edu-txt">
             <h3>FEU Roosevelt Cainta</h3>
             <span class="edu-when">Cainta · 2022 – 2024</span>
@@ -773,175 +881,9 @@ document.documentElement.setAttribute('data-theme', 'dark');
         </div>
         <p class="edu-role">Senior High School <span class="edu-focus">STEM strand</span></p>
         <ul class="edu-pts">
-          <li>Graduated with High Honors, ranked Top 3 overall, and received Best in Research and Innovation for my research work. My two years in the STEM strand gave me an early foundation in research and hands-on building, where I learned to investigate problems, turn ideas into working solutions, and document the process. That same rhythm of investigate, build, and document continues to shape how I approach my security projects today.</li>
+          <li>Graduated with High Honors, Top 3 overall, and Best in Research and Innovation. STEM taught me to investigate, build, and document, the rhythm I still bring to security work.</li>
         </ul>
       </article>
-    </div>
-  </section>
-
-  <!-- ============ EXPERIENCE ============ -->
-  <section class="sec" id="experience" data-view="pro" aria-label="Experience" style="padding-top:0">
-    <div class="sec-head">
-      <h2><button class="pa-open pa-open-xp" type="button">Experience<span class="h-cue">See all 9</span></button></h2>
-      <span class="meta big">Internships + org leadership</span>
-    </div>
-    <div class="xp-group">
-    <h3 class="xp-group-h">Professional</h3>
-    <div class="xp">
-      <button class="xp-row" type="button" aria-expanded="true">
-        <div class="xp-co">
-          <img class="olg" src="logos/maribank.png" alt="">
-          <div class="co-txt">
-            <h3>MariBank Philippines, Inc.</h3>
-            <span class="span">Ortigas, Philippines</span>
-          </div>
-        </div>
-        <div class="xp-right">
-          <ul class="xp-role">
-          <li><h4>Information Security &amp; Data Governance Intern</h4><p class="r-when">Oct 2026 – Dec 2026 · 3 mos</p></li>
-        </ul>
-          <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Processed 4,000+ records through my automated filtering system to identify and consolidate PRAs for efficient review. Centralized 100+ rows of confidential records in my Data Privacy Inventory for the PIA and DPO, supporting security and governance. Automated Privacy Impact Assessments to evaluate risks, identify security gaps, and assess data protection measures.</li></ul></div></div>
-        </div>
-        <span class="xp-cue" aria-hidden="true"><span class="pm"></span></span>
-      </button>
-      <button class="xp-row" type="button" aria-expanded="false">
-        <div class="xp-co">
-          <img class="olg" src="logos/mvmc.png" alt="">
-          <div class="co-txt">
-            <h3>Marikina Valley Medical Center</h3>
-            <span class="span">Marikina, Philippines</span>
-          </div>
-        </div>
-        <div class="xp-right">
-          <ul class="xp-role">
-          <li><h4>Data Privacy &amp; Information Management Associate</h4><p class="r-when">Aug 2026 – Oct 2026 · 3 mos</p></li>
-        </ul>
-          <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Digitized and encoded sensitive patient records while maintaining data integrity, accuracy, and confidentiality. Executed secure data transfers of confidential healthcare records, minimizing unauthorized access and data exposure.</li></ul></div></div>
-        </div>
-        <span class="xp-cue" aria-hidden="true"><span class="pm"></span></span>
-      </button>
-      <button class="xp-row" type="button" aria-expanded="false">
-        <div class="xp-co">
-          <img class="olg" src="logos/dost.png" alt="">
-          <div class="co-txt">
-            <h3>Department of Science and Technology</h3>
-            <span class="span">Manila · Internship</span>
-          </div>
-        </div>
-        <div class="xp-right">
-          <ul class="xp-role">
-          <li><h4>Software Developer Intern</h4><p class="r-when">Jul 2026 – Aug 2026 · 2 mos</p></li>
-        </ul>
-          <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Contributed to the development and security of DOST software systems across the frontend, backend, and file service layers. Focused primarily on identifying and remediating application security vulnerabilities, including an authentication flaw that accepted forged tokens due to improper signature validation. Secured file handling by validating uploaded content against declared file types, preventing malicious files containing embedded scripts, and addressing vulnerabilities in SVG processing and upload workflows. Supported frontend and backend development while conducting security audits, documenting findings using CWE classifications, and implementing security-focused fixes across the application stack.</li></ul></div></div>
-        </div>
-        <span class="xp-cue" aria-hidden="true"><span class="pm"></span></span>
-      </button>
-    </div>
-    </div>
-    <div class="xp-group">
-    <h3 class="xp-group-h">Organizations</h3>
-    <div class="xp">
-      <button class="xp-row" type="button" aria-expanded="false">
-        <div class="xp-co">
-          <img class="olg" src="logos/microsoft.png" alt="">
-          <div class="co-txt">
-            <h3>Microsoft PUP Student Community</h3>
-            <span class="span">Student org</span>
-          </div>
-        </div>
-        <div class="xp-right">
-          <ul class="xp-role">
-          <li><h4>Security Operations Lead</h4><p class="r-when">Aug 2026 – Present · 1 mo</p></li>
-        </ul>
-          <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Leads security-operations training and monitoring exercises for the Microsoft PUP Student Community, designing hands-on sessions that walk members through log analysis, alert triage, and incident-response fundamentals within a SOC workflow. Builds simulated monitoring exercises so members can practice detecting and escalating suspicious activity in a controlled environment, reinforcing the same blue-team habits used in real security operations centers. Works to raise the community's baseline security literacy by pairing Microsoft's security tooling and ecosystem with practical, scenario-based training.</li></ul></div></div>
-        </div>
-        <span class="xp-cue" aria-hidden="true"><span class="pm"></span></span>
-      </button>
-      <button class="xp-row" type="button" aria-expanded="false">
-        <div class="xp-co">
-          <img class="olg" src="logos/pup.png" alt="">
-          <div class="co-txt">
-            <h3>Polytechnic University of the Philippines (OUS)</h3>
-            <span class="span">Manila, Philippines</span>
-          </div>
-        </div>
-        <div class="xp-right">
-          <ul class="xp-role">
-          <li><h4>Cybersecurity Lead (Project-Based)</h4><p class="r-when">Feb 2026 – Jul 2026 · 6 mos</p></li>
-        </ul>
-          <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Led security efforts for the Polytechnic University of the Philippines Open University System, overseeing the security posture of internal systems handling sensitive personnel data. Implemented secure authentication by enforcing strong password requirements aligned with modern security standards, reducing the risk of credential-based attacks. Established data handling policies to support the confidentiality, integrity, and availability of personnel information, giving the project a clear framework for how sensitive records were stored, accessed, and protected. Implemented automated security scanning to detect vulnerabilities, insecure dependencies, and misconfigurations, allowing issues to be caught and addressed early in the development lifecycle.</li></ul></div></div>
-        </div>
-        <span class="xp-cue" aria-hidden="true"><span class="pm"></span></span>
-      </button>
-      <button class="xp-row" type="button" aria-expanded="false">
-        <div class="xp-co">
-          <img class="olg" src="logos/netconnect.jpg" alt="">
-          <div class="co-txt">
-            <h3>Cisco NetConnect PUP – Manila</h3>
-            <span class="span">CCNA training org · 10 mos</span>
-          </div>
-        </div>
-        <div class="xp-right">
-          <ul class="xp-role">
-          <li><h4>Vice Chief Technology Officer</h4><p class="r-when">Jul 2026 – Present · 2 mos</p></li>
-          <li><h4>Junior Networking Officer</h4><p class="r-when">Feb 2026 – Jul 2026 · 6 mos</p></li>
-          <li><h4>Cybersecurity Cadet</h4><p class="r-when">Nov 2025 – Feb 2026 · 4 mos</p></li>
-        </ul>
-          <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Led technical initiatives centered around enterprise networking and infrastructure security. I applied CCNA concepts such as VLANs, trunking, STP, subnetting, DHCP, DNS, and network segmentation to design and evaluate secure network environments. I also designed, analyzed, and troubleshot network topologies using Cisco Packet Tracer, translating theoretical networking concepts into practical infrastructure solutions while considering reliability, scalability, and security.</li><li class="past"><span class="pt-role">Junior Networking Officer</span>Delivered a speakership on fundamental networking concepts and protocols, and how they integrate with cybersecurity infrastructure. To further deepen my technical expertise in network operations, I also completed a comprehensive three-week CCNA program at a dedicated training center.</li><li class="past"><span class="pt-role">Cybersecurity Cadet</span>Trained in foundational network security principles to effectively understand and identify potential infrastructure threats. I utilized Wireshark for packet analysis, gaining practical, hands-on experience in network traffic monitoring and protocol inspection.</li></ul></div></div>
-        </div>
-        <span class="xp-cue" aria-hidden="true"><span class="pm"></span></span>
-      </button>
-      <button class="xp-row" type="button" aria-expanded="false">
-        <div class="xp-co">
-          <img class="olg" src="logos/gdg.jpg" alt="">
-          <div class="co-txt">
-            <h3>Google Developer Groups on Campus PUP</h3>
-            <span class="span">Cybersecurity track · 10 mos</span>
-          </div>
-        </div>
-        <div class="xp-right">
-          <ul class="xp-role">
-          <li><h4>Cybersecurity Compliance Analyst</h4><p class="r-when">Feb 2026 – Present · 7 mos</p></li>
-          <li><h4>Red Team Cadet</h4><p class="r-when">Dec 2025 – Feb 2026 · 3 mos</p></li>
-          <li><h4>Cybersecurity Cadet</h4><p class="r-when">Nov 2025 – Dec 2025 · 2 mos</p></li>
-        </ul>
-          <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Supported the cybersecurity education program for a cohort of more than 200 Cybersecurity Cadets. My role involved reviewing and maintaining the integrity of cybersecurity learning materials to ensure that technical information was accurate, relevant, and suitable for participants. I also co-facilitated cybersecurity workshops covering security concepts, tools, and best practices, helping translate technical topics into practical learning experiences. As part of the program, I designed a controlled CTF challenge that introduced participants to vulnerability exploitation in a safe, educational environment.</li><li class="past"><span class="pt-role">Red Team Cadet</span>Conducted introductory vulnerability assessments to identify and evaluate common weaknesses within web applications. To better understand and mitigate database-layer vulnerabilities, I also executed basic SQL injection techniques within safe, controlled environments.</li><li class="past"><span class="pt-role">Cybersecurity Cadet</span>Completed comprehensive foundational training focused on core cybersecurity concepts. Through this program, I developed a strong understanding of current threat landscapes and defensive best practices to protect digital environments.</li></ul></div></div>
-        </div>
-        <span class="xp-cue" aria-hidden="true"><span class="pm"></span></span>
-      </button>
-      <button class="xp-row" type="button" aria-expanded="false">
-        <div class="xp-co">
-          <img class="olg" src="logos/aws-cloud-club.png" alt="">
-          <div class="co-txt">
-            <h3>AWS Cloud Club PUP</h3>
-            <span class="span">Student org</span>
-          </div>
-        </div>
-        <div class="xp-right">
-          <ul class="xp-role">
-          <li><h4>Associate, Department of Network Security</h4><p class="r-when">Dec 2025 – Present · 9 mos</p></li>
-        </ul>
-          <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Contributed to hands-on cloud security activities focused on designing and deploying secure AWS infrastructure. Participated in provisioning Amazon EC2 instances, configuring Virtual Private Clouds (VPCs), implementing network segmentation, and applying the Principle of Least Privilege to strengthen cloud environments. The experience provided practical exposure to cloud architecture and security engineering, while collaborating with other builders to understand how security can be integrated throughout the infrastructure deployment lifecycle.</li></ul></div></div>
-        </div>
-        <span class="xp-cue" aria-hidden="true"><span class="pm"></span></span>
-      </button>
-      <button class="xp-row" type="button" aria-expanded="false">
-        <div class="xp-co">
-          <img class="olg" src="logos/enovators.png" alt="">
-          <div class="co-txt">
-            <h3>AWS User Group e:Novators Philippines</h3>
-            <span class="span">User group</span>
-          </div>
-        </div>
-        <div class="xp-right">
-          <ul class="xp-role">
-          <li><h4>Associate Marketing &amp; Communications Director</h4><p class="r-when">Feb 2026 – Present · 7 mos</p></li>
-        </ul>
-          <div class="xp-desc"><div class="xp-desc-in"><ul class="xp-pts"><li>Led marketing and communications initiatives while promoting clear, responsible, and security-conscious digital communication. Developed and coordinated content designed to engage technical communities, translating complex technology into accessible messaging for broader audiences. Contributed to building digital trust by emphasizing responsible information sharing, privacy awareness, and effective communication of technology-related risks across organizational platforms.</li></ul></div></div>
-        </div>
-        <span class="xp-cue" aria-hidden="true"><span class="pm"></span></span>
-      </button>
-    </div>
     </div>
   </section>
 
@@ -954,7 +896,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
     <div class="proj-wrap">
       <div class="proj-grid">
       <article class="proj c1" data-repo="https://github.com/jamesmagpantay/PAMS---Ticketing-and-SIEM">
-        <div class="proj-shot"><img src="photos/projects/siem.jpg" alt="SIEM dashboard and ticket queue" loading="lazy"></div>
+        <div class="proj-shot"><img src="photos/projects/siem.jpg" alt="SIEM dashboard and ticket queue" loading="lazy" width="1400" height="788"></div>
         <div class="proj-body">
           <h3>PUP OUS SIEM &amp; Ticketing System</h3>
           <p>Custom SIEM engine for the PUP Open University System: SHA-256 hash chaining on every database write, source-IP alert grouping, and client-IP rate limits with account lockout.</p>
@@ -962,7 +904,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         </div>
       </article>
       <article class="proj c2" data-repo="https://github.com/jamesmagpantay/python_nmap_scanner" data-demo="https://lnkd.in/p/eeZiktUi">
-        <div class="proj-shot"><img src="photos/projects/scanner.jpg" alt="Port scanner output" loading="lazy"></div>
+        <div class="proj-shot"><img src="photos/projects/scanner.jpg" alt="Port scanner output" loading="lazy" width="601" height="330"></div>
         <div class="proj-body">
           <h3>Automated Network Vulnerability &amp; Change Scanner</h3>
           <p>Two-phase Python and Nmap engine for rapid host discovery and targeted OS version detection, with risk classification that labels open ports by severity and explains each finding.</p>
@@ -970,7 +912,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         </div>
       </article>
       <article class="proj c3" data-repo="https://github.com/pams-ous/pams-ous">
-        <div class="proj-shot"><img src="photos/projects/pams.jpg" alt="Personnel monitoring system" loading="lazy"></div>
+        <div class="proj-shot"><img src="photos/projects/pams.jpg" alt="Personnel monitoring system" loading="lazy" width="1400" height="788"></div>
         <div class="proj-body">
           <h3>PUP OUS Personnel Accomplishment Monitoring System</h3>
           <p>Directed the end-to-end project lifecycle to automate task management for multi-departmental personnel, enforcing secure authentication aligned with modern password standards.</p>
@@ -978,7 +920,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         </div>
       </article>
       <article class="proj c4" data-links="none">
-        <div class="proj-shot"><img class="top" src="photos/projects/ctf.jpg" alt="TryHackMe AI Odyssey CTF" loading="lazy"></div>
+        <div class="proj-shot"><img class="top" src="photos/projects/ctf.jpg" alt="TryHackMe AI Odyssey CTF" loading="lazy" width="700" height="550"></div>
         <div class="proj-body">
           <h3>AI Odyssey CTF · TryHackMe</h3>
           <p>International CTF: bypassed LLM safety filters via prompt injection to capture flags, used Burp Suite to intercept model traffic, and analysed adversarial machine learning risks.</p>
@@ -986,7 +928,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         </div>
       </article>
       <article class="proj c1" data-links="none">
-        <div class="proj-shot"><img src="photos/projects/dost.jpg" alt="DOST platform" loading="lazy"></div>
+        <div class="proj-shot"><img src="photos/projects/dost.jpg" alt="DOST platform" loading="lazy" width="1400" height="788"></div>
         <div class="proj-body">
           <h3>DOST Security Remediation</h3>
           <p>Internship at the Department of Science and Technology: restored signature validation on an auth service accepting forged tokens, blocked malicious uploads, and patched SVG handling.</p>
@@ -994,7 +936,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         </div>
       </article>
       <article class="proj c2" data-links="none">
-        <div class="proj-shot"><img src="photos/projects/buddy.jpg" alt="PUP Enrollment Buddy chatbot" loading="lazy"></div>
+        <div class="proj-shot"><img src="photos/projects/buddy.jpg" alt="PUP Enrollment Buddy chatbot" loading="lazy" width="1400" height="788"></div>
         <div class="proj-body">
           <h3>PUP Enrollment Buddy · AWS Cloud Club</h3>
           <p>RAG chatbot built with LangFlow, DataStax Astra DB, and Google AI Studio to refine university processes, with prompt engineering to sharpen response accuracy and relevance.</p>
@@ -1002,7 +944,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         </div>
       </article>
       <article class="proj c4" data-repo="https://github.com/Utokotok/groupone-eely">
-        <div class="proj-shot"><img src="photos/projects/eely.jpg" alt="Eely bill scanner" loading="lazy"></div>
+        <div class="proj-shot"><img src="photos/projects/eely.jpg" alt="Eely bill scanner" loading="lazy" width="1400" height="763"></div>
         <div class="proj-body">
           <h3>Eely · CODEKADA</h3>
           <p>Cybersecurity lead on an AI electricity bill scanner: formulated data privacy protocols for AI modelling, secured data integrity during extraction, and shaped the energy-insight UI.</p>
@@ -1010,7 +952,7 @@ document.documentElement.setAttribute('data-theme', 'dark');
         </div>
       </article>
       <article class="proj c3" data-repo="https://github.com/Utokotok/Skillet/tree/main">
-        <div class="proj-shot"><img src="photos/projects/skillet.png" alt="Skillet skills library dashboard" loading="lazy"></div>
+        <div class="proj-shot"><img src="photos/projects/skillet.png" alt="Skillet skills library dashboard" loading="lazy" width="1235" height="711"></div>
         <div class="proj-body">
           <h3>Skillet</h3>
           <p>A reusable skills library for IBM Bob IDE: coding standards, security guidelines, and validation checks codified as structured, versioned skills, enforced through immutable policies split across a two-repo governance model.</p>
@@ -1034,17 +976,17 @@ document.documentElement.setAttribute('data-theme', 'dark');
           <span class="nx-meta">8th of ~600 teams worldwide &middot; TryHackMe CTF</span>
         </div>
         <figure class="ph" style="--ar:1.778;margin:0">
-          <img src="photos/groupone/session.png" alt="Group One together mid-hackathon" loading="lazy">
+          <img src="photos/groupone/session.png" alt="Group One together mid-hackathon" loading="lazy" width="1920" height="1080">
           <figcaption>Group One, mid-hackathon</figcaption>
         </figure>
       </div>
       <div class="gal-roster">
-        <figure class="ph"><img src="photos/groupone/james.jpg" alt="James Magpantay" loading="lazy"><figcaption>James Magpantay</figcaption></figure>
-        <figure class="ph"><img src="photos/groupone/ivan.png" alt="Ivan James Macaraig" loading="lazy"><figcaption>Ivan James Macaraig</figcaption></figure>
-        <figure class="ph"><img src="photos/groupone/elieson.jpg" alt="Elieson Loplop" loading="lazy"><figcaption>Elieson Loplop</figcaption></figure>
-        <figure class="ph"><img src="photos/groupone/jared.jpg" alt="Jared Dean Tiu" loading="lazy"><figcaption>Jared Dean Tiu</figcaption></figure>
-        <figure class="ph"><img src="photos/groupone/jd.jpg" alt="JD Angelo Soon" loading="lazy"><figcaption>JD Angelo Soon</figcaption></figure>
-        <figure class="ph"><img src="photos/groupone/jef.jpg" alt="Jef Lecias" loading="lazy"><figcaption>Jef Lecias</figcaption></figure>
+        <figure class="ph"><img src="photos/groupone/james.jpg" alt="James Magpantay" loading="lazy" width="1280" height="1280"><figcaption>James Magpantay</figcaption></figure>
+        <figure class="ph"><img src="photos/groupone/ivan.png" alt="Ivan James Macaraig" loading="lazy" width="820" height="825"><figcaption>Ivan James Macaraig</figcaption></figure>
+        <figure class="ph"><img src="photos/groupone/elieson.jpg" alt="Elieson Loplop" loading="lazy" width="1080" height="1080"><figcaption>Elieson Loplop</figcaption></figure>
+        <figure class="ph"><img src="photos/groupone/jared.jpg" alt="Jared Dean Tiu" loading="lazy" width="1536" height="2048"><figcaption>Jared Dean Tiu</figcaption></figure>
+        <figure class="ph"><img src="photos/groupone/jd.jpg" alt="JD Angelo Soon" loading="lazy" width="1224" height="1632"><figcaption>JD Angelo Soon</figcaption></figure>
+        <figure class="ph"><img src="photos/groupone/jef.jpg" alt="Jef Lecias" loading="lazy" width="600" height="600"><figcaption>Jef Lecias</figcaption></figure>
       </div>
     </div>
   </section>
@@ -1059,42 +1001,42 @@ document.documentElement.setAttribute('data-theme', 'dark');
       <div class="tkg tkg-main">
         <h3 class="tkg-h">Security &amp; analysis</h3>
         <ul class="tks">
-          <li class="tk" style="--k:1.1"><img src="logos/tech/kali.webp" alt="" loading="lazy"><span class="tk-n">Kali Linux</span></li>
-          <li class="tk"><img src="logos/tech/burp.png" alt="" loading="lazy"><span class="tk-n">Burp Suite</span></li>
-          <li class="tk" style="--k:1.35"><img src="logos/tech/nmap.png" alt="" loading="lazy"><span class="tk-n">Nmap</span></li>
-          <li class="tk" style="--k:1.01"><img src="logos/tech/wireshark.png" alt="" loading="lazy"><span class="tk-n">Wireshark</span></li>
-          <li class="tk" style="--k:1.09"><img src="logos/tech/elastic.png" alt="" loading="lazy"><span class="tk-n">Elastic SIEM</span></li>
-          <li class="tk"><img src="logos/tech/cyberchef.png" alt="" loading="lazy"><span class="tk-n">CyberChef</span></li>
+          <li class="tk" style="--k:1.1"><img src="logos/tech/kali.webp" alt="" loading="lazy" width="512" height="425"><span class="tk-n">Kali Linux</span></li>
+          <li class="tk"><img src="logos/tech/burp.png" alt="" loading="lazy" width="512" height="512"><span class="tk-n">Burp Suite</span></li>
+          <li class="tk" style="--k:1.35"><img src="logos/tech/nmap.png" alt="" loading="lazy" width="320" height="173"><span class="tk-n">Nmap</span></li>
+          <li class="tk" style="--k:1.01"><img src="logos/tech/wireshark.png" alt="" loading="lazy" width="506" height="512"><span class="tk-n">Wireshark</span></li>
+          <li class="tk" style="--k:1.09"><img src="logos/tech/elastic.png" alt="" loading="lazy" width="346" height="410"><span class="tk-n">Elastic SIEM</span></li>
+          <li class="tk"><img src="logos/tech/cyberchef.png" alt="" loading="lazy" width="512" height="512"><span class="tk-n">CyberChef</span></li>
         </ul>
       </div>
       <div class="tkg">
         <h3 class="tkg-h">Languages</h3>
         <ul class="tks">
-          <li class="tk"><img src="logos/tech/python.png" alt="" loading="lazy"><span class="tk-n">Python</span></li>
-          <li class="tk" style="--k:1.06"><img src="logos/tech/c.png" alt="" loading="lazy"><span class="tk-n">C</span></li>
-          <li class="tk" style="--k:1.16"><img src="logos/tech/java.png" alt="" loading="lazy"><span class="tk-n">Java</span></li>
-          <li class="tk" style="--k:1.35"><img src="logos/tech/sql.png" alt="" loading="lazy"><span class="tk-n">SQL</span></li>
+          <li class="tk"><img src="logos/tech/python.png" alt="" loading="lazy" width="512" height="512"><span class="tk-n">Python</span></li>
+          <li class="tk" style="--k:1.06"><img src="logos/tech/c.png" alt="" loading="lazy" width="360" height="405"><span class="tk-n">C</span></li>
+          <li class="tk" style="--k:1.16"><img src="logos/tech/java.png" alt="" loading="lazy" width="378" height="512"><span class="tk-n">Java</span></li>
+          <li class="tk" style="--k:1.35"><img src="logos/tech/sql.png" alt="" loading="lazy" width="512" height="151"><span class="tk-n">SQL</span></li>
         </ul>
       </div>
       <div class="tkg">
         <h3 class="tkg-h">Platforms &amp; tooling</h3>
         <ul class="tks">
-          <li class="tk" style="--k:1.13"><img src="logos/tech/packet-tracer.png" alt="" loading="lazy"><span class="tk-n">Cisco Packet Tracer</span></li>
-          <li class="tk" style="--k:1.35"><img src="logos/tech/git.png" alt="" loading="lazy"><span class="tk-n">Git</span></li>
-          <li class="tk" style="--k:1.01"><img class="mono-lg" src="logos/tech/github.png" alt="" loading="lazy"><span class="tk-n">GitHub</span></li>
-          <li class="tk"><img src="logos/tech/vscode.png" alt="" loading="lazy"><span class="tk-n">VS Code</span></li>
-          <li class="tk" style="--k:1.05"><img src="logos/tech/windows.png" alt="" loading="lazy"><span class="tk-n">Windows 10/11</span></li>
-          <li class="tk" style="--k:1.05"><img src="logos/tech/virtualbox.png" alt="" loading="lazy"><span class="tk-n">VirtualBox</span></li>
+          <li class="tk" style="--k:1.13"><img src="logos/tech/packet-tracer.png" alt="" loading="lazy" width="454" height="358"><span class="tk-n">Cisco Packet Tracer</span></li>
+          <li class="tk" style="--k:1.35"><img src="logos/tech/git.png" alt="" loading="lazy" width="512" height="214"><span class="tk-n">Git</span></li>
+          <li class="tk" style="--k:1.01"><img class="mono-lg" src="logos/tech/github.png" alt="" loading="lazy" width="512" height="500"><span class="tk-n">GitHub</span></li>
+          <li class="tk"><img src="logos/tech/vscode.png" alt="" loading="lazy" width="512" height="510"><span class="tk-n">VS Code</span></li>
+          <li class="tk" style="--k:1.05"><img src="logos/tech/windows.png" alt="" loading="lazy" width="467" height="512"><span class="tk-n">Windows 10/11</span></li>
+          <li class="tk" style="--k:1.05"><img src="logos/tech/virtualbox.png" alt="" loading="lazy" width="441" height="486"><span class="tk-n">VirtualBox</span></li>
         </ul>
       </div>
       <div class="tkg">
         <h3 class="tkg-h">AI tooling</h3>
         <ul class="tks">
-          <li class="tk"><img src="logos/tech/claude.png" alt="" loading="lazy"><span class="tk-n">Claude</span></li>
-          <li class="tk" style="--k:1.35"><img class="mono-lg" src="logos/tech/openai.png" alt="" loading="lazy"><span class="tk-n">OpenAI</span></li>
-          <li class="tk"><img src="logos/tech/gemini.png" alt="" loading="lazy"><span class="tk-n">Gemini</span></li>
-          <li class="tk" style="--k:1.03"><img src="logos/tech/antigravity.png" alt="" loading="lazy"><span class="tk-n">Antigravity</span></li>
-          <li class="tk"><img src="logos/tech/kiro.png" alt="" loading="lazy"><span class="tk-n">Kiro</span></li>
+          <li class="tk"><img src="logos/tech/claude.png" alt="" loading="lazy" width="512" height="512"><span class="tk-n">Claude</span></li>
+          <li class="tk" style="--k:1.35"><img class="mono-lg" src="logos/tech/openai.png" alt="" loading="lazy" width="512" height="141"><span class="tk-n">OpenAI</span></li>
+          <li class="tk"><img src="logos/tech/gemini.png" alt="" loading="lazy" width="512" height="512"><span class="tk-n">Gemini</span></li>
+          <li class="tk" style="--k:1.03"><img src="logos/tech/antigravity.png" alt="" loading="lazy" width="404" height="372"><span class="tk-n">Antigravity</span></li>
+          <li class="tk"><img src="logos/tech/kiro.png" alt="" loading="lazy" width="512" height="512"><span class="tk-n">Kiro</span></li>
         </ul>
       </div>
     </div>
@@ -1107,13 +1049,13 @@ document.documentElement.setAttribute('data-theme', 'dark');
       <span class="meta big">Credentials · earned, in progress, and next up</span>
     </div>
     <div class="ledger">
-      <div class="row earned" data-cert="ctia" tabindex="0" role="button"><span class="logo-pair"><img class="lg" src="logos/ctia-ama.png" alt=""><img class="logo-pair-sub" src="logos/tesda.png" alt=""></span><div><h3>Cyber Threat Intelligence Analysis</h3><p class="via">CTIA Level III</p></div><span class="yr">2026</span><span class="st">Earned</span></div>
-      <div class="row earned" data-cert="ccp" tabindex="0" role="button"><img class="lg" src="logos/ccp.png" alt=""><div><h3>Certified Cybersecurity Professional</h3><p class="via">Appkademiya</p></div><span class="yr">2026</span><span class="st">Earned</span></div>
-      <div class="row earned" data-cert="ciscointro" tabindex="0" role="button"><img class="lg" src="logos/cisco-intro-cybersecurity.png" alt=""><div><h3>Introduction to Cybersecurity</h3><p class="via">Cisco Networking Academy</p></div><span class="yr">2026</span><span class="st">Earned</span></div>
-      <div class="row" data-cert="google" tabindex="0" role="button"><img class="lg" src="logos/google-cyber.png" alt=""><div><h3>Google Cybersecurity Professional</h3><p class="via">Coursera</p></div><span class="yr">est. 2026</span><span class="st">In progress</span></div>
-      <div class="row" data-cert="isc2cc" tabindex="0" role="button"><img class="lg chip-lg" src="logos/isc2-cc.png" alt=""><div><h3>ISC2 Certified in Cybersecurity</h3><p class="via">ISC2 Candidate</p></div><span class="yr">est. 2027</span><span class="st">Candidate</span></div>
-      <div class="row" data-cert="secplus" tabindex="0" role="button"><img class="lg" src="logos/security-plus.png" alt=""><div><h3>CompTIA Security+</h3><p class="via">Next on the roadmap</p></div><span class="yr" aria-hidden="true"></span><span class="st">Target</span></div>
-      <div class="row" data-cert="ccna" tabindex="0" role="button"><img class="lg chip-lg" src="logos/ccna.png" alt=""><div><h3>Cisco CCNA</h3><p class="via">Training via Cisco NetConnect PUP</p></div><span class="yr" aria-hidden="true"></span><span class="st">Target</span></div>
+      <div class="row earned" data-cert="ctia" tabindex="0" role="button"><span class="logo-pair"><img class="lg" src="logos/ctia-ama.png" alt="" width="470" height="197" loading="lazy" decoding="async"><img class="logo-pair-sub" src="logos/tesda.png" alt="" width="1280" height="720" loading="lazy" decoding="async"></span><div><h3>Cyber Threat Intelligence Analysis</h3><p class="via">CTIA Level III</p></div><span class="yr">2026</span><span class="st">Earned</span></div>
+      <div class="row earned" data-cert="ccp" tabindex="0" role="button"><img class="lg" src="logos/ccp.png" alt="" width="464" height="560" loading="lazy" decoding="async"><div><h3>Certified Cybersecurity Professional</h3><p class="via">Appkademiya</p></div><span class="yr">2026</span><span class="st">Earned</span></div>
+      <div class="row earned" data-cert="ciscointro" tabindex="0" role="button"><img class="lg" src="logos/cisco-intro-cybersecurity.png" alt="" width="600" height="600" loading="lazy" decoding="async"><div><h3>Introduction to Cybersecurity</h3><p class="via">Cisco Networking Academy</p></div><span class="yr">2026</span><span class="st">Earned</span></div>
+      <div class="row" data-cert="google" tabindex="0" role="button"><img class="lg" src="logos/google-cyber.png" alt="" width="1204" height="1014" loading="lazy" decoding="async"><div><h3>Google Cybersecurity Professional</h3><p class="via">Coursera</p></div><span class="yr">est. 2026</span><span class="st">In progress</span></div>
+      <div class="row" data-cert="isc2cc" tabindex="0" role="button"><img class="lg chip-lg" src="logos/isc2-cc.png" alt="" width="600" height="600" loading="lazy" decoding="async"><div><h3>ISC2 Certified in Cybersecurity</h3><p class="via">ISC2 Candidate</p></div><span class="yr">est. 2027</span><span class="st">Candidate</span></div>
+      <div class="row" data-cert="secplus" tabindex="0" role="button"><img class="lg" src="logos/security-plus.png" alt="" width="601" height="601" loading="lazy" decoding="async"><div><h3>CompTIA Security+</h3><p class="via">Next on the roadmap</p></div><span class="yr" aria-hidden="true"></span><span class="st">Target</span></div>
+      <div class="row" data-cert="ccna" tabindex="0" role="button"><img class="lg chip-lg" src="logos/ccna.png" alt="" width="387" height="248" loading="lazy" decoding="async"><div><h3>Cisco CCNA</h3><p class="via">Training via Cisco NetConnect PUP</p></div><span class="yr" aria-hidden="true"></span><span class="st">Target</span></div>
     </div>
   </section>
 

@@ -31,14 +31,14 @@
                box-shadow .32s ease-out,border-color .32s ease-out;
   }
   .edu-card:hover{
-    translate:0 -6px;scale:1.035;border-color:var(--line);
+    translate:0 -3px;scale:1;border-color:var(--line);
     box-shadow:0 20px 40px rgba(23,21,18,.14);
     /* the whole tile grows over its grid neighbours rather than under them */
     position:relative;z-index:1;
   }
   .edu-head{display:flex;align-items:center;gap:clamp(12px,1.3vw,16px)}
   .edu-lg{
-    width:clamp(100px,9vw,136px);height:clamp(100px,9vw,136px);object-fit:contain;flex:none;
+    width:clamp(52px,4.2vw,64px);height:clamp(52px,4.2vw,64px);object-fit:contain;flex:none;
     transition:rotate .4s cubic-bezier(.22,.61,.36,1),scale .4s cubic-bezier(.22,.61,.36,1);
   }
   .edu-txt{display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -47,7 +47,7 @@
      picture beside static type */
   .edu-txt h3{
     position:relative;padding-bottom:5px;
-    font-size:clamp(18px,1.75vw,24px);font-weight:700;letter-spacing:-.015em;line-height:1.15;
+    font-size:clamp(17px,1.4vw,20px);font-weight:700;letter-spacing:-.015em;line-height:1.2;
   }
   .edu-txt h3::after{
     content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;
@@ -63,15 +63,13 @@
   .edu-focus{display:block;margin-top:3px;font-size:13.5px;font-weight:400;color:var(--meta)}
   .edu-pts{list-style:none;padding:0;display:flex;flex-direction:column;gap:7px}
   .edu-pts li{
-    position:relative;padding-left:18px;max-width:56ch;
+    position:relative;padding-left:0;max-width:56ch;
     font-size:15px;line-height:1.6;color:#54514A;text-wrap:pretty;
   }
-  .edu-pts li::before{
-    content:"";position:absolute;left:2px;top:.6em;width:7px;height:2px;background:var(--orange);
-  }
+  .edu-pts li::before{content:none}
   /* one shared gesture across all three logos - leaning in, like tilting a
      screen to read it more closely */
-  .edu-card:hover .edu-lg{rotate:-8deg;scale:1.08}
+  .edu-card:hover .edu-lg{rotate:-6deg;scale:1.06}
   @media (prefers-reduced-motion:reduce){
     .edu-card{transition:border-color .2s ease-out}
     .edu-card:hover{translate:0 0;scale:1}
@@ -195,7 +193,7 @@
      three, and nothing moves unless the visitor does. */
   .proj-grid{
     --g:clamp(16px,1.8vw,26px);
-    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--g);
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(36px,3.6vw,56px) var(--g);
   }
   .proj-grid > .proj{grid-column:span 2}
   .proj-grid > .proj:nth-child(-n+2){grid-column:span 3}
@@ -212,14 +210,15 @@
   }
   .proj{
     min-width:0;
-    border:2px solid var(--ink);border-radius:18px;padding:clamp(20px,1.6vw,26px);background:var(--light);
+    /* no box: the screenshot, title and result are grouped by spacing alone
+       (it used to be a 2px card around a 2px-framed shot over a ruled line) */
+    border:0;border-radius:0;padding:0;background:none;
     display:flex;flex-direction:column;gap:16px;
-    transition:background .18s ease-out,box-shadow .18s ease-out,translate .18s ease-out;
   }
   .proj-body{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;flex:1}
   /* image tile - placeholder until real screenshots land; swap the div for an <img> */
   .proj-shot{
-    position:relative;border:2px solid var(--ink);border-radius:12px;overflow:hidden;
+    position:relative;border:0;border-radius:14px;overflow:hidden;
     aspect-ratio:16/9;background:var(--shot,rgba(23,21,18,.06));
     display:grid;place-items:center;
   }
@@ -238,7 +237,10 @@
   .proj.c2 .proj-shot{--shot:color-mix(in srgb,var(--yellow) 30%,var(--light))}
   .proj.c3 .proj-shot{--shot:color-mix(in srgb,var(--pink) 24%,var(--light))}
   .proj.c4 .proj-shot{--shot:color-mix(in srgb,var(--green) 30%,var(--light))}
-  .proj:hover{background:#fff;box-shadow:0 14px 30px rgba(23,21,18,.14);translate:0 -4px}
+  /* hover answers on the shot itself: a slow, slight zoom inside its frame */
+  .proj-shot img{transition:scale .5s var(--mo-ease)}
+  .proj:hover .proj-shot img,.proj:focus-visible .proj-shot img{scale:1.035}
+  @media (prefers-reduced-motion:reduce){.proj-shot img{transition:none}}
   .proj h3{font-size:clamp(22px,2vw,32px);font-weight:700;letter-spacing:-.015em;line-height:1.15}
   .proj p{font-size:clamp(15px,1.05vw,17px);line-height:var(--lh-body);color:#54514A}
   /* The card is a teaser: shot, title, one-line result. The full
@@ -250,17 +252,18 @@
     clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
   }
   .proj .fact{
-    margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
-    display:flex;align-items:baseline;gap:9px;
+    margin-top:0;padding-top:0;
+    display:block;
     font-family:var(--body);font-size:clamp(14.5px,1vw,16px);font-weight:500;
     letter-spacing:0;line-height:1.45;color:var(--meta-strong);
   }
-  .proj .fact::before{content:"»";color:var(--orange);font-size:1.15em;line-height:1;flex:none}
+  .proj .fact::before{content:"»";color:var(--orange);font-size:1.15em;line-height:1;margin-right:8px}
   /* "opens" cue: an arrow at the end of the result line that slides on hover */
   .proj .fact::after{
-    content:"→";margin-left:auto;padding-left:12px;flex:none;color:var(--orange);
+    content:"→";margin-left:2px;flex:none;color:var(--orange);
     transition:translate .2s var(--mo-ease);
   }
+  .proj .fact::after{display:inline-block;padding-left:6px}
   .proj:hover .fact::after,.proj:focus-visible .fact::after{translate:4px 0}
   .proj h3{text-wrap:balance}
 
@@ -268,7 +271,7 @@
   .proj{cursor:pointer}
   .proj h3{transition:color .18s ease-out}
   .proj:hover h3,.proj:focus-visible h3{color:var(--orange)}
-  .proj:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:18px}
+  .proj:focus-visible{outline:2px solid var(--orange);outline-offset:8px;border-radius:16px}
   .pm{
     position:fixed;inset:0;z-index:95;display:none;place-items:center;
     background:rgba(12,11,9,.9);padding:clamp(14px,3vw,40px);
@@ -386,6 +389,139 @@
     font-size:clamp(18px,1.5vw,23px);line-height:1.2;color:var(--ink);
     margin:0 0 clamp(12px,1.2vw,18px);
   }
+
+  /* ---- Professional: an open timeline. Dates hold their own column on a
+     rail, the role leads in the display face, and the paragraph is always
+     visible - these are the entries a recruiter came for, so nothing hides
+     behind a click. The newest dot is filled. ---- */
+  .xpp-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+  .xpp{
+    --when:clamp(128px,12vw,176px);--gap:clamp(28px,3.4vw,56px);--dot:11px;
+    position:relative;display:grid;grid-template-columns:var(--when) minmax(0,1fr);
+    column-gap:var(--gap);padding-bottom:clamp(40px,4.4vw,64px);
+  }
+  .xpp:last-child{padding-bottom:0}
+  .xpp::before{                                   /* the rail */
+    content:"";position:absolute;top:18px;bottom:-18px;width:1px;background:var(--line);
+    left:calc(var(--when) + var(--gap) / 2);
+  }
+  .xpp:last-child::before{display:none}
+  .xpp::after{                                    /* the stop */
+    content:"";position:absolute;top:13px;width:var(--dot);height:var(--dot);border-radius:50%;
+    left:calc(var(--when) + var(--gap) / 2 - var(--dot) / 2 + .5px);
+    background:var(--sec-bg,var(--light));border:2px solid var(--meta);box-sizing:border-box;
+  }
+  .xpp:first-child::after{background:var(--orange);border-color:var(--orange)}
+  .xpp-when{
+    margin:0;padding-top:10px;text-align:right;display:flex;flex-direction:column;gap:3px;
+    font-family:var(--mono);font-size:13px;letter-spacing:var(--track-mono);color:var(--meta-strong);
+    font-variant-numeric:tabular-nums;
+  }
+  .xpp-dur{color:var(--meta)}
+  .xpp-main{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .xpp-org{display:flex;align-items:center;gap:14px}
+  .xpp-lg{width:44px;height:44px;flex:none;border-radius:11px;object-fit:cover}
+  .xpp-org p{margin:0;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .xpp-co{font-weight:600;font-size:clamp(15px,1.1vw,17px);line-height:1.3;color:var(--ink)}
+  .xpp-loc{font-family:var(--mono);font-size:12.5px;letter-spacing:var(--track-mono);color:var(--meta)}
+  .xpp-role{
+    font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:.01em;
+    font-size:clamp(26px,2.5vw,40px);line-height:1.02;color:var(--ink);text-wrap:balance;
+  }
+  .xpp-desc{
+    margin:0;max-width:var(--prose);
+    font-size:clamp(15px,1.05vw,17px);line-height:var(--lh-body);color:#403D36;
+  }
+  html[data-theme="dark"] .xpp-desc{color:var(--cream-dim)}
+  /* earlier roles at the same org (only in "See all", where orgs join the
+     timeline): a quieter sub-list hanging under the lead role */
+  .xpp-earlier{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:18px;max-width:calc(var(--prose) + 20px)}
+  .xpp-earlier li{position:relative;padding-left:20px}
+  .xpp-earlier li::before{content:"";position:absolute;left:3px;top:.55em;bottom:-18px;width:1px;background:var(--line)}
+  .xpp-earlier li:last-child::before{bottom:0}
+  .xpp-earlier li::after{content:"";position:absolute;left:0;top:.42em;width:7px;height:7px;border-radius:50%;
+    background:var(--sec-bg,var(--card));border:1px solid var(--meta);box-sizing:border-box}
+  .xpp-er{margin:0;font-weight:600;font-size:clamp(15px,1.05vw,16.5px);line-height:1.3;color:var(--ink)}
+  .xpp-ew{margin:3px 0 6px;font-family:var(--mono);font-size:12.5px;letter-spacing:var(--track-mono);color:var(--meta)}
+  .xpp-ed{margin:0;font-size:clamp(14.5px,1vw,16px);line-height:var(--lh-body);color:#403D36}
+  html[data-theme="dark"] .xpp-ed{color:var(--cream-dim)}
+  @media (max-width:700px){
+    /* the rail moves to the left edge and the dates sit above each entry */
+    .xpp{grid-template-columns:minmax(0,1fr);padding-left:28px;column-gap:0}
+    .xpp::before{left:5px;top:10px;bottom:-10px}
+    .xpp::after{left:0;top:5px}
+    .xpp-when{flex-direction:row;flex-wrap:wrap;gap:4px 10px;text-align:left;padding-top:0;margin-bottom:14px}
+  }
+
+  /* ---- Organizations: a quiet accordion list, deliberately lighter than
+     the professional timeline. Each row: logo, org, current role, and a
+     +/- toggle; opening slides the role history down underneath, in place,
+     with no layout jump. ---- */
+  .xpo-list{list-style:none;padding:0;margin:0;border-bottom:1px solid var(--line)}
+  .xpo{border-top:1px solid var(--line)}
+  .xpo-h{margin:0;font:inherit;line-height:inherit}
+  .xpo-head{
+    width:100%;display:grid;align-items:center;text-align:left;cursor:pointer;
+    grid-template-columns:40px minmax(0,1fr) minmax(0,1.1fr) 32px;
+    column-gap:clamp(14px,1.8vw,28px);
+    padding:clamp(18px,1.7vw,24px) clamp(4px,.6vw,10px);
+    background:none;border:0;border-radius:12px;color:inherit;font:inherit;
+    transition:background .18s ease-out;
+  }
+  .xpo-head:hover{background:rgba(23,21,18,.035)}
+  html[data-theme="dark"] .xpo-head:hover{background:rgba(255,255,255,.035)}
+  .xpo-head:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+  .xpo-lg{width:40px;height:40px;border-radius:10px;object-fit:cover}
+  .xpo-org,.xpo-now{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .xpo-co{font-weight:600;font-size:clamp(15.5px,1.15vw,18px);line-height:1.3;color:var(--ink);text-wrap:balance}
+  .xpo-meta,.xpo-when,.xpo-more{font-family:var(--mono);font-size:12.5px;letter-spacing:var(--track-mono);color:var(--meta)}
+  .xpo-role{font-weight:500;font-size:clamp(15px,1.05vw,16.5px);line-height:1.35;color:var(--ink)}
+  .xpo-more{color:var(--orange)}
+  .xpo-head[aria-expanded="true"] .xpo-more{visibility:hidden}
+  /* the toggle: a small ring with a plus that turns into a minus */
+  .xpo-tg{position:relative;width:32px;height:32px;border:1.5px solid var(--line);border-radius:50%;justify-self:end;
+    transition:border-color .18s ease-out}
+  .xpo-tg::before,.xpo-tg::after{
+    content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--meta-strong);
+    translate:-50% -50%;transition:rotate .28s var(--mo-ease),opacity .28s ease-out,background .18s ease-out;
+  }
+  .xpo-tg::after{rotate:90deg}
+  .xpo-head[aria-expanded="true"] .xpo-tg::after{rotate:0deg;opacity:0}
+  .xpo-head:hover .xpo-tg,.xpo-head[aria-expanded="true"] .xpo-tg{border-color:var(--orange)}
+  .xpo-head:hover .xpo-tg::before,.xpo-head:hover .xpo-tg::after{background:var(--orange)}
+  .xpo-head:hover .xpo-co{color:var(--orange)}
+  /* the body: grid-rows 0fr -> 1fr animates to the content's own height */
+  .xpo-body{display:grid;grid-template-rows:0fr;visibility:hidden;
+    transition:grid-template-rows .4s var(--mo-ease),visibility 0s linear .4s}
+  .xpo-head[aria-expanded="true"] + .xpo-body,.xpo-h:has(.xpo-head[aria-expanded="true"]) + .xpo-body{
+    grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .4s var(--mo-ease)}
+  .xpo-in{overflow:hidden}
+  .xpo-roles{
+    list-style:none;margin:0;display:flex;flex-direction:column;gap:22px;
+    /* aligns under the org name column */
+    padding:4px clamp(4px,.6vw,10px) clamp(24px,2.2vw,32px) calc(40px + clamp(14px,1.8vw,28px) + clamp(4px,.6vw,10px));
+  }
+  .xpo-roles li{position:relative;padding-left:20px;max-width:calc(var(--prose) + 20px)}
+  .xpo-roles li::before{content:"";position:absolute;left:3px;top:.55em;bottom:-22px;width:1px;background:var(--line)}
+  .xpo-roles li:last-child::before{bottom:0}
+  .xpo-roles li::after{content:"";position:absolute;left:0;top:.42em;width:7px;height:7px;border-radius:50%;
+    background:var(--sec-bg,var(--light));border:1px solid var(--meta);box-sizing:border-box}
+  .xpo-roles li:first-child::after{background:var(--orange);border-color:var(--orange)}
+  .xpo-r{margin:0;font-weight:600;font-size:clamp(15px,1.05vw,16.5px);line-height:1.3;color:var(--ink)}
+  .xpo-rw{margin:3px 0 8px;font-family:var(--mono);font-size:12.5px;letter-spacing:var(--track-mono);color:var(--meta)}
+  .xpo-d{margin:0;font-size:clamp(14.5px,1vw,16px);line-height:var(--lh-body);color:#403D36}
+  html[data-theme="dark"] .xpo-d{color:var(--cream-dim)}
+  @media (max-width:700px){
+    .xpo-head{grid-template-columns:36px minmax(0,1fr) 30px;row-gap:10px}
+    .xpo-lg{width:36px;height:36px;grid-row:1 / span 2;align-self:start}
+    .xpo-org{grid-column:2}
+    .xpo-now{grid-column:2;grid-row:2}
+    .xpo-tg{grid-column:3;grid-row:1;width:30px;height:30px}
+    .xpo-roles{padding-left:clamp(4px,.6vw,10px)}
+  }
+  @media (prefers-reduced-motion:reduce){.xpo-body{transition:none}}
+  /* "See all": the same two sections, each under its heading */
+  .xa-list .xp-group + .xp-group{margin-top:clamp(40px,5vw,72px)}
   .xp-row{
     position:relative;overflow:hidden;width:100%;text-align:left;cursor:pointer;
     font:inherit;color:inherit;
@@ -706,7 +842,6 @@
   }
   html[data-theme="dark"] .xp-row[aria-expanded="true"],
   .xp-row[aria-expanded="true"]{border-color:color-mix(in srgb,var(--orange) 55%,transparent)}
-  html[data-theme="dark"] .proj:hover{background:var(--sec-hi)}
   /* GitHub and OpenAI ship their marks as solid black on a transparent
      background - correct on the light stack grid, invisible once that
      grid goes dark. Flipping just these two rather than the whole grid,

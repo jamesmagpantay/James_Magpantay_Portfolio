@@ -350,6 +350,8 @@
      this browser has seen the site before, just to pick which of the two
      pools to say, not to gate whether it shows at all any more. */
   function showWelcome(){
+    /* once per tab: coming back from a writeup should not re-greet */
+    try{ if(sessionStorage.getItem('asst-welcomed')) return; sessionStorage.setItem('asst-welcomed', '1'); }catch(err){}
     var seenBefore = false;
     try{ seenBefore = !!localStorage.getItem('asst-greeted'); }catch(err){}
     if(!showText(pick(seenBefore ? WELCOME_BACK : GREETINGS.excited), 8000, true)) return;
@@ -1411,7 +1413,7 @@
      view has its own, unrelated .ledger for movies/shows, and an unscoped
      ".ledger .row" would match both, handing "earned, not bought" style
      cert phrasing to a Lord of the Rings rewatch */
-  var REACT_SEL = '.bar-nav a, .hero-top nav a, .git, .sticker, .xp-row, .proj, .tk, ' +
+  var REACT_SEL = '.bar-nav a, .hero-top nav a, .git, .sticker, .xpo-head, .proj, .tk, ' +
     '#certs .ledger .row, .edu-card, .bar-brand, .f-links a, .dl a, .ph, .scroll-hint, ' +
     '.hero-cta a, .big a, .sec-cta a, #cf-name, #cf-from, #cf-msg';
   /* the contact form fields react on focus, not click - see the loop below,
@@ -1435,7 +1437,7 @@
      the plain nav-ish text pulls get separate treatment below rather than
      both trusting the same raw-text read. */
   function labelOf(el){
-    var h = el.querySelector('h3, b');
+    var h = el.querySelector('h3, b, .xpo-co');
     if(h) return h.textContent.trim();
     var tkn = el.querySelector('.tk-n');
     if(tkn) return tkn.textContent.trim();
@@ -1536,7 +1538,7 @@
         ? pick([label + ", worth a look. :)", "Checking his schooling? :)", "That program's the real deal. :)"])
         : pick([label + ". Solid program. :)", label + ". Legit school. :)", "That's actual coursework, not a cert mill. :)"]);
     }
-    if(el.matches('.xp-row')){
+    if(el.matches('.xpo-head')){
       return kind === 'hover'
         ? pick([label + "? Real experience, that. :)", "Checking his work history? :)", "That one's not padding. :)"])
         : pick([label + ". Real work. :)", label + ". The real deal. :)", "That job actually happened. :)"]);
@@ -1645,7 +1647,7 @@
       return;
     }
     el.addEventListener('click', function(){
-      /* .xp-row is an accordion (see 03-experience.js) - by the time this
+      /* .xpo-head is an accordion (see 03-experience.js) - by the time this
          fires, that script has already flipped aria-expanded, so a click
          that just collapsed a row reads as false here. Collapsing isn't a
          new thing to comment on, it's closing the thing the last comment

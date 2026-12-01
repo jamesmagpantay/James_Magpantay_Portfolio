@@ -42,8 +42,10 @@
     btns.forEach(function(b){ b.hidden = true; }); return;
   }
 
-  /* on by default, every load - not remembered across reloads */
+  /* on by default; an explicit "off" carries across pages in this tab
+     (portfolio <-> writeups), so turning it off once sticks */
   var on = true;
+  try{ if(sessionStorage.getItem('sfx-off') === '1') on = false; }catch(err){}
 
   /* Desktop speakers (and the external ones this got tuned against) can
      take a fair bit more level than a laptop's built-in pair before it
@@ -323,6 +325,7 @@
       e.stopPropagation();
       on = !on;
       paint();
+      try{ sessionStorage.setItem('sfx-off', on ? '0' : '1'); }catch(err){}
       if(on) play('click');
     });
   });
@@ -382,7 +385,7 @@
       play('tick');
     });
   }
-  var HOVER = '.bar-nav a, .hero-top nav a, .git, .sticker, .bar-flip, .vbadge, .sfx-btn, .mus-btn, .thm-btn, .xp-row, .xp-cue, .proj, .tk, .ledger .row, .edu-card, .bar-brand, .f-links a, .dl a, .ph, .scroll-hint, a.wr-card';
+  var HOVER = '.bar-nav a, .hero-top nav a, .git, .sticker, .bar-flip, .vbadge, .sfx-btn, .mus-btn, .thm-btn, .xpo-head, .proj, .tk, .ledger .row, .edu-card, .bar-brand, .f-links a, .dl a, .ph, .scroll-hint, a.wr-card';
   document.querySelectorAll(HOVER).forEach(hover);
   /* the "see all" overlays clone .xp-row/.proj/.ph cards well after this ran,
      so the clones never got the listener above - 11-see-all.js calls this
@@ -390,7 +393,7 @@
      landed in it (a plain querySelectorAll scoped to the box, so it's a
      no-op on boxes that hold neither kind of card) */
   window.wireHoverSound = function(root){
-    root.querySelectorAll('.xp-row, .proj, .ph').forEach(hover);
+    root.querySelectorAll('.xpo-head, .proj, .ph').forEach(hover);
   };
   var CLICK = '.git, .sticker, .bar-nav a, .hero-top nav a, .proj, .tk, .ledger .row, .edu-card, .f-links a, .dl a, .ph, .brand, .bar-brand, .scroll-hint, a.wr-card';
   document.querySelectorAll(CLICK)
@@ -502,7 +505,7 @@
 
   document.addEventListener('viewflip', function(){ play('flip'); });
 
-  document.querySelectorAll('.xp-row').forEach(function(row){
+  document.querySelectorAll('.xpo-head').forEach(function(row){
     row.addEventListener('click', function(){
       requestAnimationFrame(function(){
         play(row.getAttribute('aria-expanded') === 'true' ? 'open' : 'close');
@@ -526,10 +529,14 @@
   var btns = [].slice.call(document.querySelectorAll('.mus-btn'));
   if(!btns.length) return;
 
+  /* paths are resolved from this script's own URL, so the same file works
+     from the portfolio and from /blog/ pages */
+  var BASE = '';
+  try{ BASE = document.currentScript.src.replace(/scripts\/09-sound\.js.*$/, ''); }catch(err){}
   /* ogg where the browser takes it (a third the size), mp3 everywhere else */
   var SRC = {
-    pro: ['audio/profile.mp3'],
-    off: ['audio/offclock.ogg', 'audio/offclock.mp3']
+    pro: [BASE + 'audio/profile.mp3'],
+    off: [BASE + 'audio/offclock.ogg', BASE + 'audio/offclock.mp3']
   };
   function bestSrc(list){
     var probe = document.createElement('audio');
@@ -561,6 +568,9 @@
      outright. (The silent-mode bypass above already takes care of the
      switch itself, for this and the sfx module both.) */
   var actx = null, limiter = null, gainNodes = {}, buffers = {}, sources = {}, fadeRAF = {};
+  /* where each track started on the context clock, and an offset to resume
+     from, so moving between pages picks the song up where it left off */
+  var startedAt = {}, durations = {}, resumeAt = 0;
 
   function ensureCtx(){
     /* same recovery as the sfx module: a long spell backgrounded can get
@@ -630,6 +640,30 @@
 
   function view(){ return document.body.classList.contains('offline') ? 'off' : 'pro'; }
 
+  /* carry the music across pages in this tab: on leaving, remember whether
+     it was playing and where; on arriving, the toggle shows "on" and the
+     song resumes from that point on the first gesture (browsers refuse to
+     start audio before one, so it cannot be seamless before a tap) */
+  var resumePending = false;
+  try{
+    if(sessionStorage.getItem('music-on') === '1'){
+      on = true; resumePending = true;
+      resumeAt = parseFloat(sessionStorage.getItem('music-pos')) || 0;
+    }
+  }catch(err){}
+  addEventListener('pagehide', function(){
+    try{
+      sessionStorage.setItem('music-on', on ? '1' : '0');
+      if(on && cur && actx && startedAt[cur] != null && durations[cur])
+        sessionStorage.setItem('music-pos', String((actx.currentTime - startedAt[cur]) % durations[cur]));
+    }catch(err){}
+  });
+  ['pointerdown','keydown','touchend'].forEach(function(e){
+    addEventListener(e, function(){
+      if(on && resumePending){ resumePending = false; start(); }
+    }, true);
+  });
+
   function stopSource(k){
     var src = sources[k];
     if(!src) return;
@@ -647,7 +681,11 @@
       src.buffer = buffer;
       src.loop = true;
       src.connect(gainNodes[k]);
-      src.start(0);
+      var off = resumeAt % buffer.duration || 0;
+      resumeAt = 0;
+      src.start(0, off);
+      startedAt[k] = ctx.currentTime - off;
+      durations[k] = buffer.duration;
       sources[k] = src;
     }).catch(function(){});
   }
