@@ -113,3 +113,11 @@ Vercel, static, no framework preset. Two things matter:
 - **This folder must be the deploy root.** Set Root Directory to `v3` if the
   repo root is the project. Otherwise the asset paths and the 404 links break.
 - `404.html` at the root is picked up automatically for unmatched routes.
+
+## Deploying: bump the asset version
+
+The live domain sits behind Cloudflare, which tells browsers to keep CSS and
+JS for 4 hours. Every `.css`/`.js` link in `index.html`, `404.html` and
+`blog/*.html` carries `?v=YYYYMMDD`. When a deploy changes any stylesheet or
+script, change that value everywhere (one find-and-replace) so visitors get
+the new files instead of mixing a new page with old styles.
