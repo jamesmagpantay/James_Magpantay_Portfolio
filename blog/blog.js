@@ -58,7 +58,7 @@
       var li = el('li', 'bx-item');
       li.dataset.tags = '|' + (p.tags || []).join('|') + '|';
       var a = el('a', 'bx-link');
-      a.href = p.slug + '.html';
+      a.href = '/blog/' + p.slug;
       a.style.setProperty('--acc', 'var(--' + (p.accent || 'cyan') + ')');
 
       var d = el('time', 'bx-date', fmt(p.date)); d.dateTime = p.date;
@@ -217,7 +217,7 @@
     var others = POSTS.filter(function(p){ return p.slug !== slug; }).slice(0, 2);
     others.forEach(function(p){
       var a = el('a', 'np');
-      a.href = p.slug + '.html';
+      a.href = '/blog/' + p.slug;
       a.style.setProperty('--acc', 'var(--' + (p.accent || 'cyan') + ')');
       a.appendChild(el('span', null, p.kind + ' · ' + fmt(p.date)));
       a.appendChild(el('b', null, p.title));

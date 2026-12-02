@@ -24,7 +24,7 @@
 
   posts.slice(0, SHOW).forEach(function(p){
     var a = el('a', 'wr-card');
-    a.href = 'blog/' + p.slug + '.html';
+    a.href = '/blog/' + p.slug;
     a.style.setProperty('--acc', 'var(--' + (p.accent || 'cyan') + ')');
 
     var top = el('div', 'wr-top');
